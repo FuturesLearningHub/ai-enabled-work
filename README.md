@@ -36,6 +36,7 @@ All content lives in arrays at the top of the script in `index.html`:
 - `DLIST`: the 91 Vanderbilt departments. Each row names its work family, its own signature routine task, the data at stake in the Week 3 dilemma, and flags: `n` means no AI tool should get that data without VUIT and Cybersecurity approval, `k` means children's information.
 - `DEPTS`: the 14 work families. Each holds team role titles and eight tasks; a department swaps its signature task in for the first one.
 - `SKILLS`, `ROLES`, `ACTIONS`, `EFFECT`, `EVENTS`: Week 2 to Week 4 content and scoring.
+- `week1()` to `week4()`: the simulation script, including what each team member says.
 - `[EDIT]` comments mark the footer contact address and the feedback destination.
 
 ## Quality gates
@@ -54,7 +55,7 @@ CHROME_PATH=/opt/pw-browsers/chromium EDITIONS=self-paced=/ node tools/a11y-audi
 python3 tools/contrast-check.py index.html
 ```
 
-- Accessibility: 20 axe scans (10 screens at 1440x900 and 320x640), zero critical or serious violations, no horizontal scroll, reduced motion respected.
+- Accessibility: the gate script scans all 3 screens at 1440x900 and 320x640, and a mid-play scan covered every simulation stage (Week 1 replies, skills, roles, the urgent countdown, the plan board, the year) at both sizes. Zero critical or serious violations, no horizontal scroll, reduced motion respected.
 - Brand: palette purity, theme variables, contrast and Vanderbilt identity all pass. No em or en dashes in the copy.
 
 ## Policy sources

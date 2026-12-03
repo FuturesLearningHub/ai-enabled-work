@@ -11,7 +11,7 @@
 <!--
   AI WORKFORCE READINESS: A MONTH IN THE LIFE
   Built to the vu-course-builder brand, copy and accessibility rules.
-  This is a timed simulation, so it uses its own screen router in place of the
+  This is a chat-style simulation, so it uses its own screen router (home, sim, debrief) in place of the
   Working Smarter book pager; it still exposes html.paged, #main > .page and
   window.chartPager.go(n) so tools/a11y-audit.mjs can walk every screen.
   [EDIT] placeholders: program contact address (footer), feedback destination (debrief).
@@ -243,6 +243,93 @@ footer{background:#1C1C1C;color:#FFFFFF;border-top:1px solid rgba(207,174,112,.2
 .fcenter img{width:72px;height:auto;grid-row:1 / span 3}
 .fprogram{font-family:var(--cond);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#CFAE70}
 .flegal{color:#BDBDBD;font-size:.83rem;max-width:none}
+/* home start panel */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.start{background:var(--card);border:1px solid var(--bdg);border-radius:var(--r);padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.start h2{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.field select{font-size:1rem;background:var(--card2);color:var(--tx);border:1px solid #777777;border-radius:var(--r);min-height:48px;padding:10px 12px;width:100%}
+.teamprev{display:grid;gap:8px;font-size:.92rem;color:var(--tx2)}
+.teamprev b{color:var(--tx)}
+.avrow{display:flex}
+.avrow img{width:40px;height:40px;border-radius:50%;object-fit:cover;margin-right:-8px;border:2px solid var(--card)}
+.sec{padding-block:clamp(32px,6vh,64px)}
+/* simulation */
+.page.pg-sim{overflow:hidden}
+.sim{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;height:100%}
+.team,.hud{padding:18px 16px;overflow-y:auto;display:grid;gap:12px;align-content:start;border-right:1px solid var(--bd)}
+.hud{border-right:0;border-left:1px solid var(--bd)}
+.tlist{list-style:none;display:grid;gap:8px}
+.tm{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border:1px solid transparent;border-radius:var(--r);transition:border-color .2s ease-out,background-color .2s ease-out}
+.tm img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--bdg)}
+.tm b{display:block;font-size:.95rem;color:var(--tx)}
+.tm span{display:block;font-size:.78rem;color:var(--tx2);line-height:1.3}
+.tm .rail{height:6px;margin-top:6px}
+.tm .tst{font-size:.72rem;color:var(--tx3);margin-top:3px}
+.tm.talk{border-color:var(--acc);background:var(--tint)}
+.center{display:flex;flex-direction:column;min-height:0;height:100%}
+.feed{flex:1;overflow-y:auto;padding:20px clamp(12px,3vw,32px);display:flex;flex-direction:column;gap:12px;min-height:0}
+.m{display:flex;gap:10px;align-items:flex-start;max-width:740px;animation:mIn .3s var(--ease) both}
+@keyframes mIn{from{opacity:0;transform:translateY(8px)}}
+.m > img,.avi{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--bdg)}
+.avi{display:grid;place-items:center;background:var(--card);font-family:var(--cond);font-weight:700;font-size:.66rem;color:var(--eyebrow)}
+.bub{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px 14px;display:grid;gap:4px;min-width:0}
+.bub p{color:var(--tx2);font-size:.98rem;max-width:none}
+.bub b{color:var(--tx)}
+.who{font-size:.85rem}
+.m-you{align-self:flex-end}
+.m-you .bub{background:var(--tint);border-color:var(--bdg)}
+.m-coach{max-width:760px;margin-left:48px}
+.m-coach .bub{background:var(--card2);border-left:3px solid var(--acc)}
+.clabel{font-family:var(--cond);font-weight:700;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--eyebrow)}
+.clist{display:grid;gap:4px;padding-left:18px;color:var(--tx2);font-size:.93rem}
+.m-day{max-width:none;display:block}
+.m-day .scene img{aspect-ratio:16/5}
+.m-event{align-self:center;max-width:620px}
+.m-event .bub{border-color:var(--bdg);text-align:center}
+.evt{font-family:var(--serif);font-size:1.3rem;line-height:1.25;color:var(--tx)}
+.m-event .bub p.evt{color:var(--tx)}
+.m.urgent .bub{border:2px solid var(--strong)}
+.urg{font-family:var(--cond);font-weight:700;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--strong);margin-left:8px}
+.typing{display:flex;gap:5px;padding:14px 16px}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25}}
+.figs.sm .fig1 b{font-size:1.7rem}
+.composer{border-top:1px solid var(--bdg);background:var(--card2);padding:14px clamp(12px,3vw,32px);max-height:55%;overflow-y:auto;display:grid;gap:10px}
+.composer:empty{display:none}
+.cq{color:var(--tx);font-weight:600;max-width:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.opts-col{grid-template-columns:1fr}
+.opt{text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:var(--r);padding:10px 14px;min-height:48px;cursor:pointer;display:grid;gap:2px;align-content:start;line-height:1.4}
+.opt:hover{border-color:var(--bdg)}
+.opt span{font-size:.84rem;color:var(--tx2)}
+.opt[aria-pressed="true"]{border:2px solid var(--acc);background:var(--tint)}
+.opt-cat{border-color:transparent;color:#1C1C1C}
+.opt-cat.c-auto{background:#8BA18E}.opt-cat.c-aug{background:#CFAE70}.opt-cat.c-hum{background:#B3C9CD}
+.opt-cat:hover{border-color:var(--tx)}
+.opt-cat span{color:#1C1C1C}
+.opt-cat b{font-family:var(--cond);font-weight:700;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.opt-cat svg{width:18px;height:18px}
+.opt-cat kbd{margin-left:auto;font:600 .72rem var(--sans);border:1px solid #1C1C1C;border-radius:2px;padding:0 5px}
+.opt-p{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
+.opt-p img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.pn{color:var(--tx);font-weight:600;font-size:.95rem}
+.pn small{display:block;font-weight:400;font-size:.78rem;color:var(--tx2)}
+.opt-act{grid-template-columns:minmax(0,1fr) auto}
+.opt-act .cost{font-family:var(--cond);font-weight:700;font-size:.95rem;color:var(--eyebrow)}
+.cd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--tx2)}
+.cd .rail{flex:1;min-width:120px;height:8px}
+.cdbar{background:var(--strong);transition:width 1s linear}
+.btn.sm{min-height:40px;padding:6px 14px}
+.hm{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+.hm .rail{grid-column:1 / -1;height:10px}
+.hl{font-size:.85rem;color:var(--tx2)}
+.hv{font-family:var(--cond);font-weight:700;font-size:1.1rem;color:var(--tx);white-space:nowrap}
+.hd{font-family:var(--sans);font-size:.75rem;font-weight:600;margin-left:6px;color:var(--strong)}
+.hfig{border-top:1px solid var(--bd);padding-top:10px}
+.hfig b{display:block;font-family:var(--cond);font-weight:700;font-size:1.8rem;color:var(--eyebrow)}
+.hfig span{font-size:.8rem;color:var(--tx2)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.sim{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.team{display:none}.hud{order:-1;border:0;border-bottom:1px solid var(--bd);padding:8px 12px}.hud #hudM{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.composer{max-height:60%}.hud h2,.hud .hfig,.hm .rail{display:none}.hm{grid-template-columns:1fr;gap:0}.hl{font-size:.72rem}.m-coach{margin-left:0}.m-day .scene img{aspect-ratio:16/7}}
 @media (max-width:900px){.cal{display:none}.two{grid-template-columns:1fr}.resp-grid{grid-template-columns:1fr}.hero-photo{width:100%;opacity:.25}}
 @media (max-width:640px){.choices{grid-template-columns:1fr}.ch{min-height:60px}.ch kbd{display:none}.taskcard{grid-template-columns:1fr}.taskcard img{width:64px;height:64px}.row{grid-template-columns:92px minmax(0,1fr) 44px}.row .nm img{display:none}.mtr{grid-template-columns:72px minmax(0,1fr) 92px}.gloss{grid-template-columns:1fr}.scene img{aspect-ratio:16/8}.fcenter{grid-template-columns:1fr}.fcenter img{grid-row:auto}}
 @media (max-width:520px){.lockup-div,.lockup-name{display:none}.navbtn{padding:0 8px}}
@@ -259,20 +346,13 @@ footer{background:#1C1C1C;color:#FFFFFF;border-top:1px solid rgba(207,174,112,.2
       <span class="lockup-name">AI Workforce Readiness</span>
     </a>
     <ol class="cal" id="cal" aria-label="Your month"></ol>
-    <span class="clock" id="clock" aria-label="Time left in the month">8:00<small>month left</small></span>
+    <span class="clock" id="clock">Setup<small>your month</small></span>
     <button class="navbtn" id="snd" type="button" aria-pressed="false">Sound off</button>
   </div>
 </header>
 <main id="main">
-  <section class="page th-dark" id="pg-home" data-sec="home" data-label="Welcome" aria-label="Welcome" tabindex="-1"></section>
-  <section class="page th-cream" id="pg-brief" data-sec="brief" data-label="Before you play" aria-label="Before you play: educational use and Vanderbilt policy" tabindex="-1"></section>
-  <section class="page th-dark" id="pg-mission" data-sec="mission" data-label="The Chancellor&rsquo;s charge" aria-label="The Chancellor&rsquo;s charge" tabindex="-1"></section>
-  <section class="page th-cream" id="pg-setup" data-sec="setup" data-label="Set up your team" aria-label="Set up your team" tabindex="-1"></section>
-  <section class="page th-dark" id="pg-week1" data-sec="week1" data-label="Week 1" aria-label="Week 1: map the work" tabindex="-1"></section>
-  <section class="page th-cream" id="pg-scan" data-sec="scan" data-label="Exposure scan" aria-label="Week 1 result: exposure scan" tabindex="-1"></section>
-  <section class="page th-dark" id="pg-week2" data-sec="week2" data-label="Week 2" aria-label="Week 2: skills and roles" tabindex="-1"></section>
-  <section class="page th-cream" id="pg-week3" data-sec="week3" data-label="Week 3" aria-label="Week 3: decisions" tabindex="-1"></section>
-  <section class="page th-dark" id="pg-week4" data-sec="week4" data-label="Week 4" aria-label="Week 4: fast forward to Q4" tabindex="-1"></section>
+  <section class="page th-dark" id="pg-home" data-sec="home" data-label="Start" aria-label="Start your month" tabindex="-1"></section>
+  <section class="page pg-sim th-dark" id="pg-sim" data-sec="sim" data-label="Your month" aria-label="Your month: the simulation" tabindex="-1"></section>
   <section class="page th-cream" id="pg-debrief" data-sec="debrief" data-label="Debrief" aria-label="Debrief and your next step" tabindex="-1"></section>
 </main>
 <p class="sr" id="live" role="status" aria-live="polite"></p>
@@ -560,7 +640,7 @@ const ACTIONS=[
 ];
 const EFFECT={pilot:{out:8},vuit:{qual:4,trust:2},ladder:{bench:10,trust:4},guard:{qual:6},know:{bench:4},reskill:{qual:6,bench:8},talk:{trust:12},show:{trust:6,out:4},hire:{out:8,trust:-4,bench:2},mandate:{out:6,trust:-10,qual:-6},cut:{out:4,trust:-18,bench:-20}};
 const METERS=[['out','Output'],['qual','Quality'],['trust','Trust'],['bench','Talent bench']];
-const BUDGET=10, MONTH=480, CARD_MS=12000;
+const BUDGET=10, MONTH=480, CARD_MS=0;
 const RULE='Sensitive data goes to Amplify or Copilot on a Vanderbilt account, ChatGPT Edu is approved to a lower level, and children&rsquo;s information goes into no tool at all.';
 function POLICY(d){return [
  ['a','Let it go this once. It saves an afternoon.',0,'Not that one.','Free and public AI tools are approved for public (Level 1) data only, and what goes in can be kept and used by the company that makes the tool.'],
@@ -572,38 +652,42 @@ function POLICY(d){return [
 const $=s=>document.querySelector(s);
 const live=$('#live');
 const plain=t=>{const e=document.createElement('span');e.innerHTML=t;return e.textContent};
-const say=t=>{live.textContent='';setTimeout(()=>live.textContent=plain(t),30)};
-let S,tick=null,raf=null,audio=null,heroPaused=false;
-function fresh(){return {page:'home',ack:false,dept:'',timers:true,t0:null,i:0,a1:[],skills:[],skLocked:false,roles:{},rlLocked:false,policy:'',acts:[],committed:false,m:{out:50,qual:50,trust:50,bench:50},q:0,log:[],mm:{},sound:false}}
+const announce=t=>{live.textContent='';setTimeout(()=>live.textContent=plain(t),30)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STOP=new Error('stop');
+let S,audio=null,heroPaused=false,run=0;
+function fresh(){return {page:'home',dept:S?S.dept:'',phase:0,a1:[],hours:{},freed:0,skills:[],roles:{},policy:'',acts:[],m:{out:50,qual:50,trust:50,bench:50},mm:{},sound:S?S.sound:false,paused:false,fast:false}}
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function D(){const r=DLIST.find(x=>slug(x[0])===S.dept)||DLIST.find(x=>x[0]==='Payroll'),f=DEPTS[r[1]],fl=r[4]||'',tasks=f.tasks.slice();
  tasks[0]=['leo',r[2],7,'auto','aug',`Routine and rules-based, so an approved tool can do most of it while a person checks the result. It was also how Leo learned how ${r[0]} works. Automate it and you still owe Leo a new way to learn.`,''];
  return {...f,group:f.name,name:r[0],data:r[3],none:fl.includes('n'),kids:fl.includes('k'),tasks,roles:{...f.roles,ade:'Associate director, 15 years here'}}}
+function picks(d){const t=d.tasks,pi=t[5][6]?5:4;return [0,1,2,3,pi,6,7].map(i=>t[i])}
 const av=p=>`<img src="assets/img/av-${p}.webp" alt="" width="160" height="160">`;
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const word=v=>v>=60?'Strong':v>=40?'Watch':'At risk';
+function add(dlt){for(const k in dlt)S.m[k]=Math.max(0,Math.min(100,S.m[k]+dlt[k]))}
+const has=id=>S.acts.includes(id);
 
 /* sound: off by default, short tones only */
 function beep(f,d=.08,type='sine',v=.04){if(!S.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(audio.destination);const t=audio.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
-const sfx={good:()=>{beep(660);setTimeout(()=>beep(990),70)},ok:()=>beep(520,.12,'triangle'),bad:()=>beep(196,.2,'triangle',.05),go:()=>{beep(440);setTimeout(()=>beep(660),90);setTimeout(()=>beep(880,.15),180)}};
+const sfx={good:()=>{beep(660);setTimeout(()=>beep(990),70)},ok:()=>beep(520,.12,'triangle'),bad:()=>beep(196,.2,'triangle',.05),go:()=>{beep(440);setTimeout(()=>beep(660),90);setTimeout(()=>beep(880,.15),180)},msg:()=>beep(880,.03,'sine',.02)};
 $('#snd').onclick=e=>{S.sound=!S.sound;e.currentTarget.textContent=S.sound?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',S.sound)};
 
-/* clock: the month runs 8 minutes once Week 1 starts. It informs; it never ends the game. */
-function startClock(){if(S.t0)return;S.t0=Date.now();clearInterval(tick);tick=setInterval(drawClock,1000)}
-function left(){return S.t0?MONTH-(Date.now()-S.t0)/1000:MONTH}
-function drawClock(){const l=left(),a=Math.abs(Math.round(l));$('#clock').innerHTML=(l<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0')+`<small>${l<0?'over the month':'month left'}</small>`}
-
-const CAL=[['Setup',['home','brief','mission','setup']],['Week 1',['week1','scan']],['Week 2',['week2']],['Week 3',['week3']],['Week 4',['week4']],['Debrief',['debrief']]];
-function drawCal(){const idx=CAL.findIndex(c=>c[1].includes(S.page));$('#cal').innerHTML=CAL.map((c,i)=>`<li class="${i<idx?'done':i===idx?'now':''}" ${i===idx?'aria-current="step"':''}>${c[0]}${i<idx?'<span class="sr"> (done)</span>':''}</li>`).join('')}
+/* calendar and sim clock */
+const CAL=['Setup','Week 1','Week 2','Week 3','Week 4','Debrief'];
+function drawCal(){$('#cal').innerHTML=CAL.map((c,i)=>`<li class="${i<S.phase?'done':i===S.phase?'now':''}" ${i===S.phase?'aria-current="step"':''}>${c}${i<S.phase?'<span class="sr"> (done)</span>':''}</li>`).join('')}
+function setWhen(a,b){$('#clock').innerHTML=a?`${b}<small>${a}</small>`:'Setup<small>your month</small>'}
 
 /* ═══════════ ROUTER ═══════════ */
-const ORDER=['home','brief','mission','setup','week1','scan','week2','week3','week4','debrief'];
+const ORDER=['home','sim','debrief'];
 const FOOT=`<footer><div class="wrap fcenter"><img src="assets/img/vu-centered-white.png" alt="Vanderbilt University" width="200" height="211">
  <p class="fprogram">AI Workforce Readiness &middot; A month in the life</p>
  <p class="flegal">For educational purposes only. Fictional teams and scenarios; nothing here is Vanderbilt policy. Before real work changes, consult VUIT and the Office of Cybersecurity.</p>
  <p class="flegal">&copy; 2026 Vanderbilt University. <b>Accessibility.</b> Built to meet WCAG 2.2 Level AA. If anything gets in your way, tell the program team and we will fix it. <!-- [EDIT: program contact address] --></p></div></footer>`;
-function go(key){
-  cancelAnimationFrame(raf);S.page=key;
+function go(key){run++;S.page=key;S.paused=false;S.fast=false;
+  if(key==='home'){S.phase=0;setWhen()}else if(key==='debrief')S.phase=5;
   document.querySelectorAll('#main > .page').forEach(p=>{const on=p.dataset.sec===key;p.classList.toggle('cur',on);p.setAttribute('aria-hidden',on?'false':'true');p.inert=!on;if(!on)p.innerHTML=''});
-  const el=document.getElementById('pg-'+key);el.innerHTML=`<div class="body">${V[key]()}</div>${FOOT}`;el.scrollTop=0;
+  const el=document.getElementById('pg-'+key);el.innerHTML=key==='sim'?V.sim():`<div class="body">${V[key]()}</div>${FOOT}`;el.scrollTop=0;
   drawCal();after[key]&&after[key](el);el.focus({preventScroll:true});
 }
 window.chartPager={go:n=>go(ORDER[Math.max(0,Math.min(ORDER.length-1,n))]),count:()=>ORDER.length};
@@ -611,48 +695,38 @@ const V={},after={};
 const head=(you,eye,h,lead)=>`<div><span class="you-are">${you}</span><span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">${eye}</span></span><h2 style="margin-top:14px">${h}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>`;
 const scene=(img,when,what)=>`<figure class="scene"><img src="assets/img/${img}.webp" alt="" width="1600" height="900"><figcaption><span class="when">${when}</span><span class="what">${what}</span></figcaption></figure>`;
 
-/* HOME */
-V.home=()=>`<div class="hero" style="margin:calc(-1 * clamp(24px,4vh,48px)) 0">
+/* HOME: one panel to start, then the ground rules and the Chancellor's charge */
+V.home=()=>`<div class="hero">
  <div class="hero-media" aria-hidden="true"><video class="hero-video" id="hv" src="assets/video/hero.mp4" muted autoplay loop playsinline aria-hidden="true"></video><img class="hero-photo" src="assets/img/hero.webp" alt=""><div class="hero-scrim"></div></div>
- <div class="wrap">
+ <div class="wrap hero-grid"><div>
   <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Vanderbilt University &middot; AI Workforce Readiness</span></span>
   <h1 class="metal" style="margin-top:20px;max-width:15ch">A month to get your team <em>ready</em>.</h1>
-  <p class="lead">Welcome to a month in the life of a Vanderbilt manager. AI is arriving in your department&rsquo;s work. You will meet your team, sort their real work, choose what to grow, make the calls, and watch the year play out. About ten minutes, and every choice has consequences.</p>
+  <p class="lead">Live a month as a Vanderbilt manager while AI arrives in your department&rsquo;s work. Your team brings you real decisions, reacts to your calls, and lives with your plan for a year. About ten minutes.</p>
   <ul class="outcomes" aria-label="By the end you will be able to">
-   <li><b>Identify</b> which tasks on your team AI could automate, augment, or leave human-led.</li>
-   <li><b>Distinguish</b> durable skills worth building from ones that fade in months.</li>
-   <li><b>Match</b> emerging roles to the people on your team best placed to grow into them.</li>
-   <li><b>Plan</b> workforce actions that balance output, quality, trust, and your talent bench.</li>
-   <li><b>Apply</b> Vanderbilt&rsquo;s data rules before any real AI work begins.</li>
-  </ul>
-  <p class="meta-line">About 10 minutes &middot; Self-paced simulation &middot; Educational use only</p>
-  <div class="btns" style="margin-top:22px"><button class="btn" type="button" data-go="brief">Begin setup</button></div>
-  <ol class="hw-mini"><li>Read the ground rules</li><li>Pick your department</li><li>Live four weeks</li><li>Leave with a plan</li></ol>
- </div>
- <button class="navbtn hv-toggle" type="button" id="hvT" aria-pressed="false">Pause background</button></div>`;
-after.home=el=>{const v=el.querySelector('#hv'),t=el.querySelector('#hvT');if(heroPaused){v.pause();t.setAttribute('aria-pressed','true');t.textContent='Play background'}
- t.onclick=()=>{heroPaused=!heroPaused;heroPaused?v.pause():v.play().catch(()=>{});t.setAttribute('aria-pressed',heroPaused);t.textContent=heroPaused?'Play background':'Pause background'}};
-
-/* BRIEF: disclaimer gate + policy */
-V.brief=()=>`<div class="wrap stack">
- ${head('You are here: setup, the ground rules before you play.','Before you play &middot; 01','Read this first, then <em>play</em>.','This is a practice space. The team and the scenarios are fictional so you can try bold moves without real consequences. Real decisions follow real rules.')}
- <div class="honest" role="region" aria-labelledby="discH"><h3 id="discH">Educational purposes only</h3><ul>
-  <li><b>This is a learning simulation, not policy.</b> Scores, outcomes and recommendations here are simplified for practice. They are not Vanderbilt guidance, HR advice, or approval to change any role.</li>
+   <li><b>Identify</b> which tasks AI could automate, augment, or leave human-led.</li>
+   <li><b>Distinguish</b> durable skills from ones that fade in months.</li>
+   <li><b>Match</b> emerging roles to the people best placed to grow into them.</li>
+   <li><b>Plan</b> actions that balance output, quality, trust, and your talent bench.</li>
+   <li><b>Apply</b> Vanderbilt&rsquo;s data rules before any real AI work begins.</li></ul></div>
+  <form class="start" id="startF" aria-labelledby="startH" novalidate><h2 id="startH">Start your <em>month</em>.</h2>
+   <div class="field"><label for="dept">Your department</label><select id="dept"><option value="">Choose your department</option>${Object.keys(DEPTS).map(k=>`<optgroup label="${DEPTS[k].name}">${DLIST.filter(x=>x[1]===k).map(x=>`<option value="${slug(x[0])}" ${S.dept===slug(x[0])?'selected':''}>${x[0]}</option>`).join('')}</optgroup>`).join('')}</select></div>
+   <div class="teamprev" id="teamPrev"></div>
+   <p class="hint">Educational simulation with a fictional team. Before real AI work, consult VUIT and the Office of Cybersecurity. <a href="#rules">Read the ground rules</a>.</p>
+   <button class="btn" type="submit">I understand. Start my month</button><p class="hint" id="startMsg" role="status"></p></form></div>
+ <button class="navbtn hv-toggle" type="button" id="hvT" aria-pressed="false">Pause background</button></div>
+ <section class="wrap stack sec th-dark" id="rules" aria-labelledby="discH">
+ <div class="honest"><h2 id="discH" style="font-size:clamp(1.5rem,2.6vw,2rem)">Educational purposes <em>only</em>.</h2><ul>
+  <li><b>This is a learning simulation, not policy.</b> Scores, outcomes and recommendations are simplified for practice. They are not Vanderbilt guidance, HR advice, or approval to change any role.</li>
   <li><b>Before real work changes, consult VUIT and the Office of Cybersecurity.</b> That includes adopting a new AI tool, connecting AI to a university system, automating a workflow, or putting university data into any tool. Reach Cybersecurity at <a href="mailto:cybersecurity@vanderbilt.edu">cybersecurity@vanderbilt.edu</a>.</li>
-  <li><b>Role and staffing changes go through Human Resources.</b> Nothing in this simulation is a basis for an employment decision.</li>
+  <li><b>Role and staffing changes go through Human Resources.</b> Nothing here is a basis for an employment decision.</li>
   <li><b>Follow the data rule.</b> Free and public AI tools are for public (Level 1) data only. Sensitive data goes to Amplify or Copilot on a Vanderbilt account, ChatGPT Edu is approved to a lower level, and children&rsquo;s information goes into no tool at all. Check VUIT&rsquo;s comparison for the current level each tool is approved for.</li>
   <li><b>Talk with your supervisor</b> about how AI fits your team&rsquo;s work, and check every fact AI gives you before it leaves your desk.</li></ul></div>
  <div class="evidence"><span class="e-label">Vanderbilt data levels at a glance</span>
   <p><b>Level 1, Public:</b> low risk if shared, such as press releases. <b>Level 2, Institutional Use Only:</b> the default, such as directory details. <b>Level 3, Restricted:</b> needs high security but is used daily, such as access logs. <b>Level 4, Critical:</b> data regulated by state and federal law.</p>
-  <span class="e-src">Sources: <a href="https://vanderbilt.edu/cybersecurity/guidelines/data-classification" target="_blank" rel="noopener">Data Classification Guidance, VU Office of Cybersecurity</a>; <a href="https://it.vanderbilt.edu/genai-tools-compared/" target="_blank" rel="noopener">GenAI Tools Compared, VUIT</a>; <a href="https://www.vanderbilt.edu/cybersecurity/guidelines/generativeai/" target="_blank" rel="noopener">Generative AI guidelines, VU Cybersecurity</a>; <a href="https://hr.vanderbilt.edu/policies/generative-ai/" target="_blank" rel="noopener">Staff guidance on generative AI, VU Human Resources</a>. Policies change, so the linked pages are the authority.</span></div>
- <label class="check" for="ack"><input type="checkbox" id="ack" ${S.ack?'checked':''}> I understand this is for educational purposes only, and that real AI work starts with VUIT, the Office of Cybersecurity, and my supervisor.</label>
- <div class="btns"><button class="btn" type="button" id="briefGo" data-go="mission" ${S.ack?'':'disabled'} aria-describedby="ackHint">Continue</button><span class="hint" id="ackHint">${S.ack?'Ready when you are.':'Tick the box above to continue.'}</span></div></div>`;
-after.brief=el=>{const c=el.querySelector('#ack'),b=el.querySelector('#briefGo'),h=el.querySelector('#ackHint');c.onchange=()=>{S.ack=c.checked;b.disabled=!c.checked;h.textContent=c.checked?'Ready when you are.':'Tick the box above to continue.'}};
-
-/* MISSION: the Chancellor's charge with three slots filled */
-V.mission=()=>`<div class="wrap stack">
+  <span class="e-src">Sources: <a href="https://vanderbilt.edu/cybersecurity/guidelines/data-classification" target="_blank" rel="noopener">Data Classification Guidance, VU Office of Cybersecurity</a>; <a href="https://it.vanderbilt.edu/genai-tools-compared/" target="_blank" rel="noopener">GenAI Tools Compared, VUIT</a>; <a href="https://www.vanderbilt.edu/cybersecurity/guidelines/generativeai/" target="_blank" rel="noopener">Generative AI guidelines, VU Cybersecurity</a>; <a href="https://hr.vanderbilt.edu/policies/generative-ai/" target="_blank" rel="noopener">Staff guidance on generative AI, VU Human Resources</a>. Policies change, so the linked pages are the authority.</span></div></section>
+ <section class="wrap stack sec th-dark" id="mission" aria-labelledby="misH">
  <div><span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">The institutional why &middot; Crescere aude</span></span>
- <h2 style="margin-top:14px">Vanderbilt will define the great university of the 21st Century and <em>be it.</em></h2>
+ <h2 id="misH" style="margin-top:14px">Vanderbilt will define the great university of the 21st Century and <em>be it.</em></h2>
  <p class="lead">That is Chancellor Diermeier&rsquo;s institutional vision, one sentence with no hedge in it. The how is equally blunt: operate at <b>uncommon speed, agility, and scale</b> to address society&rsquo;s challenges through education and research, and help <b>reclaim the essential role of leading research universities in driving American prosperity</b>. Our motto has always been the dare, <em>Crescere aude</em>, dare to grow, and for a manager right now the dare is redesigning your team&rsquo;s work around AI before the work redesigns itself.</p></div>
  <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Areas of Focus</span></span>
  <h3>Three ways Vanderbilt delivers on the vision</h3>
@@ -662,132 +736,156 @@ V.mission=()=>`<div class="wrap stack">
   <article class="principle"><span class="mono" aria-hidden="true">3</span><h3>Values Leadership</h3><p>Through strategic advocacy efforts and modeling the role of an essential research university, Vanderbilt will stimulate industry change and combat existential threats to our education and research mission.</p></article></div>
  <div class="evidence"><span class="e-label">How this course delivers</span><p>AI Workforce Readiness is Exceptional Core Operations at the team level: managers who map exposed work and grow their people turn freed hours into capacity, and doing it inside Vanderbilt&rsquo;s data rules is Values Leadership in practice.</p></div>
  <div class="evidence"><span class="e-label">The reputation flywheel</span><p>Reputation and resources feed each other in a loop, reputation attracts <b>talent, funding, partnerships, and access</b>, which build the reputation. The university spins that flywheel with <b>execution with ambition, values-driven leadership, and athletics momentum</b>. Here&rsquo;s your place in it: talent stays where people can see their future, and a manager who rebuilds the ladder for exposed roles keeps that talent here. Every task you map and every person you grow feeds the wheel from your team.</p>
- <span class="e-src">&ldquo;Daring to Grow&rdquo;, Chancellor Diermeier, Vanderbilt University (July 2022): <a href="https://news.vanderbilt.edu/2022/07/01/daring-to-grow-together-we-are-building-the-great-university-of-the-21st-century/" target="_blank" rel="noopener">the vision statement this page draws from</a></span></div>
- <div class="btns"><button class="btn" type="button" data-go="setup">Set up your team</button></div></div>`;
+ <span class="e-src">&ldquo;Daring to Grow&rdquo;, Chancellor Diermeier, Vanderbilt University (July 2022): <a href="https://news.vanderbilt.edu/2022/07/01/daring-to-grow-together-we-are-building-the-great-university-of-the-21st-century/" target="_blank" rel="noopener">the vision statement this page draws from</a></span></div></section>`;
+after.home=el=>{const v=el.querySelector('#hv'),t=el.querySelector('#hvT');if(heroPaused){v.pause();t.setAttribute('aria-pressed','true');t.textContent='Play background'}
+ t.onclick=()=>{heroPaused=!heroPaused;heroPaused?v.pause():v.play().catch(()=>{});t.setAttribute('aria-pressed',heroPaused);t.textContent=heroPaused?'Play background':'Pause background'};
+ const sel=el.querySelector('#dept'),pv=el.querySelector('#teamPrev'),msgEl=el.querySelector('#startMsg');
+ const show=()=>{if(!S.dept){pv.innerHTML='';return}const d=D();pv.innerHTML=`<div class="avrow" aria-hidden="true">${PEOPLE.map(av).join('')}</div><p>You will lead <b>Ade, Priya, Marcus, Dana, Leo and Sam</b> in <b>${d.name}</b> (${d.group}).</p>`};
+ sel.onchange=()=>{S.dept=sel.value;msgEl.textContent='';show()};show();
+ el.querySelector('#startF').onsubmit=e=>{e.preventDefault();if(!S.dept){msgEl.textContent='Choose your department first.';sel.focus();return}sfx.go();const keep={dept:S.dept,sound:S.sound};S=Object.assign(fresh(),keep);go('sim')}};
 
-/* SETUP: department + team + timer preference */
-V.setup=()=>{const d=S.dept?D():null;return `<div class="wrap stack">
- ${head('You are here: setup, choosing the team you will lead this month.','Set up &middot; 02','Choose the team you <em>lead</em>.','Find your department. The six people stay the same; their roles and their work change to match. The examples are realistic, and still fictional.')}
- <section class="panel stack" aria-labelledby="teamH">${d?`<div><h3 id="teamH" tabindex="-1">Your team in ${d.name}</h3><p class="hint">Work family: ${d.group}</p></div>
-  <div class="roster">${PEOPLE.map(p=>`<div class="mem">${av(p)}<div><b>${NAMES[p]}</b><span>${d.roles[p]}</span></div></div>`).join('')}</div>`:`<div><h3 id="teamH" tabindex="-1">Choose your department below</h3><p class="hint">${DLIST.length} departments in ${Object.keys(DEPTS).length} work families. Search or scroll.</p></div>`}
-  <label class="check" for="tmr"><input type="checkbox" id="tmr" ${S.timers?'':'checked'}> Turn off the 12-second card timers in Week 1 (take as long as you need)</label>
-  <div class="btns"><button class="btn" type="button" data-go="week1" ${S.dept?'':'disabled'} aria-describedby="deptHint">Start Week 1</button><span class="hint" id="deptHint">${S.dept?'The month clock starts when Week 1 begins.':'Choose a department to continue.'}</span></div></section>
- <div class="field"><label for="dq">Find your department</label><input id="dq" type="search" autocomplete="off" value="${(S.filter||'').replace(/"/g,'&quot;')}"></div>
- <p class="hint" id="dqn"></p>
- ${Object.keys(DEPTS).map(k=>`<div class="dgroup stack" style="gap:10px"><h3 class="mono" id="fam-${k}">${DEPTS[k].name}</h3><div class="depts" role="group" aria-labelledby="fam-${k}">${DLIST.filter(x=>x[1]===k).map(x=>`<button type="button" class="dept" data-dept="${slug(x[0])}" data-fam="${DEPTS[k].name}" aria-pressed="${S.dept===slug(x[0])}"><b>${x[0]}</b></button>`).join('')}</div></div>`).join('')}</div>`};
-after.setup=el=>{const t=el.querySelector('#tmr');t.onchange=()=>{S.timers=!t.checked};const q=el.querySelector('#dq'),n=el.querySelector('#dqn');let to;
- const run=(ann)=>{const f=q.value.trim().toLowerCase();S.filter=q.value;let c=0;el.querySelectorAll('.dgroup').forEach(g=>{let v=0;g.querySelectorAll('.dept').forEach(b=>{const m=!f||b.textContent.toLowerCase().includes(f)||b.dataset.fam.toLowerCase().includes(f);b.hidden=!m;if(m)v++});g.hidden=!v;c+=v});
-  n.textContent=f?`${c} department${c===1?'':'s'} match.`:'';if(ann){clearTimeout(to);to=setTimeout(()=>say(c+' departments match.'),500)}};
- q.oninput=()=>run(true);run(false)};
+/* ═══════════ SIMULATION ═══════════ */
+V.sim=()=>{const d=D();return `<div class="sim">
+ <aside class="team" aria-labelledby="tmH"><h2 class="mono" id="tmH">Your team &middot; ${d.name}</h2><ul class="tlist">${PEOPLE.map(p=>`<li class="tm" id="tm-${p}">${av(p)}<div><b>${NAMES[p]}</b><span>${d.roles[p]}</span><span class="rail" aria-hidden="true" id="tb-${p}"></span><span class="tst" id="ts-${p}">Not mapped yet</span></div></li>`).join('')}</ul></aside>
+ <section class="center" aria-label="Messages and decisions"><div class="feed" id="feed" role="log" aria-live="polite" aria-relevant="additions" aria-label="Team messages" tabindex="0"></div><div class="composer" id="cmp" aria-label="Your reply"></div></section>
+ <aside class="hud" aria-labelledby="hudH"><h2 class="mono" id="hudH">Team health</h2><div id="hudM" class="stack" style="gap:10px"></div>
+  <div class="hfig"><b id="hFree">0 h</b><span>a week freed by your calls</span></div><div class="hfig" id="hBud" hidden><b id="hBudV">${BUDGET}</b><span>plan points left</span></div></aside></div>`};
+after.sim=()=>{S.phase=1;drawCal();drawHud();runSim()};
+function drawHud(before){const box=$('#hudM');if(!box)return;box.innerHTML=METERS.map(([k,n])=>{const v=S.m[k],dl=before?v-before[k]:0;
+ return `<div class="hm"><span class="hl">${n}</span><span class="hv">${v}${dl?`<span class="hd">${dl>0?'+':''}${dl}</span>`:''}</span><span class="rail" role="img" aria-label="${n} ${v} of 100, ${word(v)}"><i class="${v>=60?'c-auto':v>=40?'c-aug':'c-hum'}" style="width:${v}%"></i></span></div>`}).join('')}
+function bump(dlt){const b={...S.m};add(dlt);drawHud(b)}
+function drawTeam(){for(const p of PEOPLE){const x=S.hours[p],bar=document.getElementById('tb-'+p),st=document.getElementById('ts-'+p);if(!bar||!x)continue;const tot=x.auto+x.aug+x.hum;
+ bar.innerHTML=['auto','aug','hum'].map(k=>`<i class="${CAT[k].cls}" style="width:${x[k]/tot*100}%"></i>`).join('');st.textContent=`${tot} h mapped: ${['auto','aug','hum'].filter(k=>x[k]).map(k=>CAT[k].n.toLowerCase()).join(', ')}`}}
+async function sleep(ms){const r=run;await new Promise(res=>setTimeout(res,(RM||S.fast)?Math.min(ms,40):ms));if(r!==run)throw STOP;while(S.paused){await new Promise(res=>setTimeout(res,200));if(r!==run)throw STOP}}
+function post(html,cls){const f=$('#feed'),el=document.createElement('div');el.className='m '+cls;el.innerHTML=html;f.appendChild(el);f.scrollTop=f.scrollHeight;return el}
+const avOf=p=>p==='avp'?'<span class="avi" aria-hidden="true">AVP</span>':av(p);
+const nameOf=p=>p==='avp'?'Your associate vice president':NAMES[p];
+async function msg(p,html,ms=800,urgent){document.querySelectorAll('.tm.talk').forEach(x=>x.classList.remove('talk'));const tm=document.getElementById('tm-'+p);if(tm)tm.classList.add('talk');
+ const t=post(`${avOf(p)}<div class="bub typing"><span></span><span></span><span></span></div>`,'m-msg');t.setAttribute('aria-hidden','true');await sleep(ms);t.remove();
+ post(`${avOf(p)}<div class="bub"><b class="who">${nameOf(p)}${urgent?'<span class="urg">Urgent</span>':''}</b><p>${html}</p></div>`,'m-msg'+(urgent?' urgent':''));sfx.msg()}
+const you=html=>post(`<div class="bub"><b class="who">You</b><p>${html}</p></div>`,'m-you');
+const coach=html=>post(`<div class="bub"><span class="clabel">Coach</span>${html}</div>`,'m-coach');
+const day=(img,when,what)=>post(scene(img,when,what),'m-day');
+function ask(html,bind){const c=$('#cmp');c.innerHTML=html;return new Promise(res=>{bind(c,v=>{c.onclick=null;c.innerHTML='';res(v)});const f=c.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true})})}
+const choose=(q,opts,col)=>ask(`<p class="cq" id="cq">${q}</p><div class="opts${col?' opts-col':''}" role="group" aria-labelledby="cq">${opts.map(o=>`<button type="button" class="opt ${o.cls||''}" data-v="${o.v}" ${o.key?`data-key="${o.key}" aria-keyshortcuts="${o.key}"`:''}>${o.label}${o.sub?`<span>${o.sub}</span>`:''}</button>`).join('')}</div>`,(c,done)=>{c.onclick=e=>{const b=e.target.closest('[data-v]');if(b)done(b.dataset.v)}});
+const cont=label=>ask(`<div class="btns"><button class="btn" type="button" data-v="1">${label}</button></div>`,(c,done)=>{c.onclick=e=>{if(e.target.closest('[data-v]'))done(1)}});
+document.addEventListener('keydown',e=>{if(!S||S.page!=='sim'||e.ctrlKey||e.metaKey||e.altKey||/input|textarea|select/i.test(e.target.tagName))return;const b=document.querySelector(`#cmp [data-key="${e.key.toUpperCase()}"]`);if(b){e.preventDefault();b.click()}});
+async function runSim(){try{await week1();await week2();await week3();await week4()}catch(e){if(e!==STOP)throw e}}
 
-/* WEEK 1: sort the work */
-V.week1=()=>{startClock();const d=D();if(S.i>=d.tasks.length)S.i=d.tasks.length-1;
- const [p,t,h]=d.tasks[S.i],done=S.a1.length>S.i;
- return `<div class="wrap stack">
- ${S.i===0?scene('week1','Week 1 &middot; Monday, 8:42 AM','A memo lands before your coffee cools.')+`<div class="memo"><span class="from">From your associate vice president</span><p>By Q4, every manager will show which work on their team AI is changing, which skills matter next, and what we are doing about it. Start by sorting your team&rsquo;s work. Be honest: most tasks are a mix.</p></div>`:''}
- <div class="count"><span><b>Week 1 &middot; Map the work.</b> Where does AI land on this task?</span><span>Task ${S.i+1} of ${d.tasks.length} &middot; Score ${a1Score()}</span></div>
- <article class="taskcard" aria-labelledby="tk">${av(p)}<div><p class="who"><b>${NAMES[p]}</b> &middot; ${d.roles[p]}</p><p class="task" id="tk">${t}</p><span class="chip">${h} hours a week</span></div>${S.timers&&!done?'<i class="timer" id="tm" aria-hidden="true"></i>':''}</article>
- <div class="choices" role="group" aria-labelledby="tk">${Object.entries(CAT).map(([k,c])=>`<button type="button" class="ch ${c.cls}" data-pick="${k}" aria-pressed="false" aria-keyshortcuts="${c.k}"><b>${c.ic}${c.n}<kbd aria-hidden="true">${c.k}</kbd></b><span>${c.d}</span></button>`).join('')}</div>
- <div id="fb"></div></div>`};
-after.week1=el=>{if(S.a1.length>S.i){showVerdict(S.a1[S.i].k,true);return}
- if(!S.timers)return;const bar=el.querySelector('#tm'),t0=performance.now();
- const run=now=>{const p=1-(now-t0)/CARD_MS;if(bar)bar.style.transform=`scaleX(${Math.max(p,0)})`;if(p<=0)return answer(null);raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)};
-function answer(k){cancelAnimationFrame(raf);if(S.a1.length>S.i)return;const [, , ,a,ok]=D().tasks[S.i];const pts=k===a?100:k&&k===ok?50:0;S.a1.push({k,pts});(pts===100?sfx.good:pts?sfx.ok:sfx.bad)();showVerdict(k,false)}
-function showVerdict(k,restore){const d=D(),[, , ,a,ok,why,note]=d.tasks[S.i],pts=S.a1[S.i].pts;
- document.querySelectorAll('[data-pick]').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',b.dataset.pick===k);if(b.dataset.pick!==a)b.classList.add('dim')});
- const tm=document.getElementById('tm');if(tm)tm.remove();
- const headTxt=k===null?'Time&rsquo;s up.':pts===100?'Strong call.':pts?'Defensible, not the best read.':'Not that one.';
- document.getElementById('fb').innerHTML=`<div class="verdict"><p class="vh">${headTxt} <span class="tag ${CAT[a].cls}">Best read: ${CAT[a].n}</span> <span>+${pts} points</span></p><p>${why}</p>${note?`<p class="datanote"><b>Data check.</b> ${note}</p>`:''}<button class="btn" type="button" id="nx">${S.i+1<d.tasks.length?'Next task':'See the exposure scan'}</button></div>`;
- if(!restore)say(`${headTxt} Best read: ${CAT[a].n}. ${pts} points. ${why}`);
- const nx=document.getElementById('nx');nx.onclick=()=>{if(S.i+1<d.tasks.length){S.i++;go('week1')}else go('scan')};if(!restore)nx.focus()}
-function a1Score(){return S.a1.reduce((s,x)=>s+x.pts,0)}
-document.addEventListener('keydown',e=>{if(S.page!=='week1'||e.ctrlKey||e.metaKey||e.altKey||/input|textarea/i.test(e.target.tagName))return;const m={a:'auto',g:'aug',h:'hum','1':'auto','2':'aug','3':'hum'}[e.key.toLowerCase()];if(m&&S.a1.length<=S.i){e.preventDefault();answer(m)}});
+const ASKS=[(t,h)=>`${t}. That is about ${h} hours of my week. Where should AI fit?`,(t,h)=>`Can I get your read on this one? ${t}. It takes me about ${h} hours a week.`,(t,h)=>`Here is a big one for me: ${t.charAt(0).toLowerCase()+t.slice(1)}, roughly ${h} hours every week.`];
+const ADE_ASK=(t,h)=>`My turn. ${t}. Only about ${h} hours a week, but it matters.`;
+const YOU={auto:'Let AI run it, with you checking the output.',aug:'Keep it yours, and use AI to speed it up.',hum:'Keep this one human.'};
+const REACT={100:['That matches what I see day to day.','Agreed. That frees me up for the harder stuff.','Makes sense to me.'],50:['Maybe. I think it is a bit more nuanced than that.','Could work, though I am not sure it is the best fit.'],0:['Hmm. I am not sure that is right for this one.','Honestly, that worries me a little.']};
 
-/* SCAN */
-V.scan=()=>{const d=D(),ex={};for(const [p,,h,a] of d.tasks){ex[p]=ex[p]||{h:0,e:0,auto:0,aug:0,hum:0};ex[p].h+=h;ex[p].e+=h*CAT[a].w;ex[p][a]+=h}
- const ids=PEOPLE.filter(p=>ex[p]).sort((x,y)=>ex[y].e/ex[y].h-ex[x].e/ex[x].h||(x==='leo'?-1:1));
- const total=d.tasks.reduce((s,x)=>s+x[2],0),freed=Math.round(d.tasks.reduce((s,x)=>s+x[2]*CAT[x[3]].f,0)),by=k=>d.tasks.filter(x=>x[3]===k).reduce((s,x)=>s+x[2],0);
- const acc=Math.round(a1Score()/Math.max(1,d.tasks.length));
- return `<div class="wrap stack">
- ${head('You are here: end of Week 1, what the map shows.','Week 1 result &middot; Exposure scan','Your newest person is the most <em>exposed</em>.','Exposure lives in tasks, not job titles. Every person has a mix. Across the wider economy more AI use augments people than replaces them, yet on most teams the most routine work sits with the newest people.')}
- <div class="two"><section class="panel board" aria-labelledby="exH"><h3 id="exH">AI exposure by person</h3><p class="hint">Share of each person&rsquo;s tracked hours, by the best read on each task.</p>
-  ${ids.map(p=>{const x=ex[p],pct=Math.round(x.e/x.h*100);return `<div class="row"><span class="nm">${av(p)}${NAMES[p]}</span><span class="rail" role="img" aria-label="${NAMES[p]}: ${x.auto} hours automate, ${x.aug} augment, ${x.hum} human-led">${['auto','aug','hum'].map(k=>`<i class="${CAT[k].cls}" style="width:${x[k]/x.h*100}%"></i>`).join('')}</span><span class="val">${pct}%</span></div>`}).join('')}
-  <p class="key"><span><i class="c-auto"></i>Automate</span><span><i class="c-aug"></i>Augment</span><span><i class="c-hum"></i>Human-led</span></p></section>
- <div class="stack" style="gap:14px"><div class="figs"><div class="fig1"><b>${freed} h</b><span>a week AI could free, of ${total} tracked</span></div><div class="fig1"><b>${by('aug')} h</b><span>augment, against ${by('auto')} h automate</span></div><div class="fig1"><b>${acc}%</b><span>your Week 1 accuracy</span></div></div>
-  <p class="callout">All of Leo&rsquo;s tracked work is automatable, and those tasks were Leo&rsquo;s training ground. Cut them without a plan and you cut the pipeline that produces your next Priya.</p>
-  <button class="btn" type="button" data-go="week2">Go to Week 2</button></div></div></div>`};
+async function week1(){const d=D(),L=picks(d);S.phase=1;drawCal();
+ day('week1','Week 1 &middot; Monday, 8:42 AM','A memo lands before your coffee cools.');setWhen('Week 1','Mon 8:42 AM');await sleep(600);
+ await msg('avp',`Welcome to ${d.name}. By Q4, every manager shows which work AI is changing on their team, which skills matter next, and what we are doing about it. Start by mapping your team&rsquo;s work this week.`,1000);
+ await msg('ade',`Morning, I&rsquo;m Ade. Everyone will bring you the things that eat their week. For each one, tell us where AI fits: <b>Automate</b> (AI does it, a person checks), <b>Augment</b> (a person leads, AI speeds it up), or <b>Human-led</b>.`,1100);
+ const times=['Mon 9:10 AM','Mon 11:30 AM','Tue 9:05 AM','Tue 2:40 PM','Wed 10:15 AM','Thu 1:20 PM','Fri 9:30 AM'];
+ for(let i=0;i<L.length;i++){const [p,t,h,a,ok,why,note]=L[i];setWhen('Week 1',times[i]);
+  await msg(p,(p==='ade'?ADE_ASK:ASKS[i%3])(t,h),900);
+  const k=await choose(`Where does AI fit in ${NAMES[p]}&rsquo;s task? Press A, G or H.`,Object.entries(CAT).map(([v,c])=>({v,cls:'opt-cat '+c.cls,key:c.k,label:`<b>${c.ic}${c.n}<kbd aria-hidden="true">${c.k}</kbd></b>`,sub:c.d})));
+  you(YOU[k]);const pts=k===a?100:k===ok?50:0;S.a1.push({k,pts});(pts===100?sfx.good:pts?sfx.ok:sfx.bad)();
+  const hx=S.hours[p]=S.hours[p]||{auto:0,aug:0,hum:0};hx[k]+=h;S.freed+=h*CAT[k].f;drawTeam();$('#hFree').textContent=Math.round(S.freed)+' h';
+  bump(pts===100?{out:2}:pts?{}:(k==='auto'&&a==='hum'?{qual:-3,trust:-2}:{trust:-2}));
+  await msg(p,REACT[pts][i%REACT[pts].length],700);
+  coach(`<p class="vh">${pts===100?'Strong call.':pts?'Defensible, not the best read.':'Not that one.'} <span class="tag ${CAT[a].cls}">Best read: ${CAT[a].n}</span></p><p>${why}</p>${note?`<p class="datanote"><b>Data check.</b> ${note}</p>`:''}`);
+  await sleep(1000)}
+ setWhen('Week 1','Fri 5:10 PM');
+ const tot=L.reduce((s,x)=>s+x[2],0),freed=Math.round(L.reduce((s,x)=>s+x[2]*CAT[x[3]].f,0)),by=k=>L.filter(x=>x[3]===k).reduce((s,x)=>s+x[2],0),acc=Math.round(S.a1.reduce((s,x)=>s+x.pts,0)/L.length);
+ await msg('ade','Notice something? Leo&rsquo;s routine work is the most automatable on the team, and it is how Leo has been learning the job. Cut it without a plan and we lose the pipeline that produces our next Priya.',1200);
+ coach(`<p class="vh">Your Week 1 map</p><div class="figs sm"><div class="fig1"><b>${freed} h</b><span>a week AI could free, of ${tot} tracked</span></div><div class="fig1"><b>${by('aug')} h</b><span>augment, against ${by('auto')} h automate</span></div><div class="fig1"><b>${acc}%</b><span>your accuracy</span></div></div><p>Exposure lives in tasks, not job titles. Across the wider economy more AI use augments people than replaces them, yet on most teams the most routine work sits with the newest people.</p>`);
+ await cont('Continue to Week 2')}
 
-/* WEEK 2: skills and roles */
-V.week2=()=>{const lock=S.skLocked,rl=S.rlLocked;return `<div class="wrap stack">
- ${scene('week2','Week 2 &middot; Wednesday, 2:00 PM','The team spreads the work across the table.')}
- ${head('You are here: Week 2, deciding what to grow.','Week 2 &middot; Skills and roles','Invest the freed hours in skills that <em>last</em>.','Pick three skills worth building on this team. Then decide who grows into the roles this new work creates.')}
- <div class="grid4" role="group" aria-label="Skills, choose three">${SKILLS.map(([id,n,ds,g,why])=>{const sel=S.skills.includes(id);
-  return `<button type="button" class="sk" data-skill="${id}" aria-pressed="${sel}" ${lock?'disabled':''}><b>${n}</b><span>${ds}</span>${lock&&(sel||g)?`<em>${g?(sel?'Durable, good pick. ':'Durable, worth a look. '):'Fragile. '}${why}</em>`:''}</button>`}).join('')}</div>
- ${lock?'':`<div class="btns"><button class="btn" type="button" id="lockSk" ${S.skills.length===3?'':'disabled'} aria-describedby="skHint">Lock in skills</button><span class="hint" id="skHint">${S.skills.length} of 3 chosen.</span></div>`}
- ${lock?`<section class="panel" aria-labelledby="rolesH"><h3 id="rolesH">Who grows into the new roles?</h3><p class="hint">Pick one person for each role. Grow from adjacent skills before you hire.</p>
-  ${ROLES.map(([n,ds,best,ok,why],ri)=>`<div class="rolerow"><div><h4 id="rl${ri}">${n}</h4><p class="hint">${ds}</p></div><div class="picks" role="group" aria-labelledby="rl${ri}">${PEOPLE.map(p=>`<button type="button" class="pick" data-role="${ri}" data-who="${p}" aria-pressed="${S.roles[ri]===p}" ${rl?'disabled':''}>${av(p)}${NAMES[p]}</button>`).join('')}</div>${rl?`<p class="fitline"><b>${S.roles[ri]===best?'Best fit.':S.roles[ri]===ok?'Workable.':'A stretch.'}</b> ${why}</p>`:''}</div>`).join('')}
-  <div class="btns">${rl?`<button class="btn" type="button" data-go="week3">Go to Week 3</button>`:`<button class="btn" type="button" id="lockRl" ${Object.keys(S.roles).length===3?'':'disabled'} aria-describedby="rlHint">Lock in roles</button><span class="hint" id="rlHint">${Object.keys(S.roles).length} of 3 roles filled.</span>`}</div></section>`:''}</div>`};
-function a2Score(){const sk=S.skills.filter(id=>SKILLS.find(s=>s[0]===id)[3]).length/3*100,rl=ROLES.reduce((s,r,i)=>s+(S.roles[i]===r[2]?100:S.roles[i]===r[3]?50:0),0)/3;return Math.round(sk*.5+rl*.5)}
+const SK=id=>SKILLS.find(s=>s[0]===id);
+function pickSkills(){const sel=[];return ask(`<p class="cq" id="cq">Choose three skills to build.</p><div class="opts" role="group" aria-labelledby="cq">${SKILLS.map(([id,n,ds])=>`<button type="button" class="opt" data-sk="${id}" aria-pressed="false"><b>${n}</b><span>${ds}</span></button>`).join('')}</div><div class="btns"><button class="btn" type="button" id="skGo" disabled>Lock in skills</button><span class="hint" id="skN">0 of 3 chosen.</span></div>`,(c,done)=>{c.onclick=e=>{const b=e.target.closest('[data-sk]');
+ if(b){const id=b.dataset.sk,i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else if(sel.length<3)sel.push(id);else{announce('You already chose three. Unselect one first.');return}
+  b.setAttribute('aria-pressed',sel.includes(id));c.querySelector('#skGo').disabled=sel.length!==3;c.querySelector('#skN').textContent=sel.length+' of 3 chosen.';beep(700,.04);return}
+ if(e.target.id==='skGo'&&sel.length===3)done(sel.slice())}})}
+async function week2(){const d=D();S.phase=2;drawCal();
+ day('week2','Week 2 &middot; Wednesday, 2:00 PM','The team spreads the work across the table.');setWhen('Week 2','Wed 2:00 PM');await sleep(500);
+ await msg('priya','We have training budget for three things this quarter. What should this team get better at?',900);
+ const picked=await pickSkills();S.skills=picked;
+ you(`Let&rsquo;s invest in ${list(picked.map(id=>SK(id)[1].toLowerCase()))}.`);
+ const good=picked.filter(id=>SK(id)[3]).length;bump({bench:good*2,qual:good-(3-good)*2});
+ await msg('priya',good===3?'Good picks. Those will still matter after the next tool update.':good===2?'Mostly solid. One of those may not age well.':'I worry a couple of those will be out of date by spring.',800);
+ coach(`<p class="vh">${good} of 3 durable.</p><ul class="clist">${picked.map(id=>{const s=SK(id);return `<li><b>${s[1]}:</b> ${s[3]?'durable.':'fragile.'} ${s[4]}</li>`}).join('')}</ul>`);
+ await sleep(900);setWhen('Week 2','Thu 10:00 AM');
+ await msg('ade','The work is changing shape, and three new kinds of roles are showing up. Who grows into each one?',900);
+ for(let ri=0;ri<ROLES.length;ri++){const [n,ds,best,ok,why]=ROLES[ri],third=PEOPLE.find(p=>p!=='ade'&&p!==best&&p!==ok),cands=PEOPLE.filter(p=>[best,ok,third].includes(p));
+  const who=await choose(`<b>${n}.</b> ${ds} Who grows into it?`,cands.map(p=>({v:p,cls:'opt-p',label:`${av(p)}<span class="pn">${NAMES[p]}<small>${d.roles[p]}</small></span>`})));
+  S.roles[ri]=who;you(`I would like ${NAMES[who]} to take on the ${n.toLowerCase().replace('ai','AI')} role.`);
+  const fit=who===best?2:who===ok?1:0;bump(fit===2?{bench:4,trust:1}:fit?{bench:1}:{trust:-2});(fit===2?sfx.good:fit?sfx.ok:sfx.bad)();
+  await msg(who,fit===2?'I would like that. It builds on what I already do.':fit?'I can try. It is a stretch, but I am in.':'Me? I am not sure that plays to my strengths.',800);
+  coach(`<p class="vh">${fit===2?'Best fit.':fit?'Workable.':'A stretch.'}</p><p>${why}</p>`);await sleep(800)}
+ await cont('Continue to Week 3')}
 
-/* WEEK 3: policy moment + decisions */
-function spent(){return S.acts.reduce((s,id)=>s+ACTIONS.find(a=>a[0]===id)[2],0)}
-V.week3=()=>{const d=D(),pol=POLICY(d).find(p=>p[0]===S.policy),rem=BUDGET-spent();return `<div class="wrap stack">
- ${scene('week3','Week 3 &middot; Thursday, 4:55 PM','A shortcut, a budget, and a decision to make.')}
- ${head('You are here: Week 3, making the calls.','Week 3 &middot; Decisions','Make the calls that shape the <em>year</em>.','First, a moment every manager meets. Then spend ten points of time and money on your plan.')}
- <section class="panel stack" aria-labelledby="polH"><h3 id="polH">4:55 PM. Leo is about to paste ${d.data} into a free public chatbot to finish a report tonight. What do you do?</h3>
-  <div class="d-choices" role="group" aria-labelledby="polH">${POLICY(d).map(([k,t])=>`<button type="button" data-pol="${k}" aria-pressed="${S.policy===k}" ${S.policy?'disabled':''}>${t}</button>`).join('')}</div>
-  ${pol?`<div class="verdict"><p class="vh">${pol[3]}</p><p>${pol[4]}</p></div>`:''}</section>
- ${S.policy?`<section class="stack" aria-labelledby="planH"><h3 id="planH" tabindex="-1">Your plan: ${rem} of ${BUDGET} points left</h3>
-  <div class="budget" aria-hidden="true">${Array.from({length:Math.max(BUDGET,spent())},(_,i)=>`<span class="coin ${i<rem?'':'off'}"></span>`).join('')}</div>
-  <div class="acts" role="group" aria-labelledby="planH">${ACTIONS.map(([id,fn,c])=>`<button type="button" class="ac" data-act="${id}" aria-pressed="${S.acts.includes(id)}"><span>${fn(d)}</span><span class="cost">${c<0?'+'+(-c)+' back':c+' pt'+(c>1?'s':'')}</span></button>`).join('')}</div>
-  <p class="hint">Effects stay hidden until the year plays out. Cutting a role gives points back.</p>
-  <div class="btns"><button class="btn" type="button" id="commit" ${S.acts.length?'':'disabled'} aria-describedby="cmHint">Commit the plan</button><span class="hint" id="cmHint">${S.acts.length?'Ready when you are.':'Choose at least one move.'}</span></div></section>`:''}</div>`};
+function policyCall(d){let left=20,timer;const r=run;return ask(`<p class="cq" id="cq">Leo is waiting. What do you say?</p><div class="cd" id="cdw"><span class="rail" aria-hidden="true"><i class="cdbar" id="cdb" style="width:100%"></i></span><span id="cdt">Leo hits enter in 20 seconds.</span><button type="button" class="btn btn-ghost sm" id="cdStop">Stop the clock</button></div><div class="opts opts-col" role="group" aria-labelledby="cq">${POLICY(d).map(([v,t])=>`<button type="button" class="opt" data-v="${v}">${t}</button>`).join('')}</div>`,(c,done)=>{
+ timer=setInterval(()=>{if(r!==run){clearInterval(timer);return}if(S.paused)return;left--;const b=c.querySelector('#cdb'),t=c.querySelector('#cdt');if(b)b.style.width=left/20*100+'%';if(t)t.textContent=`Leo hits enter in ${left} seconds.`;if(left===10)announce('10 seconds left.');if(left<=0){clearInterval(timer);done('timeout')}},1000);
+ c.onclick=e=>{if(e.target.id==='cdStop'){clearInterval(timer);c.querySelector('#cdw').innerHTML='<span class="hint">Clock stopped. Take your time.</span>';c.querySelector('[data-v]').focus();return}const b=e.target.closest('[data-v]');if(b){clearInterval(timer);done(b.dataset.v)}}})}
+function planBoard(d){const sel=[],sp=()=>sel.reduce((s,id)=>s+ACTIONS.find(a=>a[0]===id)[2],0);
+ return ask(`<p class="cq" id="cq">Spend up to ${BUDGET} points. Cutting a role gives points back.</p><div class="opts" role="group" aria-labelledby="cq">${ACTIONS.map(([id,fn,c])=>`<button type="button" class="opt opt-act" data-act="${id}" aria-pressed="false"><span style="color:inherit;font-size:.95rem">${fn(d)}</span><span class="cost">${c<0?'+'+(-c)+' back':c+' pt'+(c>1?'s':'')}</span></button>`).join('')}</div><div class="btns"><button class="btn" type="button" id="cmGo" disabled>Commit the plan</button><span class="hint" id="cmN">${BUDGET} of ${BUDGET} points left.</span></div>`,(c,done)=>{c.onclick=e=>{const b=e.target.closest('[data-act]');
+ if(b){const id=b.dataset.act,cost=ACTIONS.find(a=>a[0]===id)[2],i=sel.indexOf(id);
+  if(i>=0){if(sp()-cost<=BUDGET)sel.splice(i,1);else{announce('Removing that would put you over budget.');return}}else if(sp()+cost<=BUDGET)sel.push(id);else{sfx.bad();announce('Not enough points. Remove a move first.');return}
+  b.setAttribute('aria-pressed',sel.includes(id));const l=BUDGET-sp();c.querySelector('#cmN').textContent=l+' of '+BUDGET+' points left.';$('#hBudV').textContent=l;c.querySelector('#cmGo').disabled=!sel.length;beep(cost<0?260:700,.05);announce(l+' points left.');return}
+ if(e.target.id==='cmGo'&&sel.length)done(sel.slice())}})}
+async function week3(){const d=D();S.phase=3;drawCal();
+ day('week3','Week 3 &middot; Thursday, 4:55 PM','A shortcut, a budget, and a decision to make.');setWhen('Week 3','Thu 4:55 PM');await sleep(600);
+ await msg('leo',`Quick one. I am about to paste ${d.data} into a free public chatbot so I can finish tonight&rsquo;s report. Okay to go ahead?`,1000,true);
+ const k=await policyCall(d),pol=k==='timeout'?'a':k,P=POLICY(d).find(x=>x[0]===pol);S.policy=pol;
+ you(k==='timeout'?'(No answer.)':P[1]);(pol==='b'?sfx.good:sfx.bad)();
+ if(pol==='a')await msg('leo',k==='timeout'?'No reply, so I went ahead and pasted it. Report is done!':'Great, thanks. Done in five minutes.',800);
+ else if(pol==='b'){bump({qual:4,trust:2});await msg('leo',d.none?'Okay. I will finish it by hand tonight. I did not realize that data was off limits.':'Got it. I did not know about the data levels. Moving it now.',800)}
+ else{bump({trust:-6,out:-4});await msg('leo','A ban? Okay. I guess I will do it the old way.',800)}
+ coach(`<p class="vh">${k==='timeout'?'Time ran out.':P[3]}</p><p>${P[4]}</p>`);
+ await sleep(1000);setWhen('Week 3','Fri 9:00 AM');
+ await msg('ade','Last thing this week. Our associate vice president wants our plan by noon. We have ten points of time and money. What do we commit to?',1000);
+ $('#hBud').hidden=false;
+ const acts=await planBoard(d);S.acts=acts;
+ you(`Our plan: ${acts.map(id=>ACTIONS.find(a=>a[0]===id)[1](d)).join('; ')}.`);
+ const dl={};for(const id of acts)for(const m in EFFECT[id])dl[m]=(dl[m]||0)+EFFECT[id][m];bump(dl);
+ await msg('ade',acts.includes('cut')?'Understood. I will tell Leo myself. This is going to be hard on the team.':'Plan is in. Let us see how the year treats it.',900);
+ await cont('Fast forward to Q4')}
 
-/* WEEK 4: the year plays out */
-function add(dlt){for(const k in dlt)S.m[k]=Math.max(0,Math.min(100,S.m[k]+dlt[k]))}
-const has=id=>S.acts.includes(id);
 const EVENTS=[
  ['Q1','A new model drafts reports five times faster.',()=>{const r=[];
-  if(has('pilot')){add({out:14});r.push('Your pilot team puts it to work the same week.');
-   if(has('vuit')){add({out:4});r.push('Because you checked with VUIT first, the pilot scales without a pause.')}
-   else{add({out:-8});r.push('Your pilot pauses for a security review nobody requested up front.')}}
-  else if(has('show')||has('reskill')){add({out:6});r.push('Your team spots it and starts experimenting in approved tools.')}
-  else{add({out:-6});r.push('Other teams adopt it. Yours is still deciding.')}
-  if(S.m.trust>=65){add({out:5});r.push('High trust: people volunteer their own use cases.')}
-  if(S.m.trust<40){add({out:-5});r.push('Low trust: people hide how they use AI.')}return r}],
+  if(has('pilot')){add({out:14});r.push('Our pilot team put it to work the same week.');
+   if(has('vuit')){add({out:4});r.push('Because we checked with VUIT first, the pilot scaled without a pause.')}
+   else{add({out:-8});r.push('The pilot paused for a security review nobody requested up front.')}}
+  else if(has('show')||has('reskill')){add({out:6});r.push('The team spotted it and started experimenting in approved tools.')}
+  else{add({out:-6});r.push('Other teams adopted it. We are still deciding.')}
+  if(S.m.trust>=65){add({out:5});r.push('People are volunteering their own use cases.')}
+  if(S.m.trust<40){add({out:-5});r.push('People are hiding how they use AI.')}return r}],
  ['Q2',d=>`An AI-drafted message to ${d.stake} states a policy that does not exist.`,()=>{const r=[];
-  if(has('guard')){add({qual:12});r.push('The review checklist catches it before it goes out.')}
-  else{add({qual:-18,trust:-8});r.push('It went out. They caught it first.')}
-  if(S.policy==='a'){add({qual:-10,trust:-6});r.push('And the Week 3 shortcut surfaces: data went into a public tool. Cybersecurity opens an incident.')}
+  if(has('guard')){add({qual:12});r.push('The review checklist caught it before it went out.')}
+  else{add({qual:-18,trust:-8});r.push('It went out. They caught it before we did.')}
+  if(S.policy==='a'){add({qual:-10,trust:-6});r.push('And the Week 3 shortcut surfaced: data went into a public tool. Cybersecurity opened an incident.')}
   if(S.policy==='c'){add({qual:-6});r.push('Two people were using personal AI accounts anyway, out of sight.')}
   if(has('mandate')&&!has('guard')){add({qual:-6});r.push('Quota-driven drafts are piling up unchecked.')}
-  if(has('reskill')){add({qual:4});r.push('Your team now checks claims before anything ships.')}return r}],
+  if(has('reskill')){add({qual:4});r.push('The team now checks claims before anything ships.')}return r}],
  ['Q3','Ade announces retirement in 90 days.',()=>{const r=[];
-  if(has('know')){add({bench:12});r.push('Half of Ade&rsquo;s playbook is written down, and Leo has run it twice.')}
-  else if(has('ladder')){add({bench:-4});r.push('Leo is growing, but Ade&rsquo;s knowledge leaves with Ade.')}
-  else{add({bench:-16});r.push('Fifteen years of know-how walks out the door.')}
-  if(has('cut')){add({bench:-6,trust:-6});r.push('There is no junior left to inherit anything.')}return r}],
+  if(has('know')){add({bench:12});r.push('Half of my playbook is written down, and Leo has run it twice.')}
+  else if(has('ladder')){add({bench:-4});r.push('Leo is growing, but most of what I know leaves with me.')}
+  else{add({bench:-16});r.push('Fifteen years of know-how is about to walk out the door.')}
+  if(has('cut')){add({bench:-6,trust:-6});r.push('And there is no junior left to inherit anything.')}return r}],
  ['Q4','Your associate vice president asks: which roles change next year, and what is your talent plan?',()=>{const r=[],n=['ladder','reskill','pilot'].filter(has).length;
-  if(n>=2){add({out:6,bench:8});r.push('You answer with results from your own pilot and a growth path for each person.')}
-  else if(n===1){add({bench:2});r.push('You have part of a story.')}
-  else{add({bench:-8,trust:-6});r.push('You have opinions, not a plan.')}
-  if(has('cut')){add({trust:-8});r.push('Priya asks for a reference. Priya saw what happened to the exposed role.')}
-  if(has('talk')){add({trust:4});r.push('Nobody is surprised by the plan. You told them first.')}return r}]
+  if(n>=2){add({out:6,bench:8});r.push('We answered with results from our own pilot and a growth path for each person.')}
+  else if(n===1){add({bench:2});r.push('We had part of a story.')}
+  else{add({bench:-8,trust:-6});r.push('We had opinions, not a plan.')}
+  if(has('cut')){add({trust:-8});r.push('I asked you for a reference last week. I saw what happened to Leo&rsquo;s role.')}
+  if(has('talk')){add({trust:4});r.push('Nobody was surprised by the plan. You told us first.')}return r}]
 ];
-const word=v=>v>=60?'Strong':v>=40?'Watch':'At risk';
-function meters(prev){return `<div class="meters">${METERS.map(([k,n])=>{const v=S.m[k],dl=prev?v-prev[k]:0;
- return `<div class="mtr"><span>${n}</span><span class="rail" role="img" aria-label="${n} ${v} out of 100, ${word(v)}"><i class="${v>=60?'c-auto':v>=40?'c-aug':'c-hum'}" style="width:${v}%"></i></span><span class="st">${v} ${word(v)}${dl?`<span class="delta">${dl>0?'+':''}${dl}</span>`:''}</span></div>`}).join('')}</div>`}
-V.week4=()=>{const d=D();let title,body,prev=null;
- if(!S.committed){S.committed=true;S.m={out:50,qual:50,trust:50,bench:50};S.q=0;S.log=[];S.prev=[];for(const id of S.acts)add(EFFECT[id]);S.prev[0]={out:50,qual:50,trust:50,bench:50}}
- if(S.q===0){title='Your plan goes live.';body=`<p class="lead">${S.acts.map(id=>ACTIONS.find(a=>a[0]===id)[1](d)).join('. ')}.</p>`;prev=S.prev[0]}
- else{const [,ev,fn]=EVENTS[S.q-1];if(!S.log[S.q-1]){S.prev[S.q]={...S.m};S.log[S.q-1]=fn()}prev=S.prev[S.q];title=typeof ev==='function'?ev(d):ev;body=`<div class="log">${S.log[S.q-1].map(t=>`<div>${t}</div>`).join('')}</div>`}
- return `<div class="wrap stack">
- ${S.q===0?scene('week4','Week 4 &middot; Friday, then fast forward','The month ends. The year begins.'):''}
- ${head('You are here: Week 4, watching your plan meet the year.','Week 4 &middot; Fast forward to Q4','See what your plan <em>does</em>.','')}
- <div class="two"><section class="panel stack" aria-labelledby="qH"><span class="qlabel">${S.q===0?'Launch':EVENTS[S.q-1][0]}</span><h3 id="qH" style="font-family:var(--serif);font-weight:400;font-size:1.6rem">${title}</h3>${body}</section>
- <section class="panel stack" aria-labelledby="mH"><h3 id="mH">Team health</h3>${meters(prev)}</section></div>
- <div class="btns"><button class="btn" type="button" id="qNext">${S.q<4?'Next quarter':'Go to your debrief'}</button><span class="hint">${S.q===0?'Four quarters ahead.':'Quarter '+S.q+' of 4.'}</span></div></div>`};
-after.week4=()=>{const r=S.q?S.log[S.q-1].join(' '):'';say(`${S.q===0?'Plan in motion.':EVENTS[S.q-1][0]+'. '+r} Output ${S.m.out}, quality ${S.m.qual}, trust ${S.m.trust}, talent bench ${S.m.bench}.`)};
+async function week4(){const d=D();S.phase=4;drawCal();
+ day('week4','Week 4 &middot; Friday, then fast forward','The month ends. The year begins.');setWhen('Fast forward','The year');
+ const c=$('#cmp');c.innerHTML=`<div class="btns"><button class="btn btn-ghost" type="button" id="pz" aria-pressed="false">Pause</button><button class="btn btn-ghost" type="button" id="fw">Skip to the end</button><span class="hint">The year plays out on its own.</span></div>`;
+ c.onclick=e=>{if(e.target.id==='pz'){S.paused=!S.paused;e.target.setAttribute('aria-pressed',S.paused);e.target.textContent=S.paused?'Resume':'Pause'}if(e.target.id==='fw'){S.fast=true;S.paused=false}};
+ $('#hBud').hidden=true;await sleep(1400);const SPEAK=['dana','sam','ade','priya'],MON=['March','June','September','December'];
+ for(let q=0;q<4;q++){const [ql,ev,fn]=EVENTS[q];setWhen(ql,MON[q]);
+  post(`<div class="bub"><span class="qlabel">${ql} &middot; ${MON[q]}</span><p class="evt">${typeof ev==='function'?ev(d):ev}</p></div>`,'m-event');
+  await sleep(1500);const b={...S.m},lines=fn();
+  for(const l of lines)await msg(SPEAK[q],l,800);
+  drawHud(b);sfx.ok();await sleep(1800)}
+ c.onclick=null;S.paused=false;S.fast=false;await cont('See your results');go('debrief')}
 
 /* DEBRIEF */
 function profile(){const m=S.m,avg=(m.out+m.qual+m.trust+m.bench)/4,mn=Math.min(m.out,m.qual,m.trust,m.bench);
@@ -796,12 +894,15 @@ function profile(){const m=S.m,avg=(m.out+m.qual+m.trust+m.bench)/4,mn=Math.min(
  if(m.out>=65&&(m.trust<50||m.bench<50||m.qual<50))return ['The Accelerator','Fast, but quality, trust or your bench is borrowing against next year.'];
  if(m.out<50&&(m.trust>=60||m.qual>=60))return ['The Guardian','Safe and trusted, but the team is falling behind. Run a guarded pilot.'];
  return ['The Patcher','You plugged gaps one at a time. Next quarter, pick a direction and commit to it.']}
-V.debrief=()=>{clearInterval(tick);const d=D(),used=Math.max(0,Math.round(MONTH-left())),a1=Math.round(a1Score()/d.tasks.length),a2=a2Score(),pol=(POLICY(d).find(p=>p[0]===S.policy)||[0,0,0])[2],a3=Math.round((S.m.out+S.m.qual+S.m.trust+S.m.bench)/4),tot=Math.round(a1*.3+a2*.25+pol*.15+a3*.3),[pn,pd]=profile();
+function meters(){return `<div class="meters">${METERS.map(([k,n])=>{const v=S.m[k];return `<div class="mtr"><span>${n}</span><span class="rail" role="img" aria-label="${n} ${v} out of 100, ${word(v)}"><i class="${v>=60?'c-auto':v>=40?'c-aug':'c-hum'}" style="width:${v}%"></i></span><span class="st">${v} ${word(v)}</span></div>`}).join('')}</div>`}
+function a2Score(){const sk=S.skills.filter(id=>SK(id)[3]).length/3*100,rl=ROLES.reduce((s,r,i)=>s+(S.roles[i]===r[2]?100:S.roles[i]===r[3]?50:0),0)/3;return Math.round(sk*.5+rl*.5)}
+V.debrief=()=>{const d=D(),a1=Math.round(S.a1.reduce((s,x)=>s+x.pts,0)/7),a2=a2Score(),pol=(POLICY(d).find(p=>p[0]===S.policy)||[0,0,0])[2],a3=Math.round((S.m.out+S.m.qual+S.m.trust+S.m.bench)/4),tot=Math.round(a1*.3+a2*.25+pol*.15+a3*.3),[pn,pd]=profile();
  S.final={tot,pn};let best=tot;try{best=Math.max(tot,+localStorage.getItem('rw-best')||0);localStorage.setItem('rw-best',best)}catch(e){}
+ setWhen('Debrief','Q4 review');
  return `<div class="wrap stack">
  ${head('You are here: the debrief, what to take back to your real team.','Debrief &middot; '+d.name,'Take the month back to your real <em>team</em>.','')}
  <div class="two"><section class="arch" aria-labelledby="pH"><span class="mono">Your leadership profile</span><h2 id="pH" style="font-size:clamp(1.8rem,3.4vw,2.4rem)">${pn}</h2><p style="color:var(--tx2)">${pd}</p>
-  <div class="btns" style="align-items:flex-end;gap:24px"><span class="score" aria-label="Score ${tot} out of 100">${tot}</span><span class="hint">Map the work ${a1} &middot; Skills and roles ${a2} &middot; Data call ${pol} &middot; Plan ${a3}<br>Month used: ${Math.floor(used/60)}:${String(used%60).padStart(2,'0')} of 8:00 &middot; Best score ${best}</span></div></section>
+  <div class="btns" style="align-items:flex-end;gap:24px"><span class="score" aria-label="Score ${tot} out of 100">${tot}</span><span class="hint">Map the work ${a1} &middot; Skills and roles ${a2} &middot; Data call ${pol} &middot; Plan ${a3}<br>Best score ${best}</span></div></section>
   <section class="panel stack" aria-labelledby="hH"><h3 id="hH">Where your team ended Q4</h3>${meters()}</section></div>
  <h2>Five rules for your real <em>team</em>.</h2>
  <div class="lessons">
@@ -831,9 +932,9 @@ V.debrief=()=>{clearInterval(tick);const d=D(),used=Math.max(0,Math.round(MONTH-
   <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/" target="_blank" rel="noopener">World Economic Forum, Future of Jobs Report 2025</a></li>
   <li><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born" target="_blank" rel="noopener">Microsoft Work Trend Index 2025</a></li></ul></div></details></div>`};
 after.debrief=el=>{['m1','m2','m3','m4','m5'].forEach(id=>{const i=el.querySelector('#'+id);i.oninput=()=>{S.mm[id]=i.value;card()}});card();
- el.querySelector('#copy').onclick=()=>{const m=el.querySelector('#cmsg');(navigator.clipboard?navigator.clipboard.writeText(el.querySelector('#card').textContent):Promise.reject()).then(()=>{m.textContent='Copied. Paste it into your notes for your next one-on-one.';say('Card copied.')},()=>{m.textContent='Copy was blocked here. Select the card text and copy it.';say(m.textContent)})};
- el.querySelector('#again').onclick=()=>{const keep={sound:S.sound,ack:S.ack,timers:S.timers};S=Object.assign(fresh(),keep);$('#clock').innerHTML='8:00<small>month left</small>';go('setup')};
- el.querySelector('#fbS').onclick=()=>{const r=el.querySelector('input[name=rate]:checked'),m=el.querySelector('#fbMsg');m.textContent=r?'Thank you. This demo does not send responses yet.':'Choose a rating from 1 to 5 first.';say(m.textContent)}};
+ el.querySelector('#copy').onclick=()=>{const m=el.querySelector('#cmsg');(navigator.clipboard?navigator.clipboard.writeText(el.querySelector('#card').textContent):Promise.reject()).then(()=>{m.textContent='Copied. Paste it into your notes for your next one-on-one.';announce('Card copied.')},()=>{m.textContent='Copy was blocked here. Select the card text and copy it.';announce(m.textContent)})};
+ el.querySelector('#again').onclick=()=>{S=fresh();go('home')};
+ el.querySelector('#fbS').onclick=()=>{const r=el.querySelector('input[name=rate]:checked'),m=el.querySelector('#fbMsg');m.textContent=r?'Thank you. This demo does not send responses yet.':'Choose a rating from 1 to 5 first.';announce(m.textContent)}};
 function card(){const v=k=>(S.mm[k]||'').trim()||'(not mapped yet)',d=D();
  document.getElementById('card').textContent=`AI WORKFORCE READINESS: MANAGER'S CARD
 ${d.name} . Profile: ${S.final.pn} . Score ${S.final.tot}
@@ -853,24 +954,7 @@ ACT
 
 Five rules: map tasks, not jobs . redesign before you reduce . guard the bottom rung . grow durable skills . move small, guarded, and approved`}
 
-/* ═══════════ EVENTS ═══════════ */
-document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset;
- if(ds.go){if(ds.go==='week1')sfx.go();go(ds.go)}
- else if(ds.dept){S.dept=ds.dept;S.i=0;S.a1=[];beep(700,.04);go('setup');document.getElementById('teamH').focus();say(D().name+' selected. Meet your team, then start Week 1.')}
- else if(ds.pick)answer(ds.pick);
- else if(ds.skill){const i=S.skills.indexOf(ds.skill);if(i>=0)S.skills.splice(i,1);else if(S.skills.length<3)S.skills.push(ds.skill);else{say('You already chose three. Unselect one first.');return}beep(700,.04);go('week2');document.querySelector(`[data-skill="${ds.skill}"]`).focus();say(S.skills.length+' of 3 skills chosen.')}
- else if(b.id==='lockSk'){S.skLocked=true;sfx.good();go('week2');const h=document.getElementById('rolesH');h.tabIndex=-1;h.focus();say('Skills locked. Durable skills are marked. Now fill three roles.')}
- else if(ds.role){S.roles[ds.role]=ds.who;beep(700,.04);go('week2');document.querySelector(`[data-role="${ds.role}"][data-who="${ds.who}"]`).focus();say(NAMES[ds.who]+' chosen. '+Object.keys(S.roles).length+' of 3 roles filled.')}
- else if(b.id==='lockRl'){S.rlLocked=true;sfx.good();go('week2');const h=document.getElementById('rolesH');h.tabIndex=-1;h.focus();say('Roles locked. Fit for each role is shown.')}
- else if(ds.pol){S.policy=ds.pol;const p=POLICY(D()).find(x=>x[0]===ds.pol);(p[2]===100?sfx.good:sfx.bad)();go('week3');document.querySelector(`[data-pol="${ds.pol}"]`).focus();say(p[3]+' '+p[4])}
- else if(ds.act){const i=S.acts.indexOf(ds.act),c=ACTIONS.find(a=>a[0]===ds.act)[2];
-  if(i>=0){if(spent()-c<=BUDGET)S.acts.splice(i,1);else{say('Removing that would put you over budget.');return}}else if(spent()+c<=BUDGET)S.acts.push(ds.act);else{sfx.bad();say('Not enough points. Remove a move first.');return}
-  beep(c<0?260:700,.05);go('week3');document.querySelector(`[data-act="${ds.act}"]`).focus();say((BUDGET-spent())+' of '+BUDGET+' points left.')}
- else if(b.id==='commit'){S.committed=false;S.q=0;sfx.go();go('week4')}
- else if(b.id==='qNext'){if(S.q<4){S.q++;go('week4');document.getElementById('qNext').focus()}else go('debrief')}
-});
-
-S=fresh();go('home');drawClock();
+S=fresh();go('home');
 }
 </script>
 </body>

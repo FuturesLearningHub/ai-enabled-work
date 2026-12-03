@@ -36,14 +36,16 @@ The insight that makes this experience land: **the most automatable work on a te
 
 ## 3. How the build is structured (about 10 minutes)
 
+Version 3 plays as a live simulation on one screen. Your team messages you about their work, you reply, they react, and a team panel and four health meters (Output, Quality, Trust, Talent bench) move with every call. A clock in the header shows the simulated day and time.
+
 | Stage | Time | Objective covered | Mechanic |
 |---|---|---|---|
-| Setup | 1:30 | Stakes and rules | Hero with Bloom's-verb outcomes; educational-use acknowledgment with VUIT, Cybersecurity, HR and data-level guidance; the Chancellor's charge; search 91 departments and meet a six-person team whose roles match it |
-| Week 1 | 2:30 | Identify AI-exposed work | Monday 8:42 AM memo, then 8 department task cards (12 seconds each, timers optional): Automate, Augment or Human-led, with data checks on sensitive tasks. Ends with an exposure scan by person |
-| Week 2 | 2:00 | Critical skills and emerging talent needs | Pick 3 of 8 skills (5 durable, 3 fragile), then grow three emerging roles from inside the team |
-| Week 3 | 2:00 | Translate insight into action | Data-policy dilemma (Leo about to paste restricted data into a free chatbot), then 10 points across 11 actions, including a VUIT and Cybersecurity consult |
-| Week 4 | 1:00 | Consequences | Four quarters of events against Output, Quality, Trust and Talent bench; the Week 3 data call and the consult both change outcomes |
-| Debrief | 1:00 | Transfer | Leadership profile, five rules with sources, a policy reminder, a copyable manager's card, L1 rating and comment, glossary |
+| Start | 0:30 | Stakes and rules | One panel: pick your department from a dropdown, see your team, press Start. The ground rules and the Chancellor's charge sit below on the same page |
+| Week 1 | 3:00 | Identify AI-exposed work | Seven team members bring you a task each over the week. Reply Automate, Augment or Human-led (keys A, G, H); they react and a coach note gives the best read. Team bars fill as you map |
+| Week 2 | 2:00 | Critical skills and emerging talent needs | Priya asks for three skills to fund; Ade asks who grows into three new roles. The person you pick answers you |
+| Week 3 | 2:00 | Translate insight into action | Leo's urgent message: about to paste restricted data into a free chatbot, with a 20-second countdown you can stop. Then a 10-point plan |
+| Week 4 | 1:00 | Consequences | The year plays out on its own (pause and skip available): four quarters of events, team reactions, meters moving |
+| Debrief | 1:30 | Transfer | Leadership profile, five rules with sources, policy reminder, copyable manager's card, L1 rating and comment, glossary |
 
 Departments: all 91 on the Vanderbilt list, searchable on the setup screen and grouped into 14 work families (Business, Finance and Administration; Human Resources; Development and Alumni Relations; Admissions and Enrollment; Student Life and Career; Research Administration; Communications and Marketing; Facilities and Campus Operations; Academic and Library Services; Health, Wellness and Care; Technology and Data; Legal, Compliance and Risk; Public Safety and Transportation; Dining, Events and Athletics). Each department has its own signature task and its own data at stake in Week 3. Departments whose data should not go into any AI tool without approval (for example Childcare Center, Clinical Services, Police, Legal) get a different right answer in Week 3.
 
