@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a 10-minute command simulation for managers, tense and fast but never cartoonish
+   IDEA a transit-authority control room: the team's work runs as lines; you reroute it before Q4
+   PICTURE the live task card / exposure board / quarter-by-quarter meters, always the centre of the screen
+   COLOUR deep green ground #00463c, lime-white ink, coral for automate/trouble, lime for augment, sky for human
+   TYPE Inter Tight 800 for display, Inter for text
+   LAYOUT slim HUD bar on top, one stage below; on phones everything stacks in a single column */
+:root{color-scheme:dark;--bg:#00463c;--deep:#00322b;--panel:#0a5a4d;--line:#2f7d6f;--ink:#e6f5c8;--mute:#a9cdb9;--auto:#ff6f59;--aug:#d4f36b;--hum:#8fd3ff;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,88px)}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:22px}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hud{display:flex;align-items:center;gap:16px;padding:10px max(16px,3vw);background:var(--deep);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font:800 20px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.pips{display:flex;gap:6px;flex:1}
+.pip{height:6px;flex:1;max-width:70px;border-radius:3px;background:var(--line)}
+.pip.on{background:var(--aug)}
+.pip.now{background:var(--ink)}
+.clock{font:800 22px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock.late{color:var(--auto)}
+.hudbtn{background:none;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;font-size:14px}
+main:focus{outline:none}
+main{flex:1;overflow-y:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:24px}
+.lede{font-size:18px;max-width:62ch;color:var(--ink)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.btn{background:var(--ink);color:var(--deep);border:0;border-radius:10px;min-height:52px;padding:0 26px;font-weight:600;font-size:17px;justify-self:start}
+.btn:hover{background:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.ghost:hover{background:var(--panel)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.mem{display:flex;gap:12px;align-items:center;background:var(--deep);border-radius:12px;padding:10px 12px}
+.mem b{display:block;font-size:16px}
+.mem span{font-size:13px;color:var(--mute);line-height:1.3}
+.av{flex:none;display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.lines{position:relative;height:min(360px,60vw)}
+.lines svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* act 1 */
+.taskcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:var(--ink);color:var(--deep);border-radius:18px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
+.taskcard .who{font-weight:600;font-size:15px}
+.taskcard .who span{font-weight:400}
+.taskcard h2{margin:6px 0 10px;font-size:clamp(26px,3.6vw,40px)}
+.hrs{display:inline-block;background:var(--deep);color:var(--ink);border-radius:20px;padding:2px 12px;font-size:14px;white-space:nowrap}
+.timer{position:absolute;left:0;bottom:0;height:7px;background:var(--auto);width:100%;transform-origin:left}
+.count{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ch{border:0;border-radius:14px;min-height:96px;padding:14px;text-align:left;color:var(--deep);display:grid;gap:2px;align-content:start;transition:transform .12s}
+.ch:hover{transform:translateY(-2px)}
+.ch b{font:800 22px "Inter Tight",sans-serif}
+.ch span{font-size:14px;line-height:1.35}
+.ch kbd{font:600 12px Inter;opacity:.7}
+.c-auto{background:var(--auto)}.c-aug{background:var(--aug)}.c-hum{background:var(--hum)}
+.verdict{border-radius:14px;padding:18px 20px;display:grid;gap:8px;border:2px solid var(--line);background:var(--deep)}
+.verdict h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font:600 13px Inter;border-radius:20px;padding:2px 10px;color:var(--deep);white-space:nowrap}
+.flash{animation:flash .35s ease-out}
+@keyframes flash{from{transform:scale(.97);opacity:.3}to{transform:none;opacity:1}}
+/* bars */
+.board{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:12px;align-items:center}
+.row .nm{display:flex;gap:8px;align-items:center;font-weight:600}
+.bar{height:26px;background:var(--deep);border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fig1{background:var(--deep);border-radius:12px;padding:14px 16px}
+.fig1 b{display:block;font:800 clamp(30px,4vw,44px) "Inter Tight",sans-serif;line-height:1.05;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mute)}
+.callout{border-left:4px solid var(--auto);padding:4px 0 4px 16px;font-size:17px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+/* act 2 */
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.sk{background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:16px;text-align:left;display:grid;gap:6px;align-content:start;min-height:120px}
+.sk b{font:800 19px "Inter Tight",sans-serif;line-height:1.15}
+.sk span{font-size:14px;color:var(--mute);line-height:1.4}
+.sk.sel{border-color:var(--ink);background:var(--panel)}
+.sk.good{border-color:var(--aug)}
+.sk.bad{border-color:var(--auto)}
+.sk em{font-style:normal;font-size:14px;line-height:1.4}
+.rolerow{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.picks{display:flex;gap:8px;flex-wrap:wrap}
+.pick{display:flex;align-items:center;gap:8px;background:var(--deep);border:2px solid var(--line);border-radius:30px;padding:4px 14px 4px 4px;min-height:44px}
+.pick.sel{border-color:var(--ink);background:var(--panel)}
+.pick.best{border-color:var(--aug)}
+.pick.ok{border-color:var(--gold)}
+/* act 3 */
+.budget{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.coin{width:22px;height:22px;border-radius:50%;background:var(--gold)}
+.coin.off{background:var(--deep);border:1px solid var(--line)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ac{background:var(--deep);border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;min-height:76px}
+.ac.sel{border-color:var(--ink);background:var(--panel)}
+.ac .cost{font:800 18px "Inter Tight",sans-serif;white-space:nowrap}
+.ac.neg .cost{color:var(--aug)}
+.meters{display:grid;gap:12px}
+.mtr{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:15px}
+.mtr .bar{height:18px}
+.delta{font-size:13px;font-weight:600;margin-left:6px}
+.up{color:var(--aug)}.dn{color:var(--auto)}
+.qcard{display:grid;gap:10px}
+.qcard .q{font:800 15px "Inter Tight",sans-serif;color:var(--gold)}
+.log{display:grid;gap:6px;font-size:15px}
+.log div{padding-left:14px;border-left:3px solid var(--line)}
+/* debrief */
+.arch{background:var(--ink);color:var(--deep);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;gap:10px}
+.arch .score{font:800 clamp(56px,9vw,96px) "Inter Tight",sans-serif;line-height:.95}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.lesson{background:var(--deep);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start}
+.lesson b{font:800 18px "Inter Tight",sans-serif}
+.lesson span{font-size:15px}
+.lesson small{font-size:13px;color:var(--mute)}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:15px;font-weight:500}
+.form input{font:16px Inter;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 12px}
+pre.cardout{white-space:pre-wrap;background:var(--deep);border-radius:12px;padding:16px;font:14px/1.5 Inter;margin:0;overflow-wrap:anywhere}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+a{color:var(--hum)}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.lines{height:220px}}
+@media(max-width:600px){.choices{grid-template-columns:1fr}.ch{min-height:64px}.taskcard{grid-template-columns:1fr}.row{grid-template-columns:96px minmax(0,1fr) 46px}.row .nm svg{display:none}.mtr{grid-template-columns:72px minmax(0,1fr) 34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hud">
+  <span class="brand">Rewire</span>
+  <div class="pips" id="pips" aria-label="Mission progress"></div>
+  <span class="clock" id="clock" aria-live="off">10:00</span>
+  <button class="hudbtn" id="snd" aria-pressed="true">Sound on</button>
+</header>
+<main id="stage" tabindex="-1"></main>
+<script>
+{
+const TEAM={
+  priya:{n:'Priya',r:'Senior analyst',c:'#ffd166'},
+  marcus:{n:'Marcus',r:'Customer success lead',c:'#8fd3ff'},
+  dana:{n:'Dana',r:'Operations coordinator',c:'#d4f36b'},
+  leo:{n:'Leo',r:'Junior analyst, 8 months in',c:'#ff9f80'},
+  sam:{n:'Sam',r:'Content specialist',c:'#d6b8ff'},
+  ade:{n:'Ade',r:'Team lead, 15 years here',c:'#f4f4ee'}
+};
+const CAT={auto:{n:'Automate',d:'AI does it, a human spot-checks',c:'var(--auto)',w:.9,f:.7},
+  aug:{n:'Augment',d:'Human leads, AI speeds it up',c:'var(--aug)',w:.5,f:.3},
+  hum:{n:'Human-led',d:'Judgement, trust, accountability',c:'var(--hum)',w:.1,f:0}};
+const TASKS=[
+ ['leo','Pull weekly KPIs from three systems into the Monday deck',8,'auto','aug','Rules-based and repeatable: an agent can run it end to end with a spot-check. But this task is how Leo learned the business. Automate it and you must replace the learning, not just the hours.'],
+ ['priya','Explain to execs why churn spiked, and recommend a response',5,'aug','hum','AI finds the pattern and drafts the story in minutes. Priya owns the interpretation, the trade-offs and the recommendation.'],
+ ['marcus','Calm an escalated enterprise client who is threatening to leave',4,'hum','aug','Trust, empathy and accountability in real time. AI can brief Marcus beforehand; the conversation stays human.'],
+ ['dana','Triage and route about 200 inbound tickets a week',10,'auto','aug','High volume, clear rules, measurable accuracy. Automate it with an exception queue that Dana reviews.'],
+ ['sam','Write first drafts of help-centre articles',6,'aug','auto','AI drafts fast; Sam checks accuracy, voice and what customers really struggle with. Fully automated, the errors ship to customers.'],
+ ['ade','Coach a strong performer through a rough quarter',3,'hum',null,'Low exposure, high value. This is the work that holds a team together through change.'],
+ ['leo','Clean and reconcile messy spreadsheet exports',6,'auto','aug','Machines are faster and more accurate here. That is the second task gone from Leo’s week.'],
+ ['marcus','Write call summaries and CRM notes',5,'auto','aug','Transcription and summarising are mature. Marcus reviews and corrects in minutes instead of hours.'],
+ ['dana','Redesign client onboarding after a policy change',4,'aug','hum','AI maps the current process and proposes options. Dana owns the stakeholder trade-offs and the rollout.'],
+ ['priya','Build next quarter’s demand forecast',6,'aug','auto','AI speeds up the modelling, but someone has to question the assumptions and own the number.'],
+ ['sam','Negotiate launch dates with product and legal',3,'hum','aug','Influence across teams and making trade-offs stick. AI can prep the options; it can’t hold the room.'],
+ ['ade','Choose which vendor contract to renew, $400K on the line',2,'aug','hum','AI compares terms and risks in minutes. Ade makes and owns the call: accountability is the human part.']
+];
+const SKILLS=[
+ ['judge','AI output judgement','Spotting when the machine is confidently wrong.',1,'Every augmented task depends on it.'],
+ ['menus','Mastering one vendor’s AI tool','Every menu, every setting, certified.',0,'Half-life measured in months. Tools change; judgement transfers.'],
+ ['redesign','Workflow redesign','Rebuilding a process around AI instead of bolting AI on.',1,'This is where the freed hours become value.'],
+ ['prompts','A library of memorised prompts','Copy-paste incantations for every task.',0,'Models change how they respond. Teach thinking, not scripts.'],
+ ['trust','Client trust and complex problem-solving','The conversations no model should run.',1,'The work that stays human becomes the differentiator.'],
+ ['speed','Faster manual data entry','Shave seconds off every spreadsheet.',0,'Racing the machine at the thing it does best.'],
+ ['literacy','Data and AI literacy','Knowing what models can and can’t do, and reading the data behind them.',1,'The baseline for every role on the team.'],
+ ['coach','Coaching through change','Helping people let go of old tasks and own new ones.',1,'Your adoption rate is set by how people feel.']
+];
+const ROLES=[
+ ['AI workflow owner','Owns the redesigned triage and onboarding flows, tunes the agents, tracks accuracy.','dana','priya','Dana already runs the processes being redesigned. Adjacent skills beat a new hire.'],
+ ['Quality and verification lead','Sets the checks for anything AI produces that a client will see.','priya','sam','Priya already questions numbers for a living. Verification is analysis pointed at the machine.'],
+ ['Agent operator apprentice','Supervises AI agents on reporting work while learning the business.','leo','sam','Leo’s old tasks are gone; this rebuilds his ladder. Juniors who supervise agents still learn how the business works.']
+];
+const ACTIONS=[
+ ['pilot','Run a 2-week AI pilot on ticket triage',3,{out:8}],
+ ['ladder','Rebuild Leo’s role as an agent-operator apprenticeship',3,{bench:10,trust:4}],
+ ['guard','Human review checklist for anything client-facing',2,{qual:6}],
+ ['know','Pair Ade and Leo to capture Ade’s know-how',2,{bench:4}],
+ ['reskill','Team reskill sprint: judgement and AI literacy',3,{qual:6,bench:8}],
+ ['talk','Honest team conversation on what changes for each role',1,{trust:12}],
+ ['show','Weekly 15-minute AI show-and-tell, failures included',1,{trust:6,out:4}],
+ ['hire','Hire an external AI specialist',4,{out:8,trust:-4,bench:2}],
+ ['mandate','Mandate AI use: 20 prompts per person per day',1,{out:6,trust:-10,qual:-6}],
+ ['cut','Eliminate Leo’s role, since the work is automatable',-3,{out:4,trust:-18,bench:-20}]
+];
+const METERS=[['out','Output'],['qual','Quality'],['trust','Trust'],['bench','Talent bench']];
+const BUDGET=10, LIMIT=600, CARD_MS=9000;
+const $=s=>document.querySelector(s);
+const stage=$('#stage');
+let S, tick=null, raf=null, audio=null, soundOn=true;
+
+function fresh(){return {screen:'intro',t0:null,a1:[],i:0,skills:[],roles:{},acts:[],m:{out:50,qual:50,trust:50,bench:50},q:0,log:[],mm:{}}}
+
+/* sound */
+function beep(f,d=.08,type='square',v=.05){
+  if(!soundOn)return;
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;
+    o.connect(g);g.connect(audio.destination);const t=audio.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}
+}
+const sfx={good:()=>{beep(660);setTimeout(()=>beep(990),70)},ok:()=>beep(520,.12,'triangle'),bad:()=>beep(160,.22,'sawtooth',.06),tick:()=>beep(1200,.03,'sine',.03),go:()=>{beep(440);setTimeout(()=>beep(660),90);setTimeout(()=>beep(880,.15),180)}};
+$('#snd').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',soundOn)};
+
+/* avatars: geometric bust in the member's colour */
+function av(id,s=44){const c=TEAM[id].c;
+  return `<svg class="av" width="${s}" height="${s}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="${c}"/><path d="M8 44c1-9 7-14 14-14s13 5 14 14z" fill="#00322b"/><circle cx="22" cy="18" r="8" fill="#00322b"/><circle cx="25" cy="16" r="2.4" fill="${c}" opacity=".55"/></svg>`}
+
+/* clock */
+function startClock(){if(S.t0)return;S.t0=Date.now();clearInterval(tick);tick=setInterval(drawClock,250)}
+function left(){return S.t0?LIMIT-(Date.now()-S.t0)/1000:LIMIT}
+function drawClock(){const l=left(),a=Math.abs(Math.round(l)),el=$('#clock');
+  el.textContent=(l<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');el.classList.toggle('late',l<60)}
+const ORDER=['intro','act1','scan','act2','act3','sim','debrief'];
+function pips(){const idx={intro:-1,act1:0,scan:0,act2:1,act3:2,sim:2,debrief:3}[S.screen];
+  $('#pips').innerHTML=['Recon','Forge','Command','Debrief'].map((n,i)=>`<span class="pip ${i<idx?'on':i===idx?'now':''}" title="${n}"></span>`).join('')}
+function go(screen){S.screen=screen;cancelAnimationFrame(raf);pips();VIEWS[screen]();stage.scrollTop=0;stage.focus({preventScroll:true})}
+
+/* intro */
+function linesSvg(){
+  const ids=Object.keys(TEAM);
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Six team members as transit lines heading into Q4">
+  ${ids.map((id,i)=>{const y=40+i*44,c=TEAM[id].c,bend=150+i*18;
+    return `<path d="M20 ${y} H${bend} L${bend+40} ${150+(i-2.5)*12} H330" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="${y}" r="9" fill="${c}" stroke="#00322b" stroke-width="3"/>`}).join('')}
+  <circle cx="350" cy="150" r="34" fill="#00322b" stroke="#e6f5c8" stroke-width="4"/><text x="350" y="158" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="24" fill="#e6f5c8">Q4</text></svg>`}
+const VIEWS={};
+VIEWS.intro=()=>{
+  stage.innerHTML=`<div class="wrap">
+   <div class="hero"><div style="display:grid;gap:18px">
+     <h1>Rewire</h1>
+     <p class="lede">AI is about to land on your team’s work. You have ten minutes to see which work is exposed, decide which skills matter, and commit a plan before Q4 hits. Every call has consequences.</p>
+     <div class="key"><span><i style="background:var(--auto)"></i>Automate</span><span><i style="background:var(--aug)"></i>Augment</span><span><i style="background:var(--hum)"></i>Human-led</span></div>
+     <div class="btns"><button class="btn" data-go="act1" data-primary>Start the clock</button></div>
+     <p class="mute small">Four acts: Recon, Forge, Command, Debrief. Keys 1, 2, 3 work in Recon. Sound effects are short beeps.</p>
+   </div><div class="lines">${linesSvg()}</div></div>
+   <section class="panel" style="display:grid;gap:14px"><h3>Your team: Customer Operations, six people</h3>
+   <div class="roster">${Object.keys(TEAM).map(id=>`<div class="mem">${av(id)}<div><b>${TEAM[id].n}</b><span>${TEAM[id].r}</span></div></div>`).join('')}</div>
+   <p class="mute small">Fictional team for practice. In the debrief you map your real one.</p></section></div>`};
+
+/* act 1: recon */
+VIEWS.act1=()=>{startClock();S.i=Math.max(S.i,S.a1.length);if(S.i>=TASKS.length)return go('scan');sfx.tick();
+  const [p,t,h]=TASKS[S.i];
+  stage.innerHTML=`<div class="wrap">
+   <div class="count"><span><b>Act 1 · Recon.</b> Where does AI land on this task?</span><span>Task ${S.i+1} of ${TASKS.length} · Score ${a1Score()}</span></div>
+   <article class="taskcard flash">${av(p,64)}<div><div class="who">${TEAM[p].n} <span>· ${TEAM[p].r}</span></div><h2>${t}</h2><span class="hrs">${h} hours a week</span></div><i class="timer" id="tm"></i></article>
+   <div class="choices">${Object.entries(CAT).map(([k,c],j)=>`<button class="ch c-${k}" data-pick="${k}"><kbd>${j+1}</kbd><b>${c.n}</b><span>${c.d}</span></button>`).join('')}</div>
+   <div id="fb" aria-live="polite"></div></div>`;
+  const t0=performance.now(),bar=$('#tm');
+  const run=now=>{const p=1-(now-t0)/CARD_MS;bar.style.transform=`scaleX(${Math.max(p,0)})`;if(p<=0)return answer(null);raf=requestAnimationFrame(run)};
+  raf=requestAnimationFrame(run)};
+function answer(k){
+  cancelAnimationFrame(raf);if($('#fb').innerHTML)return;
+  const [p,,h,a,ok,why]=TASKS[S.i];const pts=k===a?100:k&&k===ok?50:0;
+  S.a1.push({k,pts});(pts===100?sfx.good:pts?sfx.ok:sfx.bad)();
+  stage.querySelectorAll('[data-pick]').forEach(b=>{b.disabled=true;b.style.opacity=b.dataset.pick===a?1:.35});
+  const head=k===null?'Time’s up':pts===100?'Strong call':pts?'Defensible, not optimal':'Missed it';
+  $('#fb').innerHTML=`<div class="verdict flash" style="border-color:${pts===100?'var(--aug)':pts?'var(--gold)':'var(--auto)'}">
+   <h3>${head} <span class="tag" style="background:${CAT[a].c}">Best read: ${CAT[a].n}</span> <span class="mute small">+${pts}</span></h3>
+   <p>${why}</p><button class="btn" data-next data-primary>${S.i+1<TASKS.length?'Next task':'See the exposure scan'}</button></div>`;
+  $('[data-next]').focus()}
+function a1Score(){return S.a1.reduce((s,x)=>s+x.pts,0)}
+
+/* exposure scan */
+function exposure(){const r={};for(const [p,,h,a] of TASKS){r[p]=r[p]||{h:0,e:0,auto:0,aug:0,hum:0};r[p].h+=h;r[p].e+=h*CAT[a].w;r[p][a]+=h}
+  return r}
+VIEWS.scan=()=>{const ex=exposure();const ids=Object.keys(ex).sort((a,b)=>ex[b].e/ex[b].h-ex[a].e/ex[a].h);
+  const total=TASKS.reduce((s,x)=>s+x[2],0),freed=Math.round(TASKS.reduce((s,x)=>s+x[2]*CAT[x[3]].f,0));
+  const byCat=k=>TASKS.filter(x=>x[3]===k).reduce((s,x)=>s+x[2],0);
+  const acc=Math.round(a1Score()/TASKS.length);
+  stage.innerHTML=`<div class="wrap">
+   <h2>The most exposed person on your team is your newest one</h2>
+   <div class="two"><section class="panel board"><h3>AI exposure by person</h3><p class="mute small">Share of each person’s tracked hours, split by the best read on each task.</p>
+    ${ids.map(id=>{const x=ex[id],pct=Math.round(x.e/x.h*100);return `<div class="row"><span class="nm">${av(id,28)}${TEAM[id].n}</span><span class="bar">${['auto','aug','hum'].map(k=>`<i style="width:0;background:${CAT[k].c}" data-w="${x[k]/x.h*100}"></i>`).join('')}</span><span class="val">${pct}%</span></div>`}).join('')}
+    <div class="key"><span><i style="background:var(--auto)"></i>Automate</span><span><i style="background:var(--aug)"></i>Augment</span><span><i style="background:var(--hum)"></i>Human-led</span></div></section>
+   <div style="display:grid;gap:12px"><div class="figs">
+    <div class="fig1"><b>${freed} h</b><span>a week freed, of ${total} tracked</span></div>
+    <div class="fig1"><b>${byCat('aug')} h</b><span>augment vs ${byCat('auto')} h automate</span></div>
+    <div class="fig1"><b>${acc}%</b><span>your recon accuracy</span></div></div>
+    <p class="callout">All of Leo’s tracked work is automatable. Those tasks were his training ground. Cut the tasks without a plan and you cut the pipeline that produces your next Priya.</p>
+    <p class="mute">Exposure lives in tasks, not job titles. Every person here has a mix, and more hours shift to augmentation than to automation.</p>
+    <button class="btn" data-go="act2" data-primary>Act 2: Forge the skills</button></div></div></div>`;
+  requestAnimationFrame(()=>stage.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'))};
+
+/* act 2: forge */
+VIEWS.act2=()=>{const lock=S.skLocked,rl=S.rlLocked;
+  stage.innerHTML=`<div class="wrap">
+   <div class="count"><span><b>Act 2 · Forge.</b> Reinvest the freed hours.</span><span>${S.skills.length} of 3 skills chosen</span></div>
+   <h2>Pick three skills worth building on this team</h2>
+   <div class="grid4">${SKILLS.map(([id,n,d,g,why])=>{const sel=S.skills.includes(id);
+     return `<button class="sk ${sel?'sel':''} ${lock&&sel?(g?'good':'bad'):''} ${lock&&!sel&&g?'good':''}" data-skill="${id}" ${lock?'disabled':''}><b>${n}</b><span>${d}</span>${lock?`<em class="${g?'up':'dn'}">${g?'Durable.':'Fragile.'} ${why}</em>`:''}</button>`}).join('')}</div>
+   ${lock?'':`<button class="btn" data-lockskills ${S.skills.length===3?'':'disabled'}>Lock in skills</button>`}
+   ${lock?`<section class="panel"><h3>Now: who grows into the roles this work creates?</h3><p class="mute small">Choose one person per role. Grow from adjacent skills before you hire.</p>
+    ${ROLES.map(([n,d,best,ok,why],ri)=>`<div class="rolerow"><div><b>${n}</b><p class="mute small">${d}</p></div><div class="picks">${Object.keys(TEAM).map(id=>{const sel=S.roles[ri]===id;
+      return `<button class="pick ${sel?'sel':''} ${rl&&id===best?'best':''} ${rl&&sel&&id===ok?'ok':''}" data-role="${ri}" data-who="${id}" ${rl?'disabled':''}>${av(id,34)}${TEAM[id].n}</button>`}).join('')}</div>${rl?`<p class="small">${S.roles[ri]===best?'<b class="up">Best fit.</b> ':S.roles[ri]===ok?'<b style="color:var(--gold)">Workable.</b> ':'<b class="dn">Stretch.</b> '}${why}</p>`:''}</div>`).join('')}
+    ${rl?`<button class="btn" data-go="act3" data-primary>Act 3: Take command</button>`:`<button class="btn" data-lockroles ${Object.keys(S.roles).length===3?'':'disabled'}>Lock in roles</button>`}</section>`:''}</div>`};
+function a2Score(){const sk=S.skills.filter(id=>SKILLS.find(s=>s[0]===id)[3]).length/3*100;
+  const rl=ROLES.reduce((s,r,i)=>s+(S.roles[i]===r[2]?100:S.roles[i]===r[3]?50:0),0)/3;return Math.round(sk*.5+rl*.5)}
+
+/* act 3: command */
+function spent(){return S.acts.reduce((s,id)=>s+ACTIONS.find(a=>a[0]===id)[2],0)}
+VIEWS.act3=()=>{const sp=spent(),rem=BUDGET-sp;
+  stage.innerHTML=`<div class="wrap">
+   <div class="count"><span><b>Act 3 · Command.</b> Four quarters to Q4. Choose your moves.</span><span>${rem} of ${BUDGET} points left</span></div>
+   <h2>Spend ten points of time and money. Then the year happens.</h2>
+   <div class="budget" aria-label="${rem} points left">${Array.from({length:Math.max(BUDGET,sp)},(_,i)=>`<span class="coin ${i<rem?'':'off'}"></span>`).join('')}</div>
+   <div class="acts">${ACTIONS.map(([id,n,c])=>`<button class="ac ${S.acts.includes(id)?'sel':''} ${c<0?'neg':''}" data-act="${id}" aria-pressed="${S.acts.includes(id)}"><span>${n}</span><span class="cost">${c<0?'+'+(-c):c}</span></button>`).join('')}</div>
+   <p class="mute small">Effects stay hidden until the quarters play out. Cutting a role refunds points.</p>
+   <button class="btn" data-commit data-primary ${S.acts.length?'':'disabled'}>Commit plan and run the year</button></div>`};
+function add(d){for(const k in d)S.m[k]=Math.max(0,Math.min(100,S.m[k]+d[k]))}
+const has=id=>S.acts.includes(id);
+const EVENTS=[
+ ['Q1','A new model drafts reports five times faster.',()=>{const r=[];
+   if(has('pilot')){add({out:14});r.push(['Your pilot team plugs it in the same week.',{out:14}])}
+   else if(has('show')||has('reskill')){add({out:6});r.push(['Your team spots it and starts experimenting.',{out:6}])}
+   else{add({out:-6});r.push(['Other teams adopt it. Yours is still deciding.',{out:-6}])}
+   if(S.m.trust>=65){add({out:5});r.push(['High trust: people volunteer their own use cases.',{out:5}])}
+   if(S.m.trust<40){add({out:-5});r.push(['Low trust: people hide how they use AI.',{out:-5}])}return r}],
+ ['Q2','An AI-drafted client email cites a policy that doesn’t exist.',()=>{const r=[];
+   if(has('guard')){add({qual:12});r.push(['The review checklist catches it before it ships.',{qual:12}])}
+   else{add({qual:-18,trust:-8});r.push(['The client caught it first.',{qual:-18,trust:-8}])}
+   if(has('mandate')&&!has('guard')){add({qual:-6});r.push(['Quota-driven drafts are piling up unchecked.',{qual:-6}])}
+   if(has('reskill')){add({qual:4});r.push(['Your team now knows to verify claims before sending.',{qual:4}])}return r}],
+ ['Q3','Ade announces retirement in 90 days.',()=>{const r=[];
+   if(has('know')){add({bench:12});r.push(['Half of Ade’s playbook is written down, and Leo has run it twice.',{bench:12}])}
+   else if(has('ladder')){add({bench:-4});r.push(['Leo is growing, but Ade’s knowledge leaves with Ade.',{bench:-4}])}
+   else{add({bench:-16});r.push(['Fifteen years of know-how walks out the door.',{bench:-16}])}
+   if(has('cut')){add({bench:-6,trust:-6});r.push(['There’s no junior left to inherit anything.',{bench:-6,trust:-6}])}return r}],
+ ['Q4','Your director asks: which roles change next year, and what’s your talent plan?',()=>{const r=[],n=['ladder','reskill','pilot'].filter(has).length;
+   if(n>=2){add({out:6,bench:8});r.push(['You answer with data from your own pilot and a growth path for each person.',{out:6,bench:8}])}
+   else if(n===1){add({bench:2});r.push(['You have part of a story.',{bench:2}])}
+   else{add({bench:-8,trust:-6});r.push(['You have opinions, not a plan.',{bench:-8,trust:-6}])}
+   if(has('cut')){add({trust:-8});r.push(['Priya asks for a reference. She saw what happened to the exposed role.',{trust:-8}])}
+   if(has('talk')){add({trust:4});r.push(['Nobody is surprised by the plan. You told them first.',{trust:4}])}return r}]
+];
+function meters(prev){return `<div class="meters">${METERS.map(([k,n])=>{const v=S.m[k],d=prev?v-prev[k]:0;
+  return `<div class="mtr"><span>${n}</span><span class="bar"><i style="width:${prev?prev[k]:v}%;background:${v>=60?'var(--aug)':v<40?'var(--auto)':'var(--gold)'}" data-w="${v}"></i></span><span class="val">${v}${d?`<span class="delta ${d>0?'up':'dn'}">${d>0?'+':''}${d}</span>`:''}</span></div>`}).join('')}</div>`}
+VIEWS.sim=()=>{const prev={...S.m};let title,body;
+  if(S.q===0){for(const id of S.acts)add(ACTIONS.find(a=>a[0]===id)[3]);title='Plan in motion';
+    body=`<p>Your moves land: ${S.acts.map(id=>ACTIONS.find(a=>a[0]===id)[1].toLowerCase()).join('; ')}.</p>`}
+  else{const [q,ev,fn]=EVENTS[S.q-1];const r=fn();S.log.push([q,ev,r]);title=ev;
+    body=`<div class="log">${r.map(([t])=>`<div>${t}</div>`).join('')}</div>`;(r.some(x=>Object.values(x[1]).some(v=>v<0))?sfx.bad:sfx.good)()}
+  stage.innerHTML=`<div class="wrap"><div class="count"><span><b>Act 3 · The year plays out.</b></span><span>${S.q===0?'Setup':'Quarter '+S.q+' of 4'}</span></div>
+   <div class="two"><section class="panel qcard flash"><span class="q">${S.q===0?'Q0':EVENTS[S.q-1][0]}</span><h2>${title}</h2>${body}</section>
+   <section class="panel" style="display:grid;gap:14px"><h3>Team health</h3>${meters(prev)}</section></div>
+   <button class="btn" data-q data-primary>${S.q<4?'Next quarter':'Debrief'}</button></div>`;
+  requestAnimationFrame(()=>stage.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'))};
+
+/* debrief */
+function archetype(){const m=S.m,avg=(m.out+m.qual+m.trust+m.bench)/4,mn=Math.min(m.out,m.qual,m.trust,m.bench);
+  if(has('cut'))return ['The Cutter','You banked the savings and spent the bench. Output held for a quarter; the team that remains is smaller, warier and has no one coming up behind it.'];
+  if(avg>=66&&mn>=55)return ['The Architect','You redesigned the work and grew the people doing it. That is the job.'];
+  if(m.out>=65&&(m.trust<50||m.bench<50||m.qual<50))return ['The Accelerator','Fast, but quality, trust or bench is borrowing against next year.'];
+  if(m.out<50&&(m.trust>=60||m.qual>=60))return ['The Guardian','Safe and trusted, but the team is falling behind the curve. Run a pilot.'];
+  return ['The Patcher','You plugged gaps one at a time. Next quarter, pick a direction and commit to it.']}
+VIEWS.debrief=()=>{clearInterval(tick);const used=Math.round(LIMIT-left()),a1=Math.round(a1Score()/TASKS.length),a2=a2Score(),
+  a3=Math.round((S.m.out+S.m.qual+S.m.trust+S.m.bench)/4),tot=Math.round(a1*.3+a2*.3+a3*.4),[an,ad]=archetype();
+  S.final={tot,a1,a2,a3,an,used};try{localStorage.setItem('rewire-best',Math.max(tot,+localStorage.getItem('rewire-best')||0))}catch(e){}
+  stage.innerHTML=`<div class="wrap">
+   <div class="two"><section class="arch"><span>Your command profile</span><h2>${an}</h2><p>${ad}</p>
+    <div style="display:flex;gap:24px;align-items:end;flex-wrap:wrap"><span class="score">${tot}</span><span>Recon ${a1} · Forge ${a2} · Command ${a3}<br>Time ${Math.floor(used/60)}:${String(used%60).padStart(2,'0')} of 10:00</span></div></section>
+    <section class="panel" style="display:grid;gap:14px"><h3>Where your team ended Q4</h3>${meters()}</section></div>
+   <h2>Five rules to take back to your team</h2>
+   <div class="lessons">
+    <div class="lesson"><b>Map tasks, not jobs</b><span>Exposure lives in tasks. Every role is a mix, so a job-title view hides both the risk and the opportunity.</span><small>Task-level method used by Anthropic’s Economic Index and the ILO 2025 exposure index.</small></div>
+    <div class="lesson"><b>Redesign before you reduce</b><span>More AI use augments people than replaces them. Plan for new workflows first.</span><small>Anthropic Economic Index, Jan 2026: 52% augmentation vs 45% automation.</small></div>
+    <div class="lesson"><b>Guard the bottom rung</b><span>Entry-level tasks are the most automatable, and they were how juniors learned. Rebuild that ladder on purpose.</span><small>Shown in Recon: Leo’s tracked work is fully exposed.</small></div>
+    <div class="lesson"><b>Invest in durable skills</b><span>Judgement, redesign, literacy and trust outlast any one tool.</span><small>WEF Future of Jobs 2025: analytical thinking is the top core skill; 63% of employers cite skill gaps as the main barrier.</small></div>
+    <div class="lesson"><b>Move small, visible and guarded</b><span>Pilots, review checklists and honest conversations beat quotas and surprises.</span><small>Shown in Command: guardrails and trust decided Q2 and Q4.</small></div>
+   </div>
+   <section class="panel two"><form class="form" id="mf"><h3>Your Monday move: map your real team</h3>
+     <label for="m1">A task on my team AI could take over<input id="m1" autocomplete="off" placeholder="Weekly status report compilation"></label>
+     <label for="m2">A task AI could speed up, with a human leading<input id="m2" autocomplete="off" placeholder="Drafting client proposals"></label>
+     <label for="m3">A task that must stay human<input id="m3" autocomplete="off" placeholder="Hard conversations with key accounts"></label>
+     <label for="m4">Someone who could grow into a new AI-era role<input id="m4" autocomplete="off" placeholder="Our ops coordinator, as workflow owner"></label>
+     <label for="m5">First move I’ll make before Friday<input id="m5" autocomplete="off" placeholder="Run a 30-minute task-mapping session with the team"></label></form>
+    <div style="display:grid;gap:12px;align-content:start"><h3>Commander’s card</h3><pre class="cardout" id="card"></pre>
+     <div class="btns"><button class="btn" id="copy">Copy card</button><button class="btn ghost" data-restart>Play again</button></div><p class="mute small" id="cmsg" aria-live="polite"></p></div></section></div>`;
+  const ins=['m1','m2','m3','m4','m5'];for(const id of ins){const el=document.getElementById(id);el.value=S.mm[id]||'';el.oninput=()=>{S.mm[id]=el.value;card()}}card()};
+function card(){const v=k=>(S.mm[k]||'').trim()||'(not yet mapped)';
+  $('#card').textContent=`REWIRE · Commander’s card
+Profile: ${S.final.an} · Score ${S.final.tot}
+
+MAP
+  Automate: ${v('m1')}
+  Augment:  ${v('m2')}
+  Human-led: ${v('m3')}
+
+GROW
+  ${v('m4')}
+
+ACT
+  This week: ${v('m5')}
+  From the sim: ${S.acts.filter(a=>a!=='cut'&&a!=='mandate').map(id=>ACTIONS.find(x=>x[0]===id)[1]).join('; ')||'none chosen'}
+
+Five rules: map tasks not jobs · redesign before you reduce · guard the bottom rung · invest in durable skills · move small, visible and guarded`}
+
+/* events */
+stage.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.go){if(d.go==='act1')sfx.go();go(d.go)}
+  else if(d.pick)answer(d.pick);
+  else if('next' in d){S.i++;go('act1')}
+  else if(d.skill){const i=S.skills.indexOf(d.skill);if(i>=0)S.skills.splice(i,1);else if(S.skills.length<3)S.skills.push(d.skill);beep(700,.04,'sine');go('act2')}
+  else if('lockskills' in d){S.skLocked=true;sfx.good();go('act2')}
+  else if(d.role){S.roles[d.role]=d.who;beep(700,.04,'sine');go('act2')}
+  else if('lockroles' in d){S.rlLocked=true;sfx.good();go('act2')}
+  else if(d.act){const i=S.acts.indexOf(d.act),c=ACTIONS.find(a=>a[0]===d.act)[2];
+    if(i>=0){if(spent()-c<=BUDGET)S.acts.splice(i,1)}else if(spent()+c<=BUDGET)S.acts.push(d.act);else{sfx.bad();return}
+    beep(c<0?220:700,.05,'sine');go('act3')}
+  else if('commit' in d){S.q=0;sfx.go();go('sim')}
+  else if('q' in d){if(S.q<4){S.q++;go('sim')}else go('debrief')}
+  else if('restart' in d){S=fresh();go('intro')}
+  else if(b.id==='copy'){navigator.clipboard?.writeText($('#card').textContent).then(()=>$('#cmsg').textContent='Copied. Paste it into your 1:1 notes or team channel.',()=>$('#cmsg').textContent='Copy was blocked here. Select the card text and copy it.')}});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(S.screen==='act1'&&!$('#fb')?.innerHTML){const k={'1':'auto','2':'aug','3':'hum',a:'auto',g:'aug',h:'hum'}[e.key.toLowerCase()];if(k){e.preventDefault();answer(k)}}
+  else if(e.key==='Enter'&&document.activeElement===stage){const p=stage.querySelector('[data-primary]:not(:disabled)');if(p){e.preventDefault();p.click()}}});
+
+function start(data){S=Object.assign(fresh(),data&&data.screen?data:{});
+  if(S.t0){clearInterval(tick);tick=setInterval(drawClock,250)}
+  if(S.screen==='sim'){S.screen='act3';S.m={out:50,qual:50,trust:50,bench:50};S.log=[]}
+  go(S.screen);drawClock()}
+window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
