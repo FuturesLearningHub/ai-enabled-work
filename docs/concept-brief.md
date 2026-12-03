@@ -1,10 +1,12 @@
-# Rewire: concept brief
+# AI Workforce Readiness: A Month in the Life, concept brief
 
 **Goal (from the brief):** by Q4, managers can identify AI-exposed work, critical skills and emerging talent needs on their teams, and turn those insights into practical workforce actions.
 
 **Constraints:** web-based, 10 minutes or less, experiential rather than traditional training.
 
-**Recommendation:** build **Rewire**, a 10-minute command simulation in four acts. A working prototype is in `index.html` at the repo root. Open it in any browser; it has no build step or dependencies beyond Google Fonts.
+**Recommendation:** build a 10-minute "month in the life" simulation in the Vanderbilt brand. The working build is `index.html` at the repo root with its `assets/` folder. It is a static site with no build step, ready for GitHub and Vercel.
+
+**Version 2 changes:** Vanderbilt brand and identity (vu-course-builder skill), a setup with an educational-use gate and Vanderbilt data rules, the Chancellor's charge, eight department packs, painted scenes and team portraits, a Week 3 data-policy dilemma, and a consult-VUIT action that changes Q1.
 
 ---
 
@@ -12,11 +14,11 @@
 
 | Insight | Evidence | How it shows up in Rewire |
 |---|---|---|
-| Exposure is a property of **tasks**, not jobs | Task-level methods underpin the Anthropic Economic Index, the ILO–NASK 2025 index, the Australian Gen AI capacity study and the UK Civil Service job-redesign study | Act 1 breaks six roles into 12 tasks and asks managers to classify each one |
-| **Augmentation** generally outweighs automation | Anthropic Economic Index (Jan 2026 report, Aug–Nov 2025 usage): 52% augmentation vs 45% automation. Australian study: Gen AI is "more likely to enhance workers' efforts … rather than replace them" | Scoring rewards "augment" for judgement-heavy tasks; the scan shows more hours shifting to augmentation |
+| Exposure is a property of **tasks**, not jobs | Task-level methods underpin the Anthropic Economic Index, the ILO and NASK 2025 index, the Australian Gen AI capacity study and the UK Civil Service job-redesign study | Act 1 breaks six roles into 12 tasks and asks managers to classify each one |
+| **Augmentation** generally outweighs automation | Anthropic Economic Index (Jan 2026 report, August to November 2025 usage): 52% augmentation vs 45% automation. Australian study: Gen AI is "more likely to enhance workers' efforts … rather than replace them" | Scoring rewards "augment" for judgement-heavy tasks; the scan shows more hours shifting to augmentation |
 | Workplace **decisions**, not the technology alone, set the outcome | Australian Jobs and Skills study; BCG 2026 "AI will reshape more jobs than it replaces" | Act 3 runs the same year under different plans and shows how the outcome changes |
-| **Skills gaps** are the main barrier; analytical thinking is the top core skill | WEF Future of Jobs 2025: 63% of employers cite skill gaps as the major barrier for 2025–2030; analytical thinking is the most sought-after core skill | Act 2 makes managers choose between durable and fragile skills |
-| Managers are taking on **AI upskilling and "human–agent" team design** | Microsoft Work Trend Index 2025 ("Frontier Firm"): human–agent ratio as a new metric, managers expect AI training to become a team responsibility | Emerging roles in Act 2 (workflow owner, verification lead, agent-operator apprentice) |
+| **Skills gaps** are the main barrier; analytical thinking is the top core skill | WEF Future of Jobs 2025: 63% of employers cite skill gaps as the major barrier for 2025 to 2030; analytical thinking is the most sought-after core skill | Act 2 makes managers choose between durable and fragile skills |
+| Managers are taking on **AI upskilling and "human and agent" team design** | Microsoft Work Trend Index 2025 ("Frontier Firm"): human and agent ratio as a new metric, managers expect AI training to become a team responsibility | Emerging roles in Act 2 (workflow owner, verification lead, agent-operator apprentice) |
 | Serious games work when they offer **authentic dilemmas, simulated interpersonal dynamics and feedback that reinforces behaviour change** | 2024 Delphi study of leadership serious-game experts (GALA); gameplay data from ~7,900 managers making 150+ simulated decisions (Interactive Learning Environments, 2024). Caveat: the evidence base is mostly small studies | Every choice gets immediate consequences and a short rationale; nothing is a pass/fail quiz |
 
 The insight that makes this experience land: **the most automatable work on a team usually sits with its most junior people, and those tasks are how juniors learn.** Managers who cut the tasks without redesigning the role break their own talent pipeline. Rewire is built so managers discover that themselves in minute three, not read it on a slide.
@@ -29,18 +31,21 @@ The insight that makes this experience land: **the most automatable work on a te
 | B | **Mirror mode: bring your own team** | Manager enters their real team's roles; AI (Claude API) breaks roles into tasks, scores exposure and drafts a plan | Maximum transfer; output is directly usable | Needs data-privacy review and an LLM backend; no "aha" moment from a safe practice run first | Add as Act 5 / phase 2 |
 | C | **The Last Analyst: branching narrative** | Story-led: one employee's year as AI lands, told through Slack-style messages; manager's replies change the ending | Emotional and memorable; great for the trust and talent-ladder lessons | Weaker on the analytical "map the work" skill; branching content is costly to write | Use as the Act 3 event style |
 | D | **Red-team the org chart** | Manager plays against an AI "efficiency consultant" pushing cuts and has to defend or redesign each role with evidence | Very "hardcore"; trains argument and evidence | Adversarial framing can reinforce fear; needs a live LLM | Optional follow-up for senior leaders |
-| E | **Cohort war room: live multiplayer** | 5–8 managers run the same sim in real time, see each other's choices on a shared leaderboard, then a facilitator debriefs | Social proof and peer learning; great for leadership offsites | Needs scheduling and a backend; not self-serve | Phase 3, reusing Rewire's engine |
+| E | **Cohort war room: live multiplayer** | 5 to 8 managers run the same sim in real time, see each other's choices on a shared leaderboard, then a facilitator debriefs | Social proof and peer learning; great for leadership offsites | Needs scheduling and a backend; not self-serve | Phase 3, reusing Rewire's engine |
 | F | **Time-machine letters** | Each team member sends the manager a message "from 2028" based on the plan the manager chose | Strong emotional close | Thin on its own | Folded into the Rewire debrief roadmap |
 
-## 3. How Rewire is structured (about 9 minutes)
+## 3. How the build is structured (about 10 minutes)
 
-| Act | Time | Objective covered | Mechanic |
+| Stage | Time | Objective covered | Mechanic |
 |---|---|---|---|
-| Intro | 0:30 | Stakes | Ten-minute mission clock starts; meet a six-person team |
-| 1. Recon | 2:30 | Identify AI-exposed work | 12 task cards, 9 seconds each: Automate, Augment or Human-led. Partial credit for defensible calls. Ends with an exposure board by person and the "newest person is most exposed" reveal |
-| 2. Forge | 2:00 | Critical skills and emerging talent needs | Pick 3 of 8 skills (5 durable, 3 fragile decoys). Then grow three emerging roles from inside the team, scored on adjacent-skill fit |
-| 3. Command | 3:00 | Translate insight into workforce actions | Ten points across ten actions (pilots, apprenticeships, guardrails, knowledge capture, reskilling, transparency, versus quotas, outside hires and cutting a role). Four quarterly events test the plan against Output, Quality, Trust and Talent bench |
-| Debrief | 1:00 | Transfer | Command profile (Architect, Accelerator, Guardian, Patcher, Cutter), five rules with sources, and a "Monday move" form that builds a copyable Commander's card for the manager's real team |
+| Setup | 1:30 | Stakes and rules | Hero with Bloom's-verb outcomes; educational-use acknowledgment with VUIT, Cybersecurity, HR and data-level guidance; the Chancellor's charge; pick one of eight departments and meet a six-person team whose roles match it |
+| Week 1 | 2:30 | Identify AI-exposed work | Monday 8:42 AM memo, then 8 department task cards (12 seconds each, timers optional): Automate, Augment or Human-led, with data checks on sensitive tasks. Ends with an exposure scan by person |
+| Week 2 | 2:00 | Critical skills and emerging talent needs | Pick 3 of 8 skills (5 durable, 3 fragile), then grow three emerging roles from inside the team |
+| Week 3 | 2:00 | Translate insight into action | Data-policy dilemma (Leo about to paste restricted data into a free chatbot), then 10 points across 11 actions, including a VUIT and Cybersecurity consult |
+| Week 4 | 1:00 | Consequences | Four quarters of events against Output, Quality, Trust and Talent bench; the Week 3 data call and the consult both change outcomes |
+| Debrief | 1:00 | Transfer | Leadership profile, five rules with sources, a policy reminder, a copyable manager's card, L1 rating and comment, glossary |
+
+Departments (illustrative, editable in the `DEPTS` array): Finance and Business Operations, Human Resources, Development and Alumni Relations, Undergraduate Admissions, Student Affairs, Research Administration, Communications and Marketing, Facilities and Campus Operations.
 
 ## 4. Measuring progress toward the Q4 goal
 
@@ -50,9 +55,9 @@ The insight that makes this experience land: **the most automatable work on a te
 
 ## 5. Build roadmap
 
-1. **Now (prototype, done):** single-file web app, all four acts, keyboard and touch, mobile layout, no backend.
-2. **Pilot (2–3 weeks):** test with 10–15 managers; tune task cards, scoring and event wording; add xAPI/SCORM wrapper; accessibility audit (WCAG 2.1 AA).
-3. **Role packs (3–4 weeks):** swap the fictional team per function (Sales, Finance, HR, Engineering, Field Ops) using the same engine. Content lives in plain arrays at the top of the script.
+1. **Now (done):** static site in the Vanderbilt brand, eight department packs, WCAG 2.2 AA gate passed, deployable to Vercel.
+2. **Pilot (2 to 3 weeks):** test with 10 to 15 managers; tune task cards, scoring and event wording; add xAPI/SCORM wrapper; VUIT, Cybersecurity and HR review of the policy wording.
+3. **Department packs:** replace the eight illustrative departments with the real list and have a manager from each review the tasks.
 4. **Mirror mode (phase 2):** optional Act 5 where a manager enters real roles and an LLM drafts a task map and exposure read, with privacy review first.
 5. **Cohort war room (phase 3):** live multiplayer version for leadership offsites.
 

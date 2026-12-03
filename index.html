@@ -3,442 +3,710 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rewire</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>AI Workforce Readiness: A Month in the Life</title>
+<meta name="description" content="A Vanderbilt University simulation for managers: spend a month with a team as AI arrives, map exposed work, grow the right skills, and commit a plan before Q4.">
+<meta name="theme-color" content="#1C1C1C">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-96.png" sizes="96x96" type="image/png">
+<!--
+  AI WORKFORCE READINESS: A MONTH IN THE LIFE
+  Built to the vu-course-builder brand, copy and accessibility rules.
+  This is a timed simulation, so it uses its own screen router in place of the
+  Working Smarter book pager; it still exposes html.paged, #main > .page and
+  window.chartPager.go(n) so tools/a11y-audit.mjs can walk every screen.
+  [EDIT] placeholders: program contact address (footer), feedback destination (debrief).
+  Content arrays (DEPTS, SKILLS, ACTIONS) sit at the top of the script.
+  Storage: nothing typed is stored or sent. One localStorage key, rw-best, keeps a best score.
+-->
 <style>
-/* VOICE occasion: a 10-minute command simulation for managers, tense and fast but never cartoonish
-   IDEA a transit-authority control room: the team's work runs as lines; you reroute it before Q4
-   PICTURE the live task card / exposure board / quarter-by-quarter meters, always the centre of the screen
-   COLOUR deep green ground #00463c, lime-white ink, coral for automate/trouble, lime for augment, sky for human
-   TYPE Inter Tight 800 for display, Inter for text
-   LAYOUT slim HUD bar on top, one stage below; on phones everything stacks in a single column */
-:root{color-scheme:dark;--bg:#00463c;--deep:#00322b;--panel:#0a5a4d;--line:#2f7d6f;--ink:#e6f5c8;--mute:#a9cdb9;--auto:#ff6f59;--aug:#d4f36b;--hum:#8fd3ff;--gold:#ffd166}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(44px,8vw,88px)}
-h2{font-size:clamp(30px,4.4vw,48px)}
-h3{font-size:22px}
-p{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hud{display:flex;align-items:center;gap:16px;padding:10px max(16px,3vw);background:var(--deep);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.brand{font:800 20px "Inter Tight",sans-serif;letter-spacing:-.02em}
-.pips{display:flex;gap:6px;flex:1}
-.pip{height:6px;flex:1;max-width:70px;border-radius:3px;background:var(--line)}
-.pip.on{background:var(--aug)}
-.pip.now{background:var(--ink)}
-.clock{font:800 22px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.clock.late{color:var(--auto)}
-.hudbtn{background:none;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;font-size:14px}
-main:focus{outline:none}
-main{flex:1;overflow-y:auto;padding:clamp(20px,4vw,48px) max(16px,4vw)}
-.wrap{max-width:1120px;margin:0 auto;display:grid;gap:24px}
-.lede{font-size:18px;max-width:62ch;color:var(--ink)}
-.mute{color:var(--mute)}
-.small{font-size:14px}
-.btn{background:var(--ink);color:var(--deep);border:0;border-radius:10px;min-height:52px;padding:0 26px;font-weight:600;font-size:17px;justify-self:start}
-.btn:hover{background:#fff}
-.btn:disabled{opacity:.4;cursor:default}
-.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
-.ghost:hover{background:var(--panel)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
-.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.mem{display:flex;gap:12px;align-items:center;background:var(--deep);border-radius:12px;padding:10px 12px}
-.mem b{display:block;font-size:16px}
-.mem span{font-size:13px;color:var(--mute);line-height:1.3}
-.av{flex:none;display:block}
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.lines{position:relative;height:min(360px,60vw)}
-.lines svg{position:absolute;inset:0;width:100%;height:100%}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-/* act 1 */
-.taskcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:var(--ink);color:var(--deep);border-radius:18px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
-.taskcard .who{font-weight:600;font-size:15px}
-.taskcard .who span{font-weight:400}
-.taskcard h2{margin:6px 0 10px;font-size:clamp(26px,3.6vw,40px)}
-.hrs{display:inline-block;background:var(--deep);color:var(--ink);border-radius:20px;padding:2px 12px;font-size:14px;white-space:nowrap}
-.timer{position:absolute;left:0;bottom:0;height:7px;background:var(--auto);width:100%;transform-origin:left}
-.count{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@font-face{font-family:"Libre Caslon Display";src:url(assets/fonts/libre-caslon-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url(assets/fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Caslon Text";src:url(assets/fonts/libre-caslon-text-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Antonio";src:url(assets/fonts/antonio-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+ --vu-black:#1C1C1C; --vu-white:#FFFFFF; --vu-gold:#CFAE70; --vu-oak:#946E24; --vu-highlight:#ECB748;
+ --vu-cream:#F5F3EF; --vu-sand:#E0D5C0; --vu-gray-l:#E4E4E4; --vu-gray-d:#777777; --vu-sky:#B3C9CD; --vu-sage:#8BA18E;
+ --metal:linear-gradient(135deg,#FEEEB6 0%,#CFAE70 45%,#B49248 100%);
+ --serif:"Libre Caslon Display",Georgia,serif; --serif-it:"Libre Caslon Text",Georgia,serif;
+ --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --cond:"Antonio","Arial Narrow",sans-serif;
+ --r:4px; --ease:cubic-bezier(.33,1,.68,1); --nav-h:72px;
+}
+.th-dark{--bg:#1C1C1C;--tx:#FFFFFF;--tx2:#BDBDBD;--tx3:#A3A3A3;--eyebrow:#CFAE70;--acc:#CFAE70;--link:#CFAE70;--strong:#ECB748;--focus:#ECB748;--card:#262624;--card2:#212120;--bd:rgba(255,255,255,.15);--bdg:rgba(207,174,112,.45);--btn-bg:#CFAE70;--btn-tx:#1C1C1C;--btn-hv:#ECB748;--tint:rgba(207,174,112,.14);--rail:#141414;background:var(--bg);color:var(--tx)}
+.th-cream{--bg:#F5F3EF;--tx:#1C1C1C;--tx2:#555555;--tx3:#6E6E6E;--eyebrow:#1C1C1C;--acc:#946E24;--link:#1C1C1C;--strong:#1C1C1C;--focus:#946E24;--card:#FFFFFF;--card2:#FFFFFF;--bd:#E0D5C0;--bdg:#946E24;--btn-bg:#1C1C1C;--btn-tx:#FFFFFF;--btn-hv:#946E24;--tint:#FFFFFF;--rail:#E4E4E4;background:var(--bg);color:var(--tx)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#1C1C1C}
+body{font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:#FFFFFF;overflow:hidden;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--focus,#ECB748);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:400;background:#CFAE70;color:#1C1C1C;padding:12px 20px;border-radius:4px;font-weight:600}
+.skip:focus{left:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em;color:var(--tx);text-wrap:balance}
+h1 em,h2 em{font-family:var(--serif-it);font-style:italic}
+h1{font-size:clamp(2.4rem,6vw,4.6rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+h3,h4{font-family:var(--sans);font-weight:600;line-height:1.3;color:var(--tx)}
+h3{font-size:1.2rem}
+h4{font-size:1.02rem}
+p{max-width:66ch}
+.mono{font-family:var(--cond);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px}
+.tick{width:26px;height:2px;background:var(--acc)}
+.you-are{display:block;font-family:var(--cond);font-weight:700;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tx3);margin-bottom:10px}
+.lead{font-size:1.125rem;color:var(--tx2);margin-top:14px}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,5vw,48px)}
+header.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:200;background:#1C1C1C;border-bottom:1px solid rgba(207,174,112,.25)}
+.bar{display:flex;align-items:center;gap:16px;height:100%;max-width:1440px;margin:0 auto;padding:0 clamp(12px,3vw,32px)}
+.logo{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none;flex:0 1 auto}
+.logo img{height:36px;width:auto;flex:none}
+.lockup-div{width:1px;align-self:stretch;min-height:22px;background:#946E24;flex:none}
+.lockup-name{font-family:var(--cond);font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:#CFAE70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal{display:flex;gap:4px;flex:1;justify-content:center;list-style:none}
+.cal li{font-family:var(--cond);font-weight:700;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:#A3A3A3;border:1px solid rgba(255,255,255,.16);border-radius:2px;padding:4px 8px;white-space:nowrap}
+.cal li.done{color:#1C1C1C;background:#CFAE70;border-color:#CFAE70}
+.cal li.now{color:#FFFFFF;border-color:#ECB748}
+.clock{font-family:var(--cond);font-weight:700;font-size:1.2rem;letter-spacing:.04em;color:#FFFFFF;white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto}
+.clock small{font-size:.66rem;color:#A3A3A3;display:block;line-height:1}
+.navbtn{min-height:44px;padding:0 12px;border:1px solid rgba(255,255,255,.25);border-radius:4px;background:transparent;color:#FFFFFF;cursor:pointer;font-family:var(--cond);font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.navbtn:hover{border-color:#CFAE70}
+.navbtn[aria-pressed="true"]{border-color:#CFAE70;color:#CFAE70}
+html.paged main#main{position:fixed;top:var(--nav-h);bottom:0;left:0;right:0;overflow:hidden;background:#1C1C1C}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;visibility:hidden;outline:none;display:flex;flex-direction:column}
+.page.cur{visibility:visible;z-index:2;animation:pgIn .35s var(--ease) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(12px)}}
+.page > .body{flex:1 0 auto;padding-block:clamp(24px,4vh,48px)}
+.stack{display:grid;gap:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:4px;border:1px solid transparent;cursor:pointer;font-weight:500;font-size:.98rem;background:var(--btn-bg);color:var(--btn-tx);transition:background-color .2s ease-out,border-color .2s ease-out;justify-self:start;text-decoration:none}
+.btn:hover{background:var(--btn-hv)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--tx);border-color:var(--bd)}
+.btn-ghost:hover{background:transparent;border-color:var(--bdg)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hint{font-size:.875rem;color:var(--tx3)}
+.hero{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero-photo{position:absolute;right:0;top:0;bottom:0;width:55%;height:100%;object-fit:cover;opacity:.5;mask-image:linear-gradient(90deg,transparent,#1C1C1C 45%);-webkit-mask-image:linear-gradient(90deg,transparent,#1C1C1C 45%)}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,28,28,.92) 0%,rgba(28,28,28,.7) 55%,rgba(28,28,28,.3))}
+.hero .wrap{position:relative;z-index:2;padding-block:clamp(28px,6vh,72px)}
+.metal{color:#FFFFFF}
+.metal em{color:#CFAE70}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.metal em{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.12em}}
+.outcomes{list-style:none;display:grid;gap:8px;margin-top:18px;max-width:64ch}
+.outcomes li{position:relative;padding-left:24px;color:var(--tx2)}
+.outcomes li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:2px;background:var(--acc)}
+.outcomes b{color:var(--tx);font-weight:600}
+.meta-line{font-family:var(--cond);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tx3);margin-top:18px}
+.hv-toggle{position:absolute;right:16px;bottom:16px;z-index:3;background:#1C1C1C}
+.hw-mini{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin-top:22px;padding-top:12px;border-top:1px solid var(--bd);counter-reset:hm}
+.hw-mini li{counter-increment:hm;font-size:.85rem;color:var(--tx2)}
+.hw-mini li::before{content:counter(hm,decimal-leading-zero) "  ";font-family:var(--cond);font-weight:700;color:var(--eyebrow)}
+.scene{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--bdg);background:#141414}
+.scene img{width:100%;height:auto;aspect-ratio:16/6;object-fit:cover}
+.scene figcaption{position:absolute;inset:auto 0 0 0;padding:18px clamp(14px,3vw,28px);background:linear-gradient(0deg,rgba(28,28,28,.94),rgba(28,28,28,.6) 70%,rgba(28,28,28,0));display:grid;gap:4px}
+.scene .when{font-family:var(--cond);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#CFAE70}
+.scene .what{font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.7rem);color:#FFFFFF;line-height:1.2}
+.memo{border:1px solid var(--bd);border-left:3px solid var(--acc);border-radius:var(--r);background:var(--card);padding:18px 20px;display:grid;gap:6px}
+.memo .from{font-family:var(--cond);font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--eyebrow)}
+.memo p{color:var(--tx2)}
+.panel{border:1px solid var(--bd);border-radius:var(--r);background:var(--card);padding:clamp(16px,2.6vw,28px)}
+.evidence .e-label{display:block;font-family:var(--cond);font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--eyebrow);margin-bottom:6px}
+.evidence{border:1px solid var(--bd);border-left:3px solid var(--acc);border-radius:var(--r);background:var(--card);padding:16px 20px}
+.evidence p{color:var(--tx2);font-size:.95rem;max-width:none}
+.evidence .e-src{display:block;margin-top:10px;padding-top:8px;border-top:1px solid var(--bd);font-size:.83rem;color:var(--tx3)}
+.honest{border:2px solid var(--acc);border-radius:var(--r);background:var(--card);padding:clamp(18px,3vw,28px);display:grid;gap:12px}
+.honest ul{display:grid;gap:8px;padding-left:20px;color:var(--tx2)}
+.honest li b{color:var(--tx)}
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.mem{display:flex;gap:12px;align-items:center;border:1px solid var(--bd);background:var(--card2);border-radius:var(--r);padding:10px 12px}
+.mem img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--bdg)}
+.mem b{display:block;font-size:1rem;color:var(--tx)}
+.mem span{display:block;font-size:.83rem;color:var(--tx2);line-height:1.35}
+.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.dept{text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:var(--r);padding:14px 16px;min-height:76px;cursor:pointer;display:grid;gap:2px}
+.dept b{font-size:1rem;color:var(--tx)}
+.dept span{font-size:.83rem;color:var(--tx2);line-height:1.4}
+.dept:hover{border-color:var(--bdg)}
+.dept[aria-pressed="true"]{border:2px solid var(--acc);background:var(--tint)}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer;font-weight:500}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:#946E24;flex:none}
+.count{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--tx2)}
+.count b{color:var(--tx)}
+.taskcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;border:1px solid var(--bdg);background:var(--card);border-radius:var(--r);padding:clamp(18px,3vw,30px);position:relative;overflow:hidden}
+.taskcard img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--bdg)}
+.taskcard .who{font-size:.95rem;color:var(--tx2)}
+.taskcard .who b{color:var(--tx)}
+.taskcard .task{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.15;margin:6px 0 10px;color:var(--tx)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--cond);font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tx2);border:1px solid var(--bd);border-radius:var(--r);padding:5px 10px;white-space:nowrap}
+.timer{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--acc);transform-origin:left}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ch{border:0;border-radius:14px;min-height:96px;padding:14px;text-align:left;color:var(--deep);display:grid;gap:2px;align-content:start;transition:transform .12s}
+.ch{border:2px solid transparent;border-radius:var(--r);min-height:92px;padding:14px 16px;text-align:left;color:#1C1C1C;display:grid;gap:2px;align-content:start;cursor:pointer;transition:transform .15s ease-out}
 .ch:hover{transform:translateY(-2px)}
-.ch b{font:800 22px "Inter Tight",sans-serif}
-.ch span{font-size:14px;line-height:1.35}
-.ch kbd{font:600 12px Inter;opacity:.7}
-.c-auto{background:var(--auto)}.c-aug{background:var(--aug)}.c-hum{background:var(--hum)}
-.verdict{border-radius:14px;padding:18px 20px;display:grid;gap:8px;border:2px solid var(--line);background:var(--deep)}
-.verdict h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.tag{font:600 13px Inter;border-radius:20px;padding:2px 10px;color:var(--deep);white-space:nowrap}
-.flash{animation:flash .35s ease-out}
-@keyframes flash{from{transform:scale(.97);opacity:.3}to{transform:none;opacity:1}}
-/* bars */
+.ch b{font-family:var(--cond);font-weight:700;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.ch span{font-size:.9rem;line-height:1.35}
+.ch svg{width:18px;height:18px}
+.ch kbd{margin-left:auto;font:600 .72rem var(--sans);border:1px solid #1C1C1C;border-radius:2px;padding:0 5px}
+.c-auto{background:#8BA18E}.c-aug{background:#CFAE70}.c-hum{background:#B3C9CD}
+.ch[aria-pressed="true"]{border-color:var(--tx)}
+.ch.dim{opacity:.4}
+.verdict{border:1px solid var(--bd);border-left:4px solid var(--acc);border-radius:var(--r);background:var(--card2);padding:16px 20px;display:grid;gap:8px}
+.verdict .vh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600;color:var(--tx)}
+.tag{font-family:var(--cond);font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;padding:4px 9px;color:#1C1C1C;white-space:nowrap}
+.verdict p{color:var(--tx2)}
+.datanote{font-size:.9rem;border-top:1px dashed var(--bd);padding-top:8px;color:var(--tx2)}
+.datanote b{color:var(--tx)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
 .board{display:grid;gap:10px}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:12px;align-items:center}
-.row .nm{display:flex;gap:8px;align-items:center;font-weight:600}
-.bar{height:26px;background:var(--deep);border-radius:6px;overflow:hidden;display:flex}
-.bar i{display:block;height:100%;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.fig1{background:var(--deep);border-radius:12px;padding:14px 16px}
-.fig1 b{display:block;font:800 clamp(30px,4vw,44px) "Inter Tight",sans-serif;line-height:1.05;white-space:nowrap}
-.fig1 span{font-size:14px;color:var(--mute)}
-.callout{border-left:4px solid var(--auto);padding:4px 0 4px 16px;font-size:17px}
-.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
-/* act 2 */
-.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.sk{background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:16px;text-align:left;display:grid;gap:6px;align-content:start;min-height:120px}
-.sk b{font:800 19px "Inter Tight",sans-serif;line-height:1.15}
-.sk span{font-size:14px;color:var(--mute);line-height:1.4}
-.sk.sel{border-color:var(--ink);background:var(--panel)}
-.sk.good{border-color:var(--aug)}
-.sk.bad{border-color:var(--auto)}
-.sk em{font-style:normal;font-size:14px;line-height:1.4}
-.rolerow{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:12px;align-items:center}
+.row .nm{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--tx)}
+.row .nm img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.rail{height:24px;background:var(--rail);border-radius:2px;overflow:hidden;display:flex;border:1px solid var(--bd)}
+.rail i{display:block;height:100%;transition:width .4s var(--ease)}
+.val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;color:var(--tx)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--tx2)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.fig1{border:1px solid var(--bd);background:var(--card);border-radius:var(--r);padding:14px 16px}
+.fig1 b{display:block;font-family:var(--cond);font-weight:700;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.05;color:var(--eyebrow);white-space:nowrap}
+.fig1 span{font-size:.85rem;color:var(--tx2)}
+.callout{border-left:3px solid var(--acc);padding:4px 0 4px 16px;font-size:1.05rem;color:var(--tx)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sk{text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px;align-content:start;min-height:112px;cursor:pointer}
+.sk b{font-weight:600;font-size:1rem;color:var(--tx)}
+.sk span{font-size:.86rem;color:var(--tx2);line-height:1.4}
+.sk[aria-pressed="true"]{border:2px solid var(--acc);background:var(--tint)}
+.sk em{font-style:normal;font-size:.86rem;line-height:1.4;color:var(--tx);border-top:1px dashed var(--bd);padding-top:6px;margin-top:4px}
+.sk[disabled]{cursor:default}
+.rolerow{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--bd)}
 .picks{display:flex;gap:8px;flex-wrap:wrap}
-.pick{display:flex;align-items:center;gap:8px;background:var(--deep);border:2px solid var(--line);border-radius:30px;padding:4px 14px 4px 4px;min-height:44px}
-.pick.sel{border-color:var(--ink);background:var(--panel)}
-.pick.best{border-color:var(--aug)}
-.pick.ok{border-color:var(--gold)}
-/* act 3 */
+.pick{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--card2);border-radius:30px;padding:4px 14px 4px 4px;min-height:44px;cursor:pointer;color:var(--tx)}
+.pick img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.pick[aria-pressed="true"]{border:2px solid var(--acc);background:var(--tint)}
+.fitline{font-size:.9rem;color:var(--tx2)}
+.fitline b{color:var(--tx)}
+.d-choices{display:grid;gap:8px}
+.d-choices button{text-align:left;border:1px solid var(--bd);background:var(--card2);color:var(--tx2);border-radius:var(--r);min-height:48px;padding:12px 16px;cursor:pointer;line-height:1.45}
+.d-choices button:hover{border-color:var(--bdg);color:var(--tx)}
+.d-choices button[aria-pressed="true"]{border:2px solid var(--acc);color:var(--tx);background:var(--tint)}
 .budget{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.coin{width:22px;height:22px;border-radius:50%;background:var(--gold)}
-.coin.off{background:var(--deep);border:1px solid var(--line)}
+.coin{width:20px;height:20px;border-radius:50%;background:var(--acc);border:1px solid var(--acc)}
+.coin.off{background:transparent;border-color:var(--bd)}
 .acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.ac{background:var(--deep);border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;min-height:76px}
-.ac.sel{border-color:var(--ink);background:var(--panel)}
-.ac .cost{font:800 18px "Inter Tight",sans-serif;white-space:nowrap}
-.ac.neg .cost{color:var(--aug)}
+.ac{text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;min-height:72px;cursor:pointer;color:var(--tx)}
+.ac[aria-pressed="true"]{border:2px solid var(--acc);background:var(--tint)}
+.ac .cost{font-family:var(--cond);font-weight:700;font-size:1rem;white-space:nowrap;color:var(--eyebrow)}
 .meters{display:grid;gap:12px}
-.mtr{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:15px}
-.mtr .bar{height:18px}
-.delta{font-size:13px;font-weight:600;margin-left:6px}
-.up{color:var(--aug)}.dn{color:var(--auto)}
-.qcard{display:grid;gap:10px}
-.qcard .q{font:800 15px "Inter Tight",sans-serif;color:var(--gold)}
-.log{display:grid;gap:6px;font-size:15px}
-.log div{padding-left:14px;border-left:3px solid var(--line)}
-/* debrief */
-.arch{background:var(--ink);color:var(--deep);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;gap:10px}
-.arch .score{font:800 clamp(56px,9vw,96px) "Inter Tight",sans-serif;line-height:.95}
+.mtr{display:grid;grid-template-columns:110px minmax(0,1fr) 112px;gap:10px;align-items:center;font-size:.95rem;color:var(--tx)}
+.mtr .rail{height:16px}
+.mtr .st{font-family:var(--cond);font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tx2);text-align:right;white-space:nowrap}
+.delta{font-weight:600;font-size:.8rem;margin-left:4px;color:var(--tx)}
+.log{display:grid;gap:8px}
+.log div{padding-left:14px;border-left:3px solid var(--acc);color:var(--tx2)}
+.qlabel{font-family:var(--cond);font-weight:700;font-size:.9rem;letter-spacing:.06em;color:var(--eyebrow)}
+.arch{border:1px solid var(--bdg);border-top:3px solid var(--acc);border-radius:var(--r);background:var(--card);padding:clamp(18px,3vw,32px);display:grid;gap:10px}
+.arch .score{font-family:var(--cond);font-weight:700;font-size:clamp(3.4rem,8vw,5.6rem);line-height:.95;color:var(--eyebrow)}
 .lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.lesson{background:var(--deep);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start}
-.lesson b{font:800 18px "Inter Tight",sans-serif}
-.lesson span{font-size:15px}
-.lesson small{font-size:13px;color:var(--mute)}
-.form{display:grid;gap:12px}
-.form label{display:grid;gap:4px;font-size:15px;font-weight:500}
-.form input{font:16px Inter;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 12px}
-pre.cardout{white-space:pre-wrap;background:var(--deep);border-radius:12px;padding:16px;font:14px/1.5 Inter;margin:0;overflow-wrap:anywhere}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-a{color:var(--hum)}
-@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.lines{height:220px}}
-@media(max-width:600px){.choices{grid-template-columns:1fr}.ch{min-height:64px}.taskcard{grid-template-columns:1fr}.row{grid-template-columns:96px minmax(0,1fr) 46px}.row .nm svg{display:none}.mtr{grid-template-columns:72px minmax(0,1fr) 34px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lesson{border:1px solid var(--bd);border-top:3px solid var(--acc);border-radius:var(--r);background:var(--card);padding:16px 18px;display:grid;gap:6px;align-content:start}
+.lesson h3{font-family:var(--serif);font-weight:400;font-size:1.25rem}
+.lesson p{font-size:.93rem;color:var(--tx2)}
+.lesson small{font-size:.8rem;color:var(--tx3)}
+.form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--cond);font-weight:700;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tx2)}
+.field input,.field textarea{font-size:1rem;background:var(--card);color:var(--tx);border:1px solid #777777;border-radius:var(--r);min-height:48px;padding:10px 14px}
+.field textarea{min-height:90px;resize:vertical}
+pre.cardout{white-space:pre-wrap;border:1px solid var(--bd);background:var(--card);border-radius:var(--r);padding:16px;font:.86rem/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--tx);overflow-wrap:anywhere}
+fieldset{border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px}
+legend{font-weight:600;padding:0 6px;color:var(--tx)}
+.rate{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rate label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #777777;border-radius:var(--r);cursor:pointer;color:var(--tx)}
+.rate input{accent-color:#946E24;width:18px;height:18px}
+details.deeper{border:1px solid var(--bd);border-radius:var(--r);background:var(--card)}
+details.deeper summary{cursor:pointer;min-height:52px;display:flex;align-items:center;padding:12px 18px;font-weight:600;color:var(--tx)}
+details.deeper .d-body{padding:0 18px 18px;color:var(--tx2);display:grid;gap:8px}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.gloss div{border-top:1px solid var(--bd);padding-top:8px;font-size:.9rem;color:var(--tx2)}
+.gloss dt{display:inline;font-weight:600;color:var(--tx)}
+.gloss dd{display:inline}
+.res{display:grid;gap:8px;padding-left:20px;color:var(--tx2);font-size:.93rem}
+.resp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.principle{border:1px solid var(--bd);border-radius:var(--r);background:var(--card);padding:18px}
+.principle p{color:var(--tx2);font-size:.93rem;margin-top:8px}
+footer{background:#1C1C1C;color:#FFFFFF;border-top:1px solid rgba(207,174,112,.25);padding:22px 0}
+.fcenter{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center}
+.fcenter img{width:72px;height:auto;grid-row:1 / span 3}
+.fprogram{font-family:var(--cond);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#CFAE70}
+.flegal{color:#BDBDBD;font-size:.83rem;max-width:none}
+@media (max-width:900px){.cal{display:none}.two{grid-template-columns:1fr}.resp-grid{grid-template-columns:1fr}.hero-photo{width:100%;opacity:.25}}
+@media (max-width:640px){.choices{grid-template-columns:1fr}.ch{min-height:60px}.ch kbd{display:none}.taskcard{grid-template-columns:1fr}.taskcard img{width:64px;height:64px}.row{grid-template-columns:92px minmax(0,1fr) 44px}.row .nm img{display:none}.mtr{grid-template-columns:72px minmax(0,1fr) 92px}.gloss{grid-template-columns:1fr}.scene img{aspect-ratio:16/8}.fcenter{grid-template-columns:1fr}.fcenter img{grid-row:auto}}
+@media (max-width:520px){.lockup-div,.lockup-name{display:none}.navbtn{padding:0 8px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero-video{display:none}}
 </style>
 </head>
 <body>
-<header class="hud">
-  <span class="brand">Rewire</span>
-  <div class="pips" id="pips" aria-label="Mission progress"></div>
-  <span class="clock" id="clock" aria-live="off">10:00</span>
-  <button class="hudbtn" id="snd" aria-pressed="true">Sound on</button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="bar">
+    <a class="logo" href="#main" aria-label="Vanderbilt University, AI Workforce Readiness home">
+      <img src="assets/img/vu-lockup-white.png" alt="Vanderbilt University" width="166" height="43">
+      <span class="lockup-div" aria-hidden="true"></span>
+      <span class="lockup-name">AI Workforce Readiness</span>
+    </a>
+    <ol class="cal" id="cal" aria-label="Your month"></ol>
+    <span class="clock" id="clock" aria-label="Time left in the month">8:00<small>month left</small></span>
+    <button class="navbtn" id="snd" type="button" aria-pressed="false">Sound off</button>
+  </div>
 </header>
-<main id="stage" tabindex="-1"></main>
+<main id="main">
+  <section class="page th-dark" id="pg-home" data-sec="home" data-label="Welcome" aria-label="Welcome" tabindex="-1"></section>
+  <section class="page th-cream" id="pg-brief" data-sec="brief" data-label="Before you play" aria-label="Before you play: educational use and Vanderbilt policy" tabindex="-1"></section>
+  <section class="page th-dark" id="pg-mission" data-sec="mission" data-label="The Chancellor&rsquo;s charge" aria-label="The Chancellor&rsquo;s charge" tabindex="-1"></section>
+  <section class="page th-cream" id="pg-setup" data-sec="setup" data-label="Set up your team" aria-label="Set up your team" tabindex="-1"></section>
+  <section class="page th-dark" id="pg-week1" data-sec="week1" data-label="Week 1" aria-label="Week 1: map the work" tabindex="-1"></section>
+  <section class="page th-cream" id="pg-scan" data-sec="scan" data-label="Exposure scan" aria-label="Week 1 result: exposure scan" tabindex="-1"></section>
+  <section class="page th-dark" id="pg-week2" data-sec="week2" data-label="Week 2" aria-label="Week 2: skills and roles" tabindex="-1"></section>
+  <section class="page th-cream" id="pg-week3" data-sec="week3" data-label="Week 3" aria-label="Week 3: decisions" tabindex="-1"></section>
+  <section class="page th-dark" id="pg-week4" data-sec="week4" data-label="Week 4" aria-label="Week 4: fast forward to Q4" tabindex="-1"></section>
+  <section class="page th-cream" id="pg-debrief" data-sec="debrief" data-label="Debrief" aria-label="Debrief and your next step" tabindex="-1"></section>
+</main>
+<p class="sr" id="live" role="status" aria-live="polite"></p>
 <script>
+document.documentElement.classList.add('js','paged');
 {
-const TEAM={
-  priya:{n:'Priya',r:'Senior analyst',c:'#ffd166'},
-  marcus:{n:'Marcus',r:'Customer success lead',c:'#8fd3ff'},
-  dana:{n:'Dana',r:'Operations coordinator',c:'#d4f36b'},
-  leo:{n:'Leo',r:'Junior analyst, 8 months in',c:'#ff9f80'},
-  sam:{n:'Sam',r:'Content specialist',c:'#d6b8ff'},
-  ade:{n:'Ade',r:'Team lead, 15 years here',c:'#f4f4ee'}
+/* ═══════════ CONTENT ═══════════ */
+const PEOPLE=['ade','priya','marcus','dana','leo','sam'];
+const NAMES={ade:'Ade',priya:'Priya',marcus:'Marcus',dana:'Dana',leo:'Leo',sam:'Sam'};
+const CAT={auto:{n:'Automate',d:'AI does it, a person spot-checks',cls:'c-auto',k:'A',w:.9,f:.7,ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>'},
+ aug:{n:'Augment',d:'A person leads, AI speeds it up',cls:'c-aug',k:'G',w:.5,f:.3,ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M18 8v6M15 11h6"/></svg>'},
+ hum:{n:'Human-led',d:'Judgment, trust, accountability',cls:'c-hum',k:'H',w:.1,f:0,ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>'}};
+/* Departments are illustrative and editable. Each task: [person, task, hours a week, best read, defensible read or null, why, data note or ''] */
+const DEPTS={
+finance:{name:'Finance and Business Operations',blurb:'Budgets, payables, reporting',stake:'a vendor',pilot:'invoice matching',
+ roles:{ade:'Director of business operations',priya:'Senior financial analyst',marcus:'Department finance partner',dana:'Accounts payable coordinator',leo:'Junior financial analyst, 8 months in',sam:'Policy and training specialist'},
+ data:'a spreadsheet of vendor bank account details',
+ tasks:[['leo','Pull monthly budget against actuals for 30 cost centers',8,'auto','aug','Structured and repeatable, so an agent can run it with a spot-check. It is also how Leo learned the chart of accounts. Automate the task and you still owe Leo a new way to learn.',''],
+ ['leo','Reconcile purchasing card transactions against receipts',6,'auto','aug','Matching receipts to transactions is pattern work machines do quickly. Leo reviews the exceptions.',''],
+ ['dana','Match invoices to purchase orders and flag exceptions',9,'auto','aug','High volume, clear rules, measurable accuracy. Automate with an exception queue Dana owns.',''],
+ ['marcus','Walk a department chair through a projected deficit',4,'hum','aug','A hard conversation that rests on trust. AI can prep the numbers; Marcus holds the room.',''],
+ ['priya','Build next year&rsquo;s budget scenarios for leadership',6,'aug','hum','AI speeds up the modeling. Priya questions the assumptions and owns the recommendation.',''],
+ ['priya','Scan spending patterns for possible fraud or errors',4,'aug','auto','AI is good at surfacing anomalies. A person decides what is real and what to escalate.','Transaction detail is not public data. Use only a tool VUIT has approved for its classification level.'],
+ ['sam','Draft FAQs and training guides for a new travel policy',5,'aug','auto','AI drafts fast. Sam checks every rule against the actual policy before anything ships.',''],
+ ['ade','Coach a strong analyst through a rough quarter',3,'hum',null,'Low exposure, high value. This is the work that holds a team together through change.','']]},
+hr:{name:'Human Resources',blurb:'Benefits, employee relations, learning',stake:'an employee',pilot:'routine benefits questions',
+ roles:{ade:'HR director',priya:'Senior HR business partner',marcus:'Employee relations specialist',dana:'HR operations coordinator',leo:'HR assistant, 8 months in',sam:'Learning and communications specialist'},
+ data:'a file of employee leave records',
+ tasks:[['leo','Answer routine benefits questions from the shared inbox',8,'auto','aug','Repeat questions with policy answers suit an approved assistant with a clear path to a person. These questions were how Leo learned the benefits system.',''],
+ ['leo','Compile weekly onboarding checklists and status reports',6,'auto','aug','Pulling status from several systems into one report is classic automation work.',''],
+ ['dana','Schedule interviews across eight calendars',8,'auto','aug','Scheduling agents handle this well. Dana steps in for the exceptions.',''],
+ ['marcus','Lead a sensitive employee relations meeting',4,'hum',null,'Fairness, confidentiality and judgment. AI should not run or decide this. Employment decisions stay with people.',''],
+ ['priya','Analyze turnover data to find retention risks',6,'aug','hum','AI finds patterns quickly. Priya tests them and owns what the team does about it.','Employee records are restricted data. Use only a VUIT-approved tool cleared for that level.'],
+ ['priya','Draft a pay equity recommendation for leadership',4,'aug','hum','AI can organize the analysis. The recommendation and its accountability stay with people.',''],
+ ['sam','Draft manager training on a new leave policy',5,'aug','auto','AI gets a first draft moving. Sam checks it against the policy and the people who will use it.',''],
+ ['ade','Coach a supervisor through a team conflict',3,'hum',null,'Low exposure, high value. Coaching is how a team gets through change together.','']]},
+dev:{name:'Development and Alumni Relations',blurb:'Donors, events, stewardship',stake:'a donor',pilot:'gift processing',
+ roles:{ade:'Associate vice president',priya:'Prospect research analyst',marcus:'Major gifts officer',dana:'Gift processing coordinator',leo:'Advancement associate, 8 months in',sam:'Donor communications writer'},
+ data:'a list of donor giving histories',
+ tasks:[['leo','Compile briefing packets before donor visits',7,'auto','aug','Pulling profile, history and recent news into one brief is assembly work. It is also how Leo learned who matters and why.',''],
+ ['leo','Update contact records after events',6,'auto','aug','Data entry from sign-in sheets and badge scans is ready for automation with a spot-check.',''],
+ ['dana','Process and code incoming gifts',9,'auto','aug','Rules-based and high volume. Automate with an exception queue Dana reviews.',''],
+ ['marcus','Ask a longtime donor for a seven-figure gift',4,'hum',null,'Relationship, timing and trust. AI can prep the visit; the ask is human.',''],
+ ['priya','Screen prospects for giving capacity',6,'aug','hum','AI speeds up research. Priya judges what the signals mean and what is appropriate to use.','Donor records are sensitive. Use only a VUIT-approved tool cleared for that level.'],
+ ['priya','Analyze campaign results to recommend next year&rsquo;s focus',4,'aug','hum','AI finds the patterns; Priya owns the story and the recommendation.',''],
+ ['sam','Draft personalized stewardship reports',6,'aug','auto','AI drafts quickly. Sam makes sure every name, number and gift purpose is right.',''],
+ ['ade','Repair a relationship after a donor complaint',3,'hum','aug','Accountability and empathy at the top of the team. AI can help prepare; Ade shows up.','']]},
+adm:{name:'Undergraduate Admissions',blurb:'Applicants, families, recruitment',stake:'an applicant&rsquo;s family',pilot:'routine applicant emails',
+ roles:{ade:'Associate dean',priya:'Senior admissions analyst',marcus:'Admissions counselor',dana:'Operations coordinator',leo:'Admissions assistant, 8 months in',sam:'Recruitment content specialist'},
+ data:'a batch of applicant files',
+ tasks:[['leo','Answer common emails about deadlines and requirements',8,'auto','aug','Repeat questions with published answers suit an approved assistant with an escalation path. They were also Leo&rsquo;s crash course in the process.',''],
+ ['leo','Check application files for missing documents',6,'auto','aug','Checklist work across many files is where automation shines. A person handles the edge cases.',''],
+ ['dana','Build travel and event schedules for recruitment season',6,'auto','aug','Logistics with clear constraints. Let the tool draft; Dana confirms.',''],
+ ['marcus','Talk with a family whose student was waitlisted',3,'hum',null,'Disappointment and trust. This conversation stays human.',''],
+ ['priya','Model yield scenarios for next year&rsquo;s class',6,'aug','hum','AI speeds up modeling. Priya owns the assumptions and the forecast.',''],
+ ['priya','Review application trends by region for leadership',4,'aug','hum','AI surfaces the trends. Priya decides which ones matter.','Applicant records are protected. Use only a VUIT-approved tool cleared for that level.'],
+ ['sam','Draft recruitment emails for different student audiences',5,'aug','auto','AI drafts versions fast. Sam checks voice, accuracy and inclusion.',''],
+ ['ade','Make the final call on a borderline admission case',2,'hum',null,'Admission decisions stay with people. AI must not make them.','']]},
+sa:{name:'Student Affairs',blurb:'Programs, care, student life',stake:'a student',pilot:'room and policy questions',
+ roles:{ade:'Director of student affairs',priya:'Assessment and data analyst',marcus:'Student care coordinator',dana:'Events and operations coordinator',leo:'Program assistant, 8 months in',sam:'Student communications specialist'},
+ data:'student survey responses with names attached',
+ tasks:[['leo','Compile weekly event attendance and survey summaries',6,'auto','aug','Counting and summarizing is automation work. It was also how Leo learned what students show up for.',''],
+ ['leo','Answer routine questions about room reservations and policies',7,'auto','aug','Published answers to repeat questions suit an approved assistant with a path to a person.',''],
+ ['dana','Build room, vendor and staffing schedules for orientation',8,'auto','aug','Constraint-heavy scheduling suits a tool. Dana confirms and handles surprises.',''],
+ ['marcus','Meet with a student in distress',4,'hum',null,'Human only, following care protocols. No AI belongs in this conversation.',''],
+ ['priya','Analyze survey data to find students at risk of leaving',6,'aug','hum','AI surfaces patterns. Priya decides what they mean and how to act with care.','Student records are protected by FERPA. Use only a VUIT-approved tool cleared for that level, or none.'],
+ ['priya','Write the annual program assessment report',4,'aug','hum','AI helps structure the report. Priya owns the findings.',''],
+ ['sam','Draft newsletters and social posts for students',5,'aug','auto','AI drafts fast. Sam keeps the voice real and the facts right.',''],
+ ['ade','Lead the response to a campus incident with student leaders',3,'hum',null,'Judgment, trust and accountability in the moment. This stays human.','']]},
+ra:{name:'Research Administration',blurb:'Proposals, awards, compliance',stake:'a sponsor',pilot:'deadline tracking',
+ roles:{ade:'Director of research administration',priya:'Senior grants analyst',marcus:'Pre-award specialist',dana:'Post-award coordinator',leo:'Research administrator, 8 months in',sam:'Training and compliance specialist'},
+ data:'an unpublished grant proposal',
+ tasks:[['leo','Check proposals against sponsor formatting rules',6,'auto','aug','Rule checking at volume suits automation. It was also how Leo learned each sponsor&rsquo;s quirks.',''],
+ ['leo','Build monthly spending reports for each award',7,'auto','aug','Pulling and formatting the same numbers every month is automation work.',''],
+ ['dana','Track deadlines and send reminders to investigators',7,'auto','aug','Calendars and reminders run well on autopilot. Dana handles the exceptions.',''],
+ ['marcus','Help a frustrated faculty member rescue a late proposal',4,'hum','aug','Pressure, relationships and judgment. AI can help assemble pieces; Marcus leads.',''],
+ ['priya','Review a complex budget justification for compliance',6,'aug','hum','AI flags issues. Priya interprets the rules and signs off.','Unpublished research can be confidential. Use only a VUIT-approved tool cleared for that level.'],
+ ['priya','Interpret a new federal sponsor policy for campus',4,'aug','hum','AI can summarize. People interpret obligations, with the right offices involved.',''],
+ ['sam','Draft training guides for new grant procedures',5,'aug','auto','AI drafts quickly. Sam checks every step against the actual procedure.',''],
+ ['ade','Decide how to respond to an audit finding',2,'hum',null,'Accountability sits with a person. AI can organize the evidence.','']]},
+comms:{name:'Communications and Marketing',blurb:'Stories, media, campaigns',stake:'a reporter',pilot:'media monitoring',
+ roles:{ade:'Director of communications',priya:'Digital analytics lead',marcus:'Media relations manager',dana:'Project coordinator',leo:'Communications assistant, 8 months in',sam:'Content writer'},
+ data:'an embargoed announcement draft',
+ tasks:[['leo','Tag and caption the photo library',6,'auto','aug','Tagging at scale suits automation, with a check on names and alt text. It was also how Leo learned the campus.',''],
+ ['leo','Compile weekly media mentions and web metrics',7,'auto','aug','Gathering and formatting the same report every week is automation work.',''],
+ ['dana','Turn meeting notes into timelines and status updates',7,'auto','aug','Notes to tasks to updates is now routine for AI tools. Dana confirms owners and dates.',''],
+ ['marcus','Handle a reporter&rsquo;s call during a campus crisis',3,'hum',null,'Reputation is on the line. This stays human and follows the crisis plan.',''],
+ ['priya','Find what content actually drives applications',6,'aug','hum','AI finds correlations. Priya separates signal from noise.',''],
+ ['priya','Plan next year&rsquo;s campaign strategy',4,'aug','hum','AI can explore options. People choose and own the strategy.',''],
+ ['sam','Draft feature stories from interview transcripts',6,'aug','auto','AI drafts structure. Sam verifies every quote and follows university guidance on AI and content.','Unreleased interviews and embargoed news are not public. Use only a VUIT-approved tool.'],
+ ['ade','Approve messaging for a sensitive announcement',2,'hum',null,'Final approval and accountability stay with a person.','']]},
+fac:{name:'Facilities and Campus Operations',blurb:'Buildings, maintenance, safety',stake:'a department',pilot:'maintenance request intake',
+ roles:{ade:'Facilities director',priya:'Planning and space analyst',marcus:'Customer service manager',dana:'Work order coordinator',leo:'Operations assistant, 8 months in',sam:'Safety and training specialist'},
+ data:'building access control logs',
+ tasks:[['leo','Log and categorize incoming maintenance requests',8,'auto','aug','Sorting requests into categories is ready for automation, with a person on urgent ones. It was also how Leo learned the buildings.',''],
+ ['leo','Compile weekly energy and utility usage reports',6,'auto','aug','Same data, same format, every week. Automate it.',''],
+ ['dana','Schedule preventive maintenance across 40 buildings',8,'auto','aug','Scheduling with known constraints suits a tool. Dana handles conflicts.',''],
+ ['marcus','Calm a department upset about a delayed renovation',3,'hum','aug','Trust and follow-through. AI can draft the update; Marcus has the conversation.',''],
+ ['priya','Model space use to recommend consolidations',6,'aug','hum','AI speeds up the analysis. Priya weighs the people side and owns the call.','Access logs are restricted data. Use only a VUIT-approved tool cleared for that level.'],
+ ['priya','Prioritize the deferred maintenance list',4,'aug','hum','AI can rank by data. People weigh safety, mission and money.',''],
+ ['sam','Draft safety procedures and training checklists',5,'aug','auto','Safety-critical. AI drafts; an expert reviews every step.',''],
+ ['ade','Decide whether to close a building for repairs',2,'hum',null,'Accountability for safety sits with a person.','']]}
 };
-const CAT={auto:{n:'Automate',d:'AI does it, a human spot-checks',c:'var(--auto)',w:.9,f:.7},
-  aug:{n:'Augment',d:'Human leads, AI speeds it up',c:'var(--aug)',w:.5,f:.3},
-  hum:{n:'Human-led',d:'Judgement, trust, accountability',c:'var(--hum)',w:.1,f:0}};
-const TASKS=[
- ['leo','Pull weekly KPIs from three systems into the Monday deck',8,'auto','aug','Rules-based and repeatable: an agent can run it end to end with a spot-check. But this task is how Leo learned the business. Automate it and you must replace the learning, not just the hours.'],
- ['priya','Explain to execs why churn spiked, and recommend a response',5,'aug','hum','AI finds the pattern and drafts the story in minutes. Priya owns the interpretation, the trade-offs and the recommendation.'],
- ['marcus','Calm an escalated enterprise client who is threatening to leave',4,'hum','aug','Trust, empathy and accountability in real time. AI can brief Marcus beforehand; the conversation stays human.'],
- ['dana','Triage and route about 200 inbound tickets a week',10,'auto','aug','High volume, clear rules, measurable accuracy. Automate it with an exception queue that Dana reviews.'],
- ['sam','Write first drafts of help-centre articles',6,'aug','auto','AI drafts fast; Sam checks accuracy, voice and what customers really struggle with. Fully automated, the errors ship to customers.'],
- ['ade','Coach a strong performer through a rough quarter',3,'hum',null,'Low exposure, high value. This is the work that holds a team together through change.'],
- ['leo','Clean and reconcile messy spreadsheet exports',6,'auto','aug','Machines are faster and more accurate here. That is the second task gone from Leo’s week.'],
- ['marcus','Write call summaries and CRM notes',5,'auto','aug','Transcription and summarising are mature. Marcus reviews and corrects in minutes instead of hours.'],
- ['dana','Redesign client onboarding after a policy change',4,'aug','hum','AI maps the current process and proposes options. Dana owns the stakeholder trade-offs and the rollout.'],
- ['priya','Build next quarter’s demand forecast',6,'aug','auto','AI speeds up the modelling, but someone has to question the assumptions and own the number.'],
- ['sam','Negotiate launch dates with product and legal',3,'hum','aug','Influence across teams and making trade-offs stick. AI can prep the options; it can’t hold the room.'],
- ['ade','Choose which vendor contract to renew, $400K on the line',2,'aug','hum','AI compares terms and risks in minutes. Ade makes and owns the call: accountability is the human part.']
-];
 const SKILLS=[
- ['judge','AI output judgement','Spotting when the machine is confidently wrong.',1,'Every augmented task depends on it.'],
- ['menus','Mastering one vendor’s AI tool','Every menu, every setting, certified.',0,'Half-life measured in months. Tools change; judgement transfers.'],
- ['redesign','Workflow redesign','Rebuilding a process around AI instead of bolting AI on.',1,'This is where the freed hours become value.'],
- ['prompts','A library of memorised prompts','Copy-paste incantations for every task.',0,'Models change how they respond. Teach thinking, not scripts.'],
- ['trust','Client trust and complex problem-solving','The conversations no model should run.',1,'The work that stays human becomes the differentiator.'],
+ ['judge','Checking AI output','Spotting when the machine is confidently wrong.',1,'Every augmented task depends on it.'],
+ ['menus','Mastering one vendor&rsquo;s AI tool','Every menu, every setting, certified.',0,'Tools change in months. Judgment transfers.'],
+ ['redesign','Workflow redesign','Rebuilding a process around AI instead of bolting AI on.',1,'This is where freed hours turn into value.'],
+ ['prompts','A library of memorized prompts','Copy and paste scripts for every task.',0,'Models change how they respond. Teach thinking, not scripts.'],
+ ['trust','Relationships and complex problem solving','The conversations no model should run.',1,'The work that stays human becomes the differentiator.'],
  ['speed','Faster manual data entry','Shave seconds off every spreadsheet.',0,'Racing the machine at the thing it does best.'],
- ['literacy','Data and AI literacy','Knowing what models can and can’t do, and reading the data behind them.',1,'The baseline for every role on the team.'],
- ['coach','Coaching through change','Helping people let go of old tasks and own new ones.',1,'Your adoption rate is set by how people feel.']
+ ['literacy','Data and AI literacy','Knowing what models can and cannot do, and which data may go where.',1,'The baseline for every role, including the data rules.'],
+ ['coach','Coaching through change','Helping people let go of old tasks and own new ones.',1,'Adoption moves at the speed of trust.']
 ];
 const ROLES=[
- ['AI workflow owner','Owns the redesigned triage and onboarding flows, tunes the agents, tracks accuracy.','dana','priya','Dana already runs the processes being redesigned. Adjacent skills beat a new hire.'],
- ['Quality and verification lead','Sets the checks for anything AI produces that a client will see.','priya','sam','Priya already questions numbers for a living. Verification is analysis pointed at the machine.'],
- ['Agent operator apprentice','Supervises AI agents on reporting work while learning the business.','leo','sam','Leo’s old tasks are gone; this rebuilds his ladder. Juniors who supervise agents still learn how the business works.']
+ ['AI workflow owner','Owns the redesigned routine workflows, tracks accuracy, and works with VUIT on approved tools.','dana','priya','Dana already runs the processes being redesigned. Adjacent skills beat a new hire.'],
+ ['Quality and verification lead','Sets the checks for anything AI produces that leaves the team.','priya','sam','Priya already questions numbers for a living. Verification is analysis pointed at the machine.'],
+ ['AI-assisted apprentice','Supervises AI on routine work while learning the business from the inside.','leo','sam','Leo&rsquo;s old tasks are going away. This rebuilds the ladder so juniors still learn how the work works.']
 ];
 const ACTIONS=[
- ['pilot','Run a 2-week AI pilot on ticket triage',3,{out:8}],
- ['ladder','Rebuild Leo’s role as an agent-operator apprenticeship',3,{bench:10,trust:4}],
- ['guard','Human review checklist for anything client-facing',2,{qual:6}],
- ['know','Pair Ade and Leo to capture Ade’s know-how',2,{bench:4}],
- ['reskill','Team reskill sprint: judgement and AI literacy',3,{qual:6,bench:8}],
- ['talk','Honest team conversation on what changes for each role',1,{trust:12}],
- ['show','Weekly 15-minute AI show-and-tell, failures included',1,{trust:6,out:4}],
- ['hire','Hire an external AI specialist',4,{out:8,trust:-4,bench:2}],
- ['mandate','Mandate AI use: 20 prompts per person per day',1,{out:6,trust:-10,qual:-6}],
- ['cut','Eliminate Leo’s role, since the work is automatable',-3,{out:4,trust:-18,bench:-20}]
+ ['pilot',d=>`Pilot an approved AI tool on ${d.pilot}`,3],
+ ['vuit',()=>'Consult VUIT and Cybersecurity before you scale anything',1],
+ ['ladder',()=>'Rebuild Leo&rsquo;s role as an AI-assisted apprenticeship',3],
+ ['guard',()=>'Human review checklist for anything that leaves the team',2],
+ ['know',()=>'Pair Ade and Leo to write down Ade&rsquo;s know-how',2],
+ ['reskill',()=>'Team learning sprint: checking output and AI basics',3],
+ ['talk',()=>'Honest team conversation about what changes for each role',1],
+ ['show',()=>'Weekly 15-minute AI show and tell, failures included',1],
+ ['hire',()=>'Hire an outside AI specialist',4],
+ ['mandate',()=>'Require AI use: 20 prompts a person a day',1],
+ ['cut',()=>'Eliminate Leo&rsquo;s role, since the work is automatable',-3]
 ];
+const EFFECT={pilot:{out:8},vuit:{qual:4,trust:2},ladder:{bench:10,trust:4},guard:{qual:6},know:{bench:4},reskill:{qual:6,bench:8},talk:{trust:12},show:{trust:6,out:4},hire:{out:8,trust:-4,bench:2},mandate:{out:6,trust:-10,qual:-6},cut:{out:4,trust:-18,bench:-20}};
 const METERS=[['out','Output'],['qual','Quality'],['trust','Trust'],['bench','Talent bench']];
-const BUDGET=10, LIMIT=600, CARD_MS=9000;
+const BUDGET=10, MONTH=480, CARD_MS=12000;
+const POLICY=[
+ ['a','Let it go this once. It saves an afternoon.',0,'Not that one.','Free and public AI tools are approved for public (Level 1) data only, and what goes in can be kept and used by the company that makes the tool.'],
+ ['b','Stop the paste. Move the work into a Vanderbilt-approved tool cleared for that data level, and check VUIT&rsquo;s tools comparison if you are unsure.',100,'Strong call.','Sensitive data goes to Amplify or Copilot on a Vanderbilt account, ChatGPT Edu is approved to a lower level, and children&rsquo;s information goes into no tool at all. When in doubt, ask the Office of Cybersecurity first.'],
+ ['c','Ban AI on the team until further notice.',30,'Not quite.','Bans push AI use onto personal accounts where no one can see it. Point people to the approved tools and the data rules instead.']
+];
+
+/* ═══════════ STATE ═══════════ */
 const $=s=>document.querySelector(s);
-const stage=$('#stage');
-let S, tick=null, raf=null, audio=null, soundOn=true;
+const live=$('#live');
+const plain=t=>{const e=document.createElement('span');e.innerHTML=t;return e.textContent};
+const say=t=>{live.textContent='';setTimeout(()=>live.textContent=plain(t),30)};
+let S,tick=null,raf=null,audio=null,heroPaused=false;
+function fresh(){return {page:'home',ack:false,dept:'',timers:true,t0:null,i:0,a1:[],skills:[],skLocked:false,roles:{},rlLocked:false,policy:'',acts:[],committed:false,m:{out:50,qual:50,trust:50,bench:50},q:0,log:[],mm:{},sound:false}}
+const D=()=>DEPTS[S.dept||'finance'];
+const av=p=>`<img src="assets/img/av-${p}.webp" alt="" width="160" height="160">`;
 
-function fresh(){return {screen:'intro',t0:null,a1:[],i:0,skills:[],roles:{},acts:[],m:{out:50,qual:50,trust:50,bench:50},q:0,log:[],mm:{}}}
+/* sound: off by default, short tones only */
+function beep(f,d=.08,type='sine',v=.04){if(!S.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(audio.destination);const t=audio.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={good:()=>{beep(660);setTimeout(()=>beep(990),70)},ok:()=>beep(520,.12,'triangle'),bad:()=>beep(196,.2,'triangle',.05),go:()=>{beep(440);setTimeout(()=>beep(660),90);setTimeout(()=>beep(880,.15),180)}};
+$('#snd').onclick=e=>{S.sound=!S.sound;e.currentTarget.textContent=S.sound?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',S.sound)};
 
-/* sound */
-function beep(f,d=.08,type='square',v=.05){
-  if(!soundOn)return;
-  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();
-    const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;
-    o.connect(g);g.connect(audio.destination);const t=audio.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}
+/* clock: the month runs 8 minutes once Week 1 starts. It informs; it never ends the game. */
+function startClock(){if(S.t0)return;S.t0=Date.now();clearInterval(tick);tick=setInterval(drawClock,1000)}
+function left(){return S.t0?MONTH-(Date.now()-S.t0)/1000:MONTH}
+function drawClock(){const l=left(),a=Math.abs(Math.round(l));$('#clock').innerHTML=(l<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0')+`<small>${l<0?'over the month':'month left'}</small>`}
+
+const CAL=[['Setup',['home','brief','mission','setup']],['Week 1',['week1','scan']],['Week 2',['week2']],['Week 3',['week3']],['Week 4',['week4']],['Debrief',['debrief']]];
+function drawCal(){const idx=CAL.findIndex(c=>c[1].includes(S.page));$('#cal').innerHTML=CAL.map((c,i)=>`<li class="${i<idx?'done':i===idx?'now':''}" ${i===idx?'aria-current="step"':''}>${c[0]}${i<idx?'<span class="sr"> (done)</span>':''}</li>`).join('')}
+
+/* ═══════════ ROUTER ═══════════ */
+const ORDER=['home','brief','mission','setup','week1','scan','week2','week3','week4','debrief'];
+const FOOT=`<footer><div class="wrap fcenter"><img src="assets/img/vu-centered-white.png" alt="Vanderbilt University" width="200" height="211">
+ <p class="fprogram">AI Workforce Readiness &middot; A month in the life</p>
+ <p class="flegal">For educational purposes only. Fictional teams and scenarios; nothing here is Vanderbilt policy. Before real work changes, consult VUIT and the Office of Cybersecurity.</p>
+ <p class="flegal">&copy; 2026 Vanderbilt University. <b>Accessibility.</b> Built to meet WCAG 2.2 Level AA. If anything gets in your way, tell the program team and we will fix it. <!-- [EDIT: program contact address] --></p></div></footer>`;
+function go(key){
+  cancelAnimationFrame(raf);S.page=key;
+  document.querySelectorAll('#main > .page').forEach(p=>{const on=p.dataset.sec===key;p.classList.toggle('cur',on);p.setAttribute('aria-hidden',on?'false':'true');p.inert=!on;if(!on)p.innerHTML=''});
+  const el=document.getElementById('pg-'+key);el.innerHTML=`<div class="body">${V[key]()}</div>${FOOT}`;el.scrollTop=0;
+  drawCal();after[key]&&after[key](el);el.focus({preventScroll:true});
 }
-const sfx={good:()=>{beep(660);setTimeout(()=>beep(990),70)},ok:()=>beep(520,.12,'triangle'),bad:()=>beep(160,.22,'sawtooth',.06),tick:()=>beep(1200,.03,'sine',.03),go:()=>{beep(440);setTimeout(()=>beep(660),90);setTimeout(()=>beep(880,.15),180)}};
-$('#snd').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',soundOn)};
+window.chartPager={go:n=>go(ORDER[Math.max(0,Math.min(ORDER.length-1,n))]),count:()=>ORDER.length};
+const V={},after={};
+const head=(you,eye,h,lead)=>`<div><span class="you-are">${you}</span><span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">${eye}</span></span><h2 style="margin-top:14px">${h}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div>`;
+const scene=(img,when,what)=>`<figure class="scene"><img src="assets/img/${img}.webp" alt="" width="1600" height="900"><figcaption><span class="when">${when}</span><span class="what">${what}</span></figcaption></figure>`;
 
-/* avatars: geometric bust in the member's colour */
-function av(id,s=44){const c=TEAM[id].c;
-  return `<svg class="av" width="${s}" height="${s}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="${c}"/><path d="M8 44c1-9 7-14 14-14s13 5 14 14z" fill="#00322b"/><circle cx="22" cy="18" r="8" fill="#00322b"/><circle cx="25" cy="16" r="2.4" fill="${c}" opacity=".55"/></svg>`}
+/* HOME */
+V.home=()=>`<div class="hero" style="margin:calc(-1 * clamp(24px,4vh,48px)) 0">
+ <div class="hero-media" aria-hidden="true"><video class="hero-video" id="hv" src="assets/video/hero.mp4" muted autoplay loop playsinline aria-hidden="true"></video><img class="hero-photo" src="assets/img/hero.webp" alt=""><div class="hero-scrim"></div></div>
+ <div class="wrap">
+  <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Vanderbilt University &middot; AI Workforce Readiness</span></span>
+  <h1 class="metal" style="margin-top:20px;max-width:15ch">A month to get your team <em>ready</em>.</h1>
+  <p class="lead">Welcome to a month in the life of a Vanderbilt manager. AI is arriving in your department&rsquo;s work. You will meet your team, sort their real work, choose what to grow, make the calls, and watch the year play out. About ten minutes, and every choice has consequences.</p>
+  <ul class="outcomes" aria-label="By the end you will be able to">
+   <li><b>Identify</b> which tasks on your team AI could automate, augment, or leave human-led.</li>
+   <li><b>Distinguish</b> durable skills worth building from ones that fade in months.</li>
+   <li><b>Match</b> emerging roles to the people on your team best placed to grow into them.</li>
+   <li><b>Plan</b> workforce actions that balance output, quality, trust, and your talent bench.</li>
+   <li><b>Apply</b> Vanderbilt&rsquo;s data rules before any real AI work begins.</li>
+  </ul>
+  <p class="meta-line">About 10 minutes &middot; Self-paced simulation &middot; Educational use only</p>
+  <div class="btns" style="margin-top:22px"><button class="btn" type="button" data-go="brief">Begin setup</button></div>
+  <ol class="hw-mini"><li>Read the ground rules</li><li>Pick your department</li><li>Live four weeks</li><li>Leave with a plan</li></ol>
+ </div>
+ <button class="navbtn hv-toggle" type="button" id="hvT" aria-pressed="false">Pause background</button></div>`;
+after.home=el=>{const v=el.querySelector('#hv'),t=el.querySelector('#hvT');if(heroPaused){v.pause();t.setAttribute('aria-pressed','true');t.textContent='Play background'}
+ t.onclick=()=>{heroPaused=!heroPaused;heroPaused?v.pause():v.play().catch(()=>{});t.setAttribute('aria-pressed',heroPaused);t.textContent=heroPaused?'Play background':'Pause background'}};
 
-/* clock */
-function startClock(){if(S.t0)return;S.t0=Date.now();clearInterval(tick);tick=setInterval(drawClock,250)}
-function left(){return S.t0?LIMIT-(Date.now()-S.t0)/1000:LIMIT}
-function drawClock(){const l=left(),a=Math.abs(Math.round(l)),el=$('#clock');
-  el.textContent=(l<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');el.classList.toggle('late',l<60)}
-const ORDER=['intro','act1','scan','act2','act3','sim','debrief'];
-function pips(){const idx={intro:-1,act1:0,scan:0,act2:1,act3:2,sim:2,debrief:3}[S.screen];
-  $('#pips').innerHTML=['Recon','Forge','Command','Debrief'].map((n,i)=>`<span class="pip ${i<idx?'on':i===idx?'now':''}" title="${n}"></span>`).join('')}
-function go(screen){S.screen=screen;cancelAnimationFrame(raf);pips();VIEWS[screen]();stage.scrollTop=0;stage.focus({preventScroll:true})}
+/* BRIEF: disclaimer gate + policy */
+V.brief=()=>`<div class="wrap stack">
+ ${head('You are here: setup, the ground rules before you play.','Before you play &middot; 01','Read this first, then <em>play</em>.','This is a practice space. The team and the scenarios are fictional so you can try bold moves without real consequences. Real decisions follow real rules.')}
+ <div class="honest" role="region" aria-labelledby="discH"><h3 id="discH">Educational purposes only</h3><ul>
+  <li><b>This is a learning simulation, not policy.</b> Scores, outcomes and recommendations here are simplified for practice. They are not Vanderbilt guidance, HR advice, or approval to change any role.</li>
+  <li><b>Before real work changes, consult VUIT and the Office of Cybersecurity.</b> That includes adopting a new AI tool, connecting AI to a university system, automating a workflow, or putting university data into any tool. Reach Cybersecurity at <a href="mailto:cybersecurity@vanderbilt.edu">cybersecurity@vanderbilt.edu</a>.</li>
+  <li><b>Role and staffing changes go through Human Resources.</b> Nothing in this simulation is a basis for an employment decision.</li>
+  <li><b>Follow the data rule.</b> Free and public AI tools are for public (Level 1) data only. Sensitive data goes to Amplify or Copilot on a Vanderbilt account, ChatGPT Edu is approved to a lower level, and children&rsquo;s information goes into no tool at all. Check VUIT&rsquo;s comparison for the current level each tool is approved for.</li>
+  <li><b>Talk with your supervisor</b> about how AI fits your team&rsquo;s work, and check every fact AI gives you before it leaves your desk.</li></ul></div>
+ <div class="evidence"><span class="e-label">Vanderbilt data levels at a glance</span>
+  <p><b>Level 1, Public:</b> low risk if shared, such as press releases. <b>Level 2, Institutional Use Only:</b> the default, such as directory details. <b>Level 3, Restricted:</b> needs high security but is used daily, such as access logs. <b>Level 4, Critical:</b> data regulated by state and federal law.</p>
+  <span class="e-src">Sources: <a href="https://vanderbilt.edu/cybersecurity/guidelines/data-classification" target="_blank" rel="noopener">Data Classification Guidance, VU Office of Cybersecurity</a>; <a href="https://it.vanderbilt.edu/genai-tools-compared/" target="_blank" rel="noopener">GenAI Tools Compared, VUIT</a>; <a href="https://www.vanderbilt.edu/cybersecurity/guidelines/generativeai/" target="_blank" rel="noopener">Generative AI guidelines, VU Cybersecurity</a>; <a href="https://hr.vanderbilt.edu/policies/generative-ai/" target="_blank" rel="noopener">Staff guidance on generative AI, VU Human Resources</a>. Policies change, so the linked pages are the authority.</span></div>
+ <label class="check" for="ack"><input type="checkbox" id="ack" ${S.ack?'checked':''}> I understand this is for educational purposes only, and that real AI work starts with VUIT, the Office of Cybersecurity, and my supervisor.</label>
+ <div class="btns"><button class="btn" type="button" id="briefGo" data-go="mission" ${S.ack?'':'disabled'} aria-describedby="ackHint">Continue</button><span class="hint" id="ackHint">${S.ack?'Ready when you are.':'Tick the box above to continue.'}</span></div></div>`;
+after.brief=el=>{const c=el.querySelector('#ack'),b=el.querySelector('#briefGo'),h=el.querySelector('#ackHint');c.onchange=()=>{S.ack=c.checked;b.disabled=!c.checked;h.textContent=c.checked?'Ready when you are.':'Tick the box above to continue.'}};
 
-/* intro */
-function linesSvg(){
-  const ids=Object.keys(TEAM);
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Six team members as transit lines heading into Q4">
-  ${ids.map((id,i)=>{const y=40+i*44,c=TEAM[id].c,bend=150+i*18;
-    return `<path d="M20 ${y} H${bend} L${bend+40} ${150+(i-2.5)*12} H330" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="${y}" r="9" fill="${c}" stroke="#00322b" stroke-width="3"/>`}).join('')}
-  <circle cx="350" cy="150" r="34" fill="#00322b" stroke="#e6f5c8" stroke-width="4"/><text x="350" y="158" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="24" fill="#e6f5c8">Q4</text></svg>`}
-const VIEWS={};
-VIEWS.intro=()=>{
-  stage.innerHTML=`<div class="wrap">
-   <div class="hero"><div style="display:grid;gap:18px">
-     <h1>Rewire</h1>
-     <p class="lede">AI is about to land on your team’s work. You have ten minutes to see which work is exposed, decide which skills matter, and commit a plan before Q4 hits. Every call has consequences.</p>
-     <div class="key"><span><i style="background:var(--auto)"></i>Automate</span><span><i style="background:var(--aug)"></i>Augment</span><span><i style="background:var(--hum)"></i>Human-led</span></div>
-     <div class="btns"><button class="btn" data-go="act1" data-primary>Start the clock</button></div>
-     <p class="mute small">Four acts: Recon, Forge, Command, Debrief. Keys 1, 2, 3 work in Recon. Sound effects are short beeps.</p>
-   </div><div class="lines">${linesSvg()}</div></div>
-   <section class="panel" style="display:grid;gap:14px"><h3>Your team: Customer Operations, six people</h3>
-   <div class="roster">${Object.keys(TEAM).map(id=>`<div class="mem">${av(id)}<div><b>${TEAM[id].n}</b><span>${TEAM[id].r}</span></div></div>`).join('')}</div>
-   <p class="mute small">Fictional team for practice. In the debrief you map your real one.</p></section></div>`};
+/* MISSION: the Chancellor's charge with three slots filled */
+V.mission=()=>`<div class="wrap stack">
+ <div><span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">The institutional why &middot; Crescere aude</span></span>
+ <h2 style="margin-top:14px">Vanderbilt will define the great university of the 21st Century and <em>be it.</em></h2>
+ <p class="lead">That is Chancellor Diermeier&rsquo;s institutional vision, one sentence with no hedge in it. The how is equally blunt: operate at <b>uncommon speed, agility, and scale</b> to address society&rsquo;s challenges through education and research, and help <b>reclaim the essential role of leading research universities in driving American prosperity</b>. Our motto has always been the dare, <em>Crescere aude</em>, dare to grow, and for a manager right now the dare is redesigning your team&rsquo;s work around AI before the work redesigns itself.</p></div>
+ <span class="eyebrow"><span class="tick" aria-hidden="true"></span><span class="mono">Areas of Focus</span></span>
+ <h3>Three ways Vanderbilt delivers on the vision</h3>
+ <div class="resp-grid">
+  <article class="principle"><span class="mono" aria-hidden="true">1</span><h3>Exceptional Core Operations</h3><p>With speed, agility and scale, Vanderbilt will distinguish itself with innovative and impactful capabilities to ensure that we have the talent, resources and reputation necessary to deliver on our vision.</p></article>
+  <article class="principle"><span class="mono" aria-hidden="true">2</span><h3>Bold Strategic Initiatives</h3><p>With &ldquo;exceptional core operations&rdquo; as our fuel, Vanderbilt will pursue increasingly bold initiatives that enable and enhance the reach and impact of our education and research mission.</p></article>
+  <article class="principle"><span class="mono" aria-hidden="true">3</span><h3>Values Leadership</h3><p>Through strategic advocacy efforts and modeling the role of an essential research university, Vanderbilt will stimulate industry change and combat existential threats to our education and research mission.</p></article></div>
+ <div class="evidence"><span class="e-label">How this course delivers</span><p>AI Workforce Readiness is Exceptional Core Operations at the team level: managers who map exposed work and grow their people turn freed hours into capacity, and doing it inside Vanderbilt&rsquo;s data rules is Values Leadership in practice.</p></div>
+ <div class="evidence"><span class="e-label">The reputation flywheel</span><p>Reputation and resources feed each other in a loop, reputation attracts <b>talent, funding, partnerships, and access</b>, which build the reputation. The university spins that flywheel with <b>execution with ambition, values-driven leadership, and athletics momentum</b>. Here&rsquo;s your place in it: talent stays where people can see their future, and a manager who rebuilds the ladder for exposed roles keeps that talent here. Every task you map and every person you grow feeds the wheel from your team.</p>
+ <span class="e-src">&ldquo;Daring to Grow&rdquo;, Chancellor Diermeier, Vanderbilt University (July 2022): <a href="https://news.vanderbilt.edu/2022/07/01/daring-to-grow-together-we-are-building-the-great-university-of-the-21st-century/" target="_blank" rel="noopener">the vision statement this page draws from</a></span></div>
+ <div class="btns"><button class="btn" type="button" data-go="setup">Set up your team</button></div></div>`;
 
-/* act 1: recon */
-VIEWS.act1=()=>{startClock();S.i=Math.max(S.i,S.a1.length);if(S.i>=TASKS.length)return go('scan');sfx.tick();
-  const [p,t,h]=TASKS[S.i];
-  stage.innerHTML=`<div class="wrap">
-   <div class="count"><span><b>Act 1 · Recon.</b> Where does AI land on this task?</span><span>Task ${S.i+1} of ${TASKS.length} · Score ${a1Score()}</span></div>
-   <article class="taskcard flash">${av(p,64)}<div><div class="who">${TEAM[p].n} <span>· ${TEAM[p].r}</span></div><h2>${t}</h2><span class="hrs">${h} hours a week</span></div><i class="timer" id="tm"></i></article>
-   <div class="choices">${Object.entries(CAT).map(([k,c],j)=>`<button class="ch c-${k}" data-pick="${k}"><kbd>${j+1}</kbd><b>${c.n}</b><span>${c.d}</span></button>`).join('')}</div>
-   <div id="fb" aria-live="polite"></div></div>`;
-  const t0=performance.now(),bar=$('#tm');
-  const run=now=>{const p=1-(now-t0)/CARD_MS;bar.style.transform=`scaleX(${Math.max(p,0)})`;if(p<=0)return answer(null);raf=requestAnimationFrame(run)};
-  raf=requestAnimationFrame(run)};
-function answer(k){
-  cancelAnimationFrame(raf);if($('#fb').innerHTML)return;
-  const [p,,h,a,ok,why]=TASKS[S.i];const pts=k===a?100:k&&k===ok?50:0;
-  S.a1.push({k,pts});(pts===100?sfx.good:pts?sfx.ok:sfx.bad)();
-  stage.querySelectorAll('[data-pick]').forEach(b=>{b.disabled=true;b.style.opacity=b.dataset.pick===a?1:.35});
-  const head=k===null?'Time’s up':pts===100?'Strong call':pts?'Defensible, not optimal':'Missed it';
-  $('#fb').innerHTML=`<div class="verdict flash" style="border-color:${pts===100?'var(--aug)':pts?'var(--gold)':'var(--auto)'}">
-   <h3>${head} <span class="tag" style="background:${CAT[a].c}">Best read: ${CAT[a].n}</span> <span class="mute small">+${pts}</span></h3>
-   <p>${why}</p><button class="btn" data-next data-primary>${S.i+1<TASKS.length?'Next task':'See the exposure scan'}</button></div>`;
-  $('[data-next]').focus()}
+/* SETUP: department + team + timer preference */
+V.setup=()=>{const d=S.dept?D():null;return `<div class="wrap stack">
+ ${head('You are here: setup, choosing the team you will lead this month.','Set up &middot; 02','Choose the team you <em>lead</em>.','Pick the department closest to yours. The six people stay the same; their roles and their work change to match. The examples are realistic, and still fictional.')}
+ <div class="depts" role="group" aria-label="Departments">${Object.entries(DEPTS).map(([k,v])=>`<button type="button" class="dept" data-dept="${k}" aria-pressed="${S.dept===k}"><b>${v.name}</b><span>${v.blurb}</span></button>`).join('')}</div>
+ ${d?`<section class="panel stack" aria-labelledby="teamH"><h3 id="teamH">Your team in ${d.name}</h3>
+  <div class="roster">${PEOPLE.map(p=>`<div class="mem">${av(p)}<div><b>${NAMES[p]}</b><span>${d.roles[p]}</span></div></div>`).join('')}</div></section>`:''}
+ <label class="check" for="tmr"><input type="checkbox" id="tmr" ${S.timers?'':'checked'}> Turn off the 12-second card timers in Week 1 (take as long as you need)</label>
+ <div class="btns"><button class="btn" type="button" data-go="week1" ${S.dept?'':'disabled'} aria-describedby="deptHint">Start Week 1</button><span class="hint" id="deptHint">${S.dept?'The month clock starts when Week 1 begins.':'Choose a department to continue.'}</span></div></div>`};
+after.setup=el=>{const t=el.querySelector('#tmr');t.onchange=()=>{S.timers=!t.checked}};
+
+/* WEEK 1: sort the work */
+V.week1=()=>{startClock();const d=D();if(S.i>=d.tasks.length)S.i=d.tasks.length-1;
+ const [p,t,h]=d.tasks[S.i],done=S.a1.length>S.i;
+ return `<div class="wrap stack">
+ ${S.i===0?scene('week1','Week 1 &middot; Monday, 8:42 AM','A memo lands before your coffee cools.')+`<div class="memo"><span class="from">From your associate vice president</span><p>By Q4, every manager will show which work on their team AI is changing, which skills matter next, and what we are doing about it. Start by sorting your team&rsquo;s work. Be honest: most tasks are a mix.</p></div>`:''}
+ <div class="count"><span><b>Week 1 &middot; Map the work.</b> Where does AI land on this task?</span><span>Task ${S.i+1} of ${d.tasks.length} &middot; Score ${a1Score()}</span></div>
+ <article class="taskcard" aria-labelledby="tk">${av(p)}<div><p class="who"><b>${NAMES[p]}</b> &middot; ${d.roles[p]}</p><p class="task" id="tk">${t}</p><span class="chip">${h} hours a week</span></div>${S.timers&&!done?'<i class="timer" id="tm" aria-hidden="true"></i>':''}</article>
+ <div class="choices" role="group" aria-labelledby="tk">${Object.entries(CAT).map(([k,c])=>`<button type="button" class="ch ${c.cls}" data-pick="${k}" aria-pressed="false" aria-keyshortcuts="${c.k}"><b>${c.ic}${c.n}<kbd aria-hidden="true">${c.k}</kbd></b><span>${c.d}</span></button>`).join('')}</div>
+ <div id="fb"></div></div>`};
+after.week1=el=>{if(S.a1.length>S.i){showVerdict(S.a1[S.i].k,true);return}
+ if(!S.timers)return;const bar=el.querySelector('#tm'),t0=performance.now();
+ const run=now=>{const p=1-(now-t0)/CARD_MS;if(bar)bar.style.transform=`scaleX(${Math.max(p,0)})`;if(p<=0)return answer(null);raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)};
+function answer(k){cancelAnimationFrame(raf);if(S.a1.length>S.i)return;const [, , ,a,ok]=D().tasks[S.i];const pts=k===a?100:k&&k===ok?50:0;S.a1.push({k,pts});(pts===100?sfx.good:pts?sfx.ok:sfx.bad)();showVerdict(k,false)}
+function showVerdict(k,restore){const d=D(),[, , ,a,ok,why,note]=d.tasks[S.i],pts=S.a1[S.i].pts;
+ document.querySelectorAll('[data-pick]').forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',b.dataset.pick===k);if(b.dataset.pick!==a)b.classList.add('dim')});
+ const tm=document.getElementById('tm');if(tm)tm.remove();
+ const headTxt=k===null?'Time&rsquo;s up.':pts===100?'Strong call.':pts?'Defensible, not the best read.':'Not that one.';
+ document.getElementById('fb').innerHTML=`<div class="verdict"><p class="vh">${headTxt} <span class="tag ${CAT[a].cls}">Best read: ${CAT[a].n}</span> <span>+${pts} points</span></p><p>${why}</p>${note?`<p class="datanote"><b>Data check.</b> ${note}</p>`:''}<button class="btn" type="button" id="nx">${S.i+1<d.tasks.length?'Next task':'See the exposure scan'}</button></div>`;
+ if(!restore)say(`${headTxt} Best read: ${CAT[a].n}. ${pts} points. ${why}`);
+ const nx=document.getElementById('nx');nx.onclick=()=>{if(S.i+1<d.tasks.length){S.i++;go('week1')}else go('scan')};if(!restore)nx.focus()}
 function a1Score(){return S.a1.reduce((s,x)=>s+x.pts,0)}
+document.addEventListener('keydown',e=>{if(S.page!=='week1'||e.ctrlKey||e.metaKey||e.altKey||/input|textarea/i.test(e.target.tagName))return;const m={a:'auto',g:'aug',h:'hum','1':'auto','2':'aug','3':'hum'}[e.key.toLowerCase()];if(m&&S.a1.length<=S.i){e.preventDefault();answer(m)}});
 
-/* exposure scan */
-function exposure(){const r={};for(const [p,,h,a] of TASKS){r[p]=r[p]||{h:0,e:0,auto:0,aug:0,hum:0};r[p].h+=h;r[p].e+=h*CAT[a].w;r[p][a]+=h}
-  return r}
-VIEWS.scan=()=>{const ex=exposure();const ids=Object.keys(ex).sort((a,b)=>ex[b].e/ex[b].h-ex[a].e/ex[a].h);
-  const total=TASKS.reduce((s,x)=>s+x[2],0),freed=Math.round(TASKS.reduce((s,x)=>s+x[2]*CAT[x[3]].f,0));
-  const byCat=k=>TASKS.filter(x=>x[3]===k).reduce((s,x)=>s+x[2],0);
-  const acc=Math.round(a1Score()/TASKS.length);
-  stage.innerHTML=`<div class="wrap">
-   <h2>The most exposed person on your team is your newest one</h2>
-   <div class="two"><section class="panel board"><h3>AI exposure by person</h3><p class="mute small">Share of each person’s tracked hours, split by the best read on each task.</p>
-    ${ids.map(id=>{const x=ex[id],pct=Math.round(x.e/x.h*100);return `<div class="row"><span class="nm">${av(id,28)}${TEAM[id].n}</span><span class="bar">${['auto','aug','hum'].map(k=>`<i style="width:0;background:${CAT[k].c}" data-w="${x[k]/x.h*100}"></i>`).join('')}</span><span class="val">${pct}%</span></div>`}).join('')}
-    <div class="key"><span><i style="background:var(--auto)"></i>Automate</span><span><i style="background:var(--aug)"></i>Augment</span><span><i style="background:var(--hum)"></i>Human-led</span></div></section>
-   <div style="display:grid;gap:12px"><div class="figs">
-    <div class="fig1"><b>${freed} h</b><span>a week freed, of ${total} tracked</span></div>
-    <div class="fig1"><b>${byCat('aug')} h</b><span>augment vs ${byCat('auto')} h automate</span></div>
-    <div class="fig1"><b>${acc}%</b><span>your recon accuracy</span></div></div>
-    <p class="callout">All of Leo’s tracked work is automatable. Those tasks were his training ground. Cut the tasks without a plan and you cut the pipeline that produces your next Priya.</p>
-    <p class="mute">Exposure lives in tasks, not job titles. Every person here has a mix, and more hours shift to augmentation than to automation.</p>
-    <button class="btn" data-go="act2" data-primary>Act 2: Forge the skills</button></div></div></div>`;
-  requestAnimationFrame(()=>stage.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'))};
+/* SCAN */
+V.scan=()=>{const d=D(),ex={};for(const [p,,h,a] of d.tasks){ex[p]=ex[p]||{h:0,e:0,auto:0,aug:0,hum:0};ex[p].h+=h;ex[p].e+=h*CAT[a].w;ex[p][a]+=h}
+ const ids=PEOPLE.filter(p=>ex[p]).sort((x,y)=>ex[y].e/ex[y].h-ex[x].e/ex[x].h||(x==='leo'?-1:1));
+ const total=d.tasks.reduce((s,x)=>s+x[2],0),freed=Math.round(d.tasks.reduce((s,x)=>s+x[2]*CAT[x[3]].f,0)),by=k=>d.tasks.filter(x=>x[3]===k).reduce((s,x)=>s+x[2],0);
+ const acc=Math.round(a1Score()/Math.max(1,d.tasks.length));
+ return `<div class="wrap stack">
+ ${head('You are here: end of Week 1, what the map shows.','Week 1 result &middot; Exposure scan','Your newest person is the most <em>exposed</em>.','Exposure lives in tasks, not job titles. Every person has a mix. Across the wider economy more AI use augments people than replaces them, yet on most teams the most routine work sits with the newest people.')}
+ <div class="two"><section class="panel board" aria-labelledby="exH"><h3 id="exH">AI exposure by person</h3><p class="hint">Share of each person&rsquo;s tracked hours, by the best read on each task.</p>
+  ${ids.map(p=>{const x=ex[p],pct=Math.round(x.e/x.h*100);return `<div class="row"><span class="nm">${av(p)}${NAMES[p]}</span><span class="rail" role="img" aria-label="${NAMES[p]}: ${x.auto} hours automate, ${x.aug} augment, ${x.hum} human-led">${['auto','aug','hum'].map(k=>`<i class="${CAT[k].cls}" style="width:${x[k]/x.h*100}%"></i>`).join('')}</span><span class="val">${pct}%</span></div>`}).join('')}
+  <p class="key"><span><i class="c-auto"></i>Automate</span><span><i class="c-aug"></i>Augment</span><span><i class="c-hum"></i>Human-led</span></p></section>
+ <div class="stack" style="gap:14px"><div class="figs"><div class="fig1"><b>${freed} h</b><span>a week AI could free, of ${total} tracked</span></div><div class="fig1"><b>${by('aug')} h</b><span>augment, against ${by('auto')} h automate</span></div><div class="fig1"><b>${acc}%</b><span>your Week 1 accuracy</span></div></div>
+  <p class="callout">All of Leo&rsquo;s tracked work is automatable, and those tasks were Leo&rsquo;s training ground. Cut them without a plan and you cut the pipeline that produces your next Priya.</p>
+  <button class="btn" type="button" data-go="week2">Go to Week 2</button></div></div></div>`};
 
-/* act 2: forge */
-VIEWS.act2=()=>{const lock=S.skLocked,rl=S.rlLocked;
-  stage.innerHTML=`<div class="wrap">
-   <div class="count"><span><b>Act 2 · Forge.</b> Reinvest the freed hours.</span><span>${S.skills.length} of 3 skills chosen</span></div>
-   <h2>Pick three skills worth building on this team</h2>
-   <div class="grid4">${SKILLS.map(([id,n,d,g,why])=>{const sel=S.skills.includes(id);
-     return `<button class="sk ${sel?'sel':''} ${lock&&sel?(g?'good':'bad'):''} ${lock&&!sel&&g?'good':''}" data-skill="${id}" ${lock?'disabled':''}><b>${n}</b><span>${d}</span>${lock?`<em class="${g?'up':'dn'}">${g?'Durable.':'Fragile.'} ${why}</em>`:''}</button>`}).join('')}</div>
-   ${lock?'':`<button class="btn" data-lockskills ${S.skills.length===3?'':'disabled'}>Lock in skills</button>`}
-   ${lock?`<section class="panel"><h3>Now: who grows into the roles this work creates?</h3><p class="mute small">Choose one person per role. Grow from adjacent skills before you hire.</p>
-    ${ROLES.map(([n,d,best,ok,why],ri)=>`<div class="rolerow"><div><b>${n}</b><p class="mute small">${d}</p></div><div class="picks">${Object.keys(TEAM).map(id=>{const sel=S.roles[ri]===id;
-      return `<button class="pick ${sel?'sel':''} ${rl&&id===best?'best':''} ${rl&&sel&&id===ok?'ok':''}" data-role="${ri}" data-who="${id}" ${rl?'disabled':''}>${av(id,34)}${TEAM[id].n}</button>`}).join('')}</div>${rl?`<p class="small">${S.roles[ri]===best?'<b class="up">Best fit.</b> ':S.roles[ri]===ok?'<b style="color:var(--gold)">Workable.</b> ':'<b class="dn">Stretch.</b> '}${why}</p>`:''}</div>`).join('')}
-    ${rl?`<button class="btn" data-go="act3" data-primary>Act 3: Take command</button>`:`<button class="btn" data-lockroles ${Object.keys(S.roles).length===3?'':'disabled'}>Lock in roles</button>`}</section>`:''}</div>`};
-function a2Score(){const sk=S.skills.filter(id=>SKILLS.find(s=>s[0]===id)[3]).length/3*100;
-  const rl=ROLES.reduce((s,r,i)=>s+(S.roles[i]===r[2]?100:S.roles[i]===r[3]?50:0),0)/3;return Math.round(sk*.5+rl*.5)}
+/* WEEK 2: skills and roles */
+V.week2=()=>{const lock=S.skLocked,rl=S.rlLocked;return `<div class="wrap stack">
+ ${scene('week2','Week 2 &middot; Wednesday, 2:00 PM','The team spreads the work across the table.')}
+ ${head('You are here: Week 2, deciding what to grow.','Week 2 &middot; Skills and roles','Invest the freed hours in skills that <em>last</em>.','Pick three skills worth building on this team. Then decide who grows into the roles this new work creates.')}
+ <div class="grid4" role="group" aria-label="Skills, choose three">${SKILLS.map(([id,n,ds,g,why])=>{const sel=S.skills.includes(id);
+  return `<button type="button" class="sk" data-skill="${id}" aria-pressed="${sel}" ${lock?'disabled':''}><b>${n}</b><span>${ds}</span>${lock&&(sel||g)?`<em>${g?(sel?'Durable, good pick. ':'Durable, worth a look. '):'Fragile. '}${why}</em>`:''}</button>`}).join('')}</div>
+ ${lock?'':`<div class="btns"><button class="btn" type="button" id="lockSk" ${S.skills.length===3?'':'disabled'} aria-describedby="skHint">Lock in skills</button><span class="hint" id="skHint">${S.skills.length} of 3 chosen.</span></div>`}
+ ${lock?`<section class="panel" aria-labelledby="rolesH"><h3 id="rolesH">Who grows into the new roles?</h3><p class="hint">Pick one person for each role. Grow from adjacent skills before you hire.</p>
+  ${ROLES.map(([n,ds,best,ok,why],ri)=>`<div class="rolerow"><div><h4 id="rl${ri}">${n}</h4><p class="hint">${ds}</p></div><div class="picks" role="group" aria-labelledby="rl${ri}">${PEOPLE.map(p=>`<button type="button" class="pick" data-role="${ri}" data-who="${p}" aria-pressed="${S.roles[ri]===p}" ${rl?'disabled':''}>${av(p)}${NAMES[p]}</button>`).join('')}</div>${rl?`<p class="fitline"><b>${S.roles[ri]===best?'Best fit.':S.roles[ri]===ok?'Workable.':'A stretch.'}</b> ${why}</p>`:''}</div>`).join('')}
+  <div class="btns">${rl?`<button class="btn" type="button" data-go="week3">Go to Week 3</button>`:`<button class="btn" type="button" id="lockRl" ${Object.keys(S.roles).length===3?'':'disabled'} aria-describedby="rlHint">Lock in roles</button><span class="hint" id="rlHint">${Object.keys(S.roles).length} of 3 roles filled.</span>`}</div></section>`:''}</div>`};
+function a2Score(){const sk=S.skills.filter(id=>SKILLS.find(s=>s[0]===id)[3]).length/3*100,rl=ROLES.reduce((s,r,i)=>s+(S.roles[i]===r[2]?100:S.roles[i]===r[3]?50:0),0)/3;return Math.round(sk*.5+rl*.5)}
 
-/* act 3: command */
+/* WEEK 3: policy moment + decisions */
 function spent(){return S.acts.reduce((s,id)=>s+ACTIONS.find(a=>a[0]===id)[2],0)}
-VIEWS.act3=()=>{const sp=spent(),rem=BUDGET-sp;
-  stage.innerHTML=`<div class="wrap">
-   <div class="count"><span><b>Act 3 · Command.</b> Four quarters to Q4. Choose your moves.</span><span>${rem} of ${BUDGET} points left</span></div>
-   <h2>Spend ten points of time and money. Then the year happens.</h2>
-   <div class="budget" aria-label="${rem} points left">${Array.from({length:Math.max(BUDGET,sp)},(_,i)=>`<span class="coin ${i<rem?'':'off'}"></span>`).join('')}</div>
-   <div class="acts">${ACTIONS.map(([id,n,c])=>`<button class="ac ${S.acts.includes(id)?'sel':''} ${c<0?'neg':''}" data-act="${id}" aria-pressed="${S.acts.includes(id)}"><span>${n}</span><span class="cost">${c<0?'+'+(-c):c}</span></button>`).join('')}</div>
-   <p class="mute small">Effects stay hidden until the quarters play out. Cutting a role refunds points.</p>
-   <button class="btn" data-commit data-primary ${S.acts.length?'':'disabled'}>Commit plan and run the year</button></div>`};
-function add(d){for(const k in d)S.m[k]=Math.max(0,Math.min(100,S.m[k]+d[k]))}
+V.week3=()=>{const d=D(),pol=POLICY.find(p=>p[0]===S.policy),rem=BUDGET-spent();return `<div class="wrap stack">
+ ${scene('week3','Week 3 &middot; Thursday, 4:55 PM','A shortcut, a budget, and a decision to make.')}
+ ${head('You are here: Week 3, making the calls.','Week 3 &middot; Decisions','Make the calls that shape the <em>year</em>.','First, a moment every manager meets. Then spend ten points of time and money on your plan.')}
+ <section class="panel stack" aria-labelledby="polH"><h3 id="polH">4:55 PM. Leo is about to paste ${d.data} into a free public chatbot to finish a report tonight. What do you do?</h3>
+  <div class="d-choices" role="group" aria-labelledby="polH">${POLICY.map(([k,t])=>`<button type="button" data-pol="${k}" aria-pressed="${S.policy===k}" ${S.policy?'disabled':''}>${t}</button>`).join('')}</div>
+  ${pol?`<div class="verdict"><p class="vh">${pol[3]}</p><p>${pol[4]}</p></div>`:''}</section>
+ ${S.policy?`<section class="stack" aria-labelledby="planH"><h3 id="planH" tabindex="-1">Your plan: ${rem} of ${BUDGET} points left</h3>
+  <div class="budget" aria-hidden="true">${Array.from({length:Math.max(BUDGET,spent())},(_,i)=>`<span class="coin ${i<rem?'':'off'}"></span>`).join('')}</div>
+  <div class="acts" role="group" aria-labelledby="planH">${ACTIONS.map(([id,fn,c])=>`<button type="button" class="ac" data-act="${id}" aria-pressed="${S.acts.includes(id)}"><span>${fn(d)}</span><span class="cost">${c<0?'+'+(-c)+' back':c+' pt'+(c>1?'s':'')}</span></button>`).join('')}</div>
+  <p class="hint">Effects stay hidden until the year plays out. Cutting a role gives points back.</p>
+  <div class="btns"><button class="btn" type="button" id="commit" ${S.acts.length?'':'disabled'} aria-describedby="cmHint">Commit the plan</button><span class="hint" id="cmHint">${S.acts.length?'Ready when you are.':'Choose at least one move.'}</span></div></section>`:''}</div>`};
+
+/* WEEK 4: the year plays out */
+function add(dlt){for(const k in dlt)S.m[k]=Math.max(0,Math.min(100,S.m[k]+dlt[k]))}
 const has=id=>S.acts.includes(id);
 const EVENTS=[
  ['Q1','A new model drafts reports five times faster.',()=>{const r=[];
-   if(has('pilot')){add({out:14});r.push(['Your pilot team plugs it in the same week.',{out:14}])}
-   else if(has('show')||has('reskill')){add({out:6});r.push(['Your team spots it and starts experimenting.',{out:6}])}
-   else{add({out:-6});r.push(['Other teams adopt it. Yours is still deciding.',{out:-6}])}
-   if(S.m.trust>=65){add({out:5});r.push(['High trust: people volunteer their own use cases.',{out:5}])}
-   if(S.m.trust<40){add({out:-5});r.push(['Low trust: people hide how they use AI.',{out:-5}])}return r}],
- ['Q2','An AI-drafted client email cites a policy that doesn’t exist.',()=>{const r=[];
-   if(has('guard')){add({qual:12});r.push(['The review checklist catches it before it ships.',{qual:12}])}
-   else{add({qual:-18,trust:-8});r.push(['The client caught it first.',{qual:-18,trust:-8}])}
-   if(has('mandate')&&!has('guard')){add({qual:-6});r.push(['Quota-driven drafts are piling up unchecked.',{qual:-6}])}
-   if(has('reskill')){add({qual:4});r.push(['Your team now knows to verify claims before sending.',{qual:4}])}return r}],
+  if(has('pilot')){add({out:14});r.push('Your pilot team puts it to work the same week.');
+   if(has('vuit')){add({out:4});r.push('Because you checked with VUIT first, the pilot scales without a pause.')}
+   else{add({out:-8});r.push('Your pilot pauses for a security review nobody requested up front.')}}
+  else if(has('show')||has('reskill')){add({out:6});r.push('Your team spots it and starts experimenting in approved tools.')}
+  else{add({out:-6});r.push('Other teams adopt it. Yours is still deciding.')}
+  if(S.m.trust>=65){add({out:5});r.push('High trust: people volunteer their own use cases.')}
+  if(S.m.trust<40){add({out:-5});r.push('Low trust: people hide how they use AI.')}return r}],
+ ['Q2',d=>`An AI-drafted message to ${d.stake} states a policy that does not exist.`,()=>{const r=[];
+  if(has('guard')){add({qual:12});r.push('The review checklist catches it before it goes out.')}
+  else{add({qual:-18,trust:-8});r.push('It went out. They caught it first.')}
+  if(S.policy==='a'){add({qual:-10,trust:-6});r.push('And the Week 3 shortcut surfaces: data went into a public tool. Cybersecurity opens an incident.')}
+  if(S.policy==='c'){add({qual:-6});r.push('Two people were using personal AI accounts anyway, out of sight.')}
+  if(has('mandate')&&!has('guard')){add({qual:-6});r.push('Quota-driven drafts are piling up unchecked.')}
+  if(has('reskill')){add({qual:4});r.push('Your team now checks claims before anything ships.')}return r}],
  ['Q3','Ade announces retirement in 90 days.',()=>{const r=[];
-   if(has('know')){add({bench:12});r.push(['Half of Ade’s playbook is written down, and Leo has run it twice.',{bench:12}])}
-   else if(has('ladder')){add({bench:-4});r.push(['Leo is growing, but Ade’s knowledge leaves with Ade.',{bench:-4}])}
-   else{add({bench:-16});r.push(['Fifteen years of know-how walks out the door.',{bench:-16}])}
-   if(has('cut')){add({bench:-6,trust:-6});r.push(['There’s no junior left to inherit anything.',{bench:-6,trust:-6}])}return r}],
- ['Q4','Your director asks: which roles change next year, and what’s your talent plan?',()=>{const r=[],n=['ladder','reskill','pilot'].filter(has).length;
-   if(n>=2){add({out:6,bench:8});r.push(['You answer with data from your own pilot and a growth path for each person.',{out:6,bench:8}])}
-   else if(n===1){add({bench:2});r.push(['You have part of a story.',{bench:2}])}
-   else{add({bench:-8,trust:-6});r.push(['You have opinions, not a plan.',{bench:-8,trust:-6}])}
-   if(has('cut')){add({trust:-8});r.push(['Priya asks for a reference. She saw what happened to the exposed role.',{trust:-8}])}
-   if(has('talk')){add({trust:4});r.push(['Nobody is surprised by the plan. You told them first.',{trust:4}])}return r}]
+  if(has('know')){add({bench:12});r.push('Half of Ade&rsquo;s playbook is written down, and Leo has run it twice.')}
+  else if(has('ladder')){add({bench:-4});r.push('Leo is growing, but Ade&rsquo;s knowledge leaves with Ade.')}
+  else{add({bench:-16});r.push('Fifteen years of know-how walks out the door.')}
+  if(has('cut')){add({bench:-6,trust:-6});r.push('There is no junior left to inherit anything.')}return r}],
+ ['Q4','Your associate vice president asks: which roles change next year, and what is your talent plan?',()=>{const r=[],n=['ladder','reskill','pilot'].filter(has).length;
+  if(n>=2){add({out:6,bench:8});r.push('You answer with results from your own pilot and a growth path for each person.')}
+  else if(n===1){add({bench:2});r.push('You have part of a story.')}
+  else{add({bench:-8,trust:-6});r.push('You have opinions, not a plan.')}
+  if(has('cut')){add({trust:-8});r.push('Priya asks for a reference. Priya saw what happened to the exposed role.')}
+  if(has('talk')){add({trust:4});r.push('Nobody is surprised by the plan. You told them first.')}return r}]
 ];
-function meters(prev){return `<div class="meters">${METERS.map(([k,n])=>{const v=S.m[k],d=prev?v-prev[k]:0;
-  return `<div class="mtr"><span>${n}</span><span class="bar"><i style="width:${prev?prev[k]:v}%;background:${v>=60?'var(--aug)':v<40?'var(--auto)':'var(--gold)'}" data-w="${v}"></i></span><span class="val">${v}${d?`<span class="delta ${d>0?'up':'dn'}">${d>0?'+':''}${d}</span>`:''}</span></div>`}).join('')}</div>`}
-VIEWS.sim=()=>{const prev={...S.m};let title,body;
-  if(S.q===0){for(const id of S.acts)add(ACTIONS.find(a=>a[0]===id)[3]);title='Plan in motion';
-    body=`<p>Your moves land: ${S.acts.map(id=>ACTIONS.find(a=>a[0]===id)[1].toLowerCase()).join('; ')}.</p>`}
-  else{const [q,ev,fn]=EVENTS[S.q-1];const r=fn();S.log.push([q,ev,r]);title=ev;
-    body=`<div class="log">${r.map(([t])=>`<div>${t}</div>`).join('')}</div>`;(r.some(x=>Object.values(x[1]).some(v=>v<0))?sfx.bad:sfx.good)()}
-  stage.innerHTML=`<div class="wrap"><div class="count"><span><b>Act 3 · The year plays out.</b></span><span>${S.q===0?'Setup':'Quarter '+S.q+' of 4'}</span></div>
-   <div class="two"><section class="panel qcard flash"><span class="q">${S.q===0?'Q0':EVENTS[S.q-1][0]}</span><h2>${title}</h2>${body}</section>
-   <section class="panel" style="display:grid;gap:14px"><h3>Team health</h3>${meters(prev)}</section></div>
-   <button class="btn" data-q data-primary>${S.q<4?'Next quarter':'Debrief'}</button></div>`;
-  requestAnimationFrame(()=>stage.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'))};
+const word=v=>v>=60?'Strong':v>=40?'Watch':'At risk';
+function meters(prev){return `<div class="meters">${METERS.map(([k,n])=>{const v=S.m[k],dl=prev?v-prev[k]:0;
+ return `<div class="mtr"><span>${n}</span><span class="rail" role="img" aria-label="${n} ${v} out of 100, ${word(v)}"><i class="${v>=60?'c-auto':v>=40?'c-aug':'c-hum'}" style="width:${v}%"></i></span><span class="st">${v} ${word(v)}${dl?`<span class="delta">${dl>0?'+':''}${dl}</span>`:''}</span></div>`}).join('')}</div>`}
+V.week4=()=>{const d=D();let title,body,prev=null;
+ if(!S.committed){S.committed=true;S.m={out:50,qual:50,trust:50,bench:50};S.q=0;S.log=[];S.prev=[];for(const id of S.acts)add(EFFECT[id]);S.prev[0]={out:50,qual:50,trust:50,bench:50}}
+ if(S.q===0){title='Your plan goes live.';body=`<p class="lead">${S.acts.map(id=>ACTIONS.find(a=>a[0]===id)[1](d)).join('. ')}.</p>`;prev=S.prev[0]}
+ else{const [,ev,fn]=EVENTS[S.q-1];if(!S.log[S.q-1]){S.prev[S.q]={...S.m};S.log[S.q-1]=fn()}prev=S.prev[S.q];title=typeof ev==='function'?ev(d):ev;body=`<div class="log">${S.log[S.q-1].map(t=>`<div>${t}</div>`).join('')}</div>`}
+ return `<div class="wrap stack">
+ ${S.q===0?scene('week4','Week 4 &middot; Friday, then fast forward','The month ends. The year begins.'):''}
+ ${head('You are here: Week 4, watching your plan meet the year.','Week 4 &middot; Fast forward to Q4','See what your plan <em>does</em>.','')}
+ <div class="two"><section class="panel stack" aria-labelledby="qH"><span class="qlabel">${S.q===0?'Launch':EVENTS[S.q-1][0]}</span><h3 id="qH" style="font-family:var(--serif);font-weight:400;font-size:1.6rem">${title}</h3>${body}</section>
+ <section class="panel stack" aria-labelledby="mH"><h3 id="mH">Team health</h3>${meters(prev)}</section></div>
+ <div class="btns"><button class="btn" type="button" id="qNext">${S.q<4?'Next quarter':'Go to your debrief'}</button><span class="hint">${S.q===0?'Four quarters ahead.':'Quarter '+S.q+' of 4.'}</span></div></div>`};
+after.week4=()=>{const r=S.q?S.log[S.q-1].join(' '):'';say(`${S.q===0?'Plan in motion.':EVENTS[S.q-1][0]+'. '+r} Output ${S.m.out}, quality ${S.m.qual}, trust ${S.m.trust}, talent bench ${S.m.bench}.`)};
 
-/* debrief */
-function archetype(){const m=S.m,avg=(m.out+m.qual+m.trust+m.bench)/4,mn=Math.min(m.out,m.qual,m.trust,m.bench);
-  if(has('cut'))return ['The Cutter','You banked the savings and spent the bench. Output held for a quarter; the team that remains is smaller, warier and has no one coming up behind it.'];
-  if(avg>=66&&mn>=55)return ['The Architect','You redesigned the work and grew the people doing it. That is the job.'];
-  if(m.out>=65&&(m.trust<50||m.bench<50||m.qual<50))return ['The Accelerator','Fast, but quality, trust or bench is borrowing against next year.'];
-  if(m.out<50&&(m.trust>=60||m.qual>=60))return ['The Guardian','Safe and trusted, but the team is falling behind the curve. Run a pilot.'];
-  return ['The Patcher','You plugged gaps one at a time. Next quarter, pick a direction and commit to it.']}
-VIEWS.debrief=()=>{clearInterval(tick);const used=Math.round(LIMIT-left()),a1=Math.round(a1Score()/TASKS.length),a2=a2Score(),
-  a3=Math.round((S.m.out+S.m.qual+S.m.trust+S.m.bench)/4),tot=Math.round(a1*.3+a2*.3+a3*.4),[an,ad]=archetype();
-  S.final={tot,a1,a2,a3,an,used};try{localStorage.setItem('rewire-best',Math.max(tot,+localStorage.getItem('rewire-best')||0))}catch(e){}
-  stage.innerHTML=`<div class="wrap">
-   <div class="two"><section class="arch"><span>Your command profile</span><h2>${an}</h2><p>${ad}</p>
-    <div style="display:flex;gap:24px;align-items:end;flex-wrap:wrap"><span class="score">${tot}</span><span>Recon ${a1} · Forge ${a2} · Command ${a3}<br>Time ${Math.floor(used/60)}:${String(used%60).padStart(2,'0')} of 10:00</span></div></section>
-    <section class="panel" style="display:grid;gap:14px"><h3>Where your team ended Q4</h3>${meters()}</section></div>
-   <h2>Five rules to take back to your team</h2>
-   <div class="lessons">
-    <div class="lesson"><b>Map tasks, not jobs</b><span>Exposure lives in tasks. Every role is a mix, so a job-title view hides both the risk and the opportunity.</span><small>Task-level method used by Anthropic’s Economic Index and the ILO 2025 exposure index.</small></div>
-    <div class="lesson"><b>Redesign before you reduce</b><span>More AI use augments people than replaces them. Plan for new workflows first.</span><small>Anthropic Economic Index, Jan 2026: 52% augmentation vs 45% automation.</small></div>
-    <div class="lesson"><b>Guard the bottom rung</b><span>Entry-level tasks are the most automatable, and they were how juniors learned. Rebuild that ladder on purpose.</span><small>Shown in Recon: Leo’s tracked work is fully exposed.</small></div>
-    <div class="lesson"><b>Invest in durable skills</b><span>Judgement, redesign, literacy and trust outlast any one tool.</span><small>WEF Future of Jobs 2025: analytical thinking is the top core skill; 63% of employers cite skill gaps as the main barrier.</small></div>
-    <div class="lesson"><b>Move small, visible and guarded</b><span>Pilots, review checklists and honest conversations beat quotas and surprises.</span><small>Shown in Command: guardrails and trust decided Q2 and Q4.</small></div>
-   </div>
-   <section class="panel two"><form class="form" id="mf"><h3>Your Monday move: map your real team</h3>
-     <label for="m1">A task on my team AI could take over<input id="m1" autocomplete="off" placeholder="Weekly status report compilation"></label>
-     <label for="m2">A task AI could speed up, with a human leading<input id="m2" autocomplete="off" placeholder="Drafting client proposals"></label>
-     <label for="m3">A task that must stay human<input id="m3" autocomplete="off" placeholder="Hard conversations with key accounts"></label>
-     <label for="m4">Someone who could grow into a new AI-era role<input id="m4" autocomplete="off" placeholder="Our ops coordinator, as workflow owner"></label>
-     <label for="m5">First move I’ll make before Friday<input id="m5" autocomplete="off" placeholder="Run a 30-minute task-mapping session with the team"></label></form>
-    <div style="display:grid;gap:12px;align-content:start"><h3>Commander’s card</h3><pre class="cardout" id="card"></pre>
-     <div class="btns"><button class="btn" id="copy">Copy card</button><button class="btn ghost" data-restart>Play again</button></div><p class="mute small" id="cmsg" aria-live="polite"></p></div></section></div>`;
-  const ins=['m1','m2','m3','m4','m5'];for(const id of ins){const el=document.getElementById(id);el.value=S.mm[id]||'';el.oninput=()=>{S.mm[id]=el.value;card()}}card()};
-function card(){const v=k=>(S.mm[k]||'').trim()||'(not yet mapped)';
-  $('#card').textContent=`REWIRE · Commander’s card
-Profile: ${S.final.an} · Score ${S.final.tot}
+/* DEBRIEF */
+function profile(){const m=S.m,avg=(m.out+m.qual+m.trust+m.bench)/4,mn=Math.min(m.out,m.qual,m.trust,m.bench);
+ if(has('cut'))return ['The Cutter','You banked the savings and spent the bench. Output held for a quarter; the team that remains is smaller, warier, and has no one coming up behind it.'];
+ if(avg>=66&&mn>=55)return ['The Architect','You redesigned the work and grew the people doing it, inside the rules. That is the job.'];
+ if(m.out>=65&&(m.trust<50||m.bench<50||m.qual<50))return ['The Accelerator','Fast, but quality, trust or your bench is borrowing against next year.'];
+ if(m.out<50&&(m.trust>=60||m.qual>=60))return ['The Guardian','Safe and trusted, but the team is falling behind. Run a guarded pilot.'];
+ return ['The Patcher','You plugged gaps one at a time. Next quarter, pick a direction and commit to it.']}
+V.debrief=()=>{clearInterval(tick);const d=D(),used=Math.max(0,Math.round(MONTH-left())),a1=Math.round(a1Score()/d.tasks.length),a2=a2Score(),pol=(POLICY.find(p=>p[0]===S.policy)||[0,0,0])[2],a3=Math.round((S.m.out+S.m.qual+S.m.trust+S.m.bench)/4),tot=Math.round(a1*.3+a2*.25+pol*.15+a3*.3),[pn,pd]=profile();
+ S.final={tot,pn};let best=tot;try{best=Math.max(tot,+localStorage.getItem('rw-best')||0);localStorage.setItem('rw-best',best)}catch(e){}
+ return `<div class="wrap stack">
+ ${head('You are here: the debrief, what to take back to your real team.','Debrief &middot; '+d.name,'Take the month back to your real <em>team</em>.','')}
+ <div class="two"><section class="arch" aria-labelledby="pH"><span class="mono">Your leadership profile</span><h2 id="pH" style="font-size:clamp(1.8rem,3.4vw,2.4rem)">${pn}</h2><p style="color:var(--tx2)">${pd}</p>
+  <div class="btns" style="align-items:flex-end;gap:24px"><span class="score" aria-label="Score ${tot} out of 100">${tot}</span><span class="hint">Map the work ${a1} &middot; Skills and roles ${a2} &middot; Data call ${pol} &middot; Plan ${a3}<br>Month used: ${Math.floor(used/60)}:${String(used%60).padStart(2,'0')} of 8:00 &middot; Best score ${best}</span></div></section>
+  <section class="panel stack" aria-labelledby="hH"><h3 id="hH">Where your team ended Q4</h3>${meters()}</section></div>
+ <h2>Five rules for your real <em>team</em>.</h2>
+ <div class="lessons">
+  <article class="lesson"><h3>Map tasks, not jobs.</h3><p>Exposure lives in tasks. A job title view hides both the risk and the opportunity.</p><small>Task-level methods: <a href="https://www.anthropic.com/research/the-anthropic-economic-index" target="_blank" rel="noopener">Anthropic Economic Index (2025)</a>; <a href="https://webapps.ilo.org/static/english/intserv/working-papers/wp166/index.html" target="_blank" rel="noopener">ILO working paper 166 (2025)</a>.</small></article>
+  <article class="lesson"><h3>Redesign before you reduce.</h3><p>More AI use augments people than replaces them. Plan new workflows first.</p><small><a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report" target="_blank" rel="noopener">Anthropic Economic Index, January 2026</a>: 52% augmentation, 45% automation.</small></article>
+  <article class="lesson"><h3>Guard the bottom rung.</h3><p>Entry-level tasks are the most automatable, and they are how juniors learn. Rebuild that ladder on purpose.</p><small>Shown in Week 1: Leo&rsquo;s tracked work was fully exposed.</small></article>
+  <article class="lesson"><h3>Grow durable skills.</h3><p>Checking output, redesign, literacy and relationships outlast any one tool.</p><small><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/" target="_blank" rel="noopener">WEF Future of Jobs 2025</a>: 63% of employers name skill gaps as the main barrier.</small></article>
+  <article class="lesson"><h3>Move small, guarded, and approved.</h3><p>Pilots in approved tools, review checklists, and an early VUIT and Cybersecurity consult beat quotas and shortcuts.</p><small>Shown in Weeks 3 and 4: the data call and the consult decided Q1 and Q2.</small></article></div>
+ <div class="honest"><h3>Before any real work changes</h3><ul><li><b>This was an educational simulation.</b> It is not Vanderbilt policy or approval for any change.</li><li><b>Consult VUIT and the Office of Cybersecurity</b> before adopting tools, automating workflows, or putting university data into AI. Contact: <a href="mailto:cybersecurity@vanderbilt.edu">cybersecurity@vanderbilt.edu</a>.</li><li><b>Route role and staffing questions to Human Resources</b>, and talk with your supervisor about AI use on your team.</li></ul></div>
+ <section class="panel two" aria-labelledby="mmH"><form class="form" id="mf" onsubmit="return false"><h3 id="mmH">Your next step: map your real team</h3><p class="hint">Nothing you type here is stored or sent. It only builds the card beside it.</p>
+  ${[['m1','A task on my team AI could take over'],['m2','A task AI could speed up, with a person leading'],['m3','A task that must stay human'],['m4','Someone who could grow into a new AI-era role'],['m5','My first move before Friday']].map(([id,l])=>`<div class="field"><label for="${id}">${l}</label><input id="${id}" type="text" autocomplete="off" value="${(S.mm[id]||'').replace(/"/g,'&quot;')}"></div>`).join('')}</form>
+  <div class="stack" style="gap:12px;align-content:start"><h3>Your manager&rsquo;s card</h3><pre class="cardout" id="card"></pre><div class="btns"><button class="btn" type="button" id="copy">Copy card</button><button class="btn btn-ghost" type="button" id="again">Play again</button></div><p class="hint" id="cmsg"></p></div></section>
+ <form class="panel stack" id="fbF" onsubmit="return false" aria-labelledby="fbH"><h3 id="fbH">How useful was this?</h3>
+  <fieldset><legend>Rate the experience from 1 (not useful) to 5 (very useful)</legend><div class="rate">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="rate" value="${n}"> ${n}</label>`).join('')}</div></fieldset>
+  <div class="field"><label for="fbC">One thing to change</label><textarea id="fbC"></textarea></div>
+  <div class="btns"><button class="btn" type="button" id="fbS">Send feedback</button><span class="hint" id="fbMsg"></span></div><!-- [EDIT: connect to the program feedback form] --></form>
+ <details class="deeper"><summary>Plain-language glossary</summary><div class="d-body"><dl class="gloss">
+  ${[['AI exposure','How much of a task current AI could do or speed up.'],['Automate','AI does the task and a person spot-checks it.'],['Augment','A person leads the task and AI speeds it up.'],['Human-led','Work that rests on judgment, trust, or accountability.'],['Data classification','Vanderbilt&rsquo;s four levels for how carefully data must be handled.'],['Amplify','Vanderbilt&rsquo;s own generative AI platform for faculty, staff and students.'],['Copilot','Microsoft&rsquo;s AI assistant, used on your Vanderbilt account.'],['ChatGPT Edu','A university version of ChatGPT, approved at a lower data level.'],['Pilot','A small, time-boxed trial before anything scales.'],['Talent bench','The people ready to step into the next role.'],['Apprenticeship','A role designed so a junior learns while doing real work.'],['VUIT','Vanderbilt University Information Technology.']].map(([t,dd])=>`<div><dt>${t}:</dt> <dd>${dd}</dd></div>`).join('')}</dl></div></details>
+ <details class="deeper"><summary>Sources</summary><div class="d-body"><ul class="res">
+  <li><a href="https://it.vanderbilt.edu/genai-tools-compared/" target="_blank" rel="noopener">GenAI Tools Compared, VUIT</a></li>
+  <li><a href="https://vanderbilt.edu/cybersecurity/guidelines/data-classification" target="_blank" rel="noopener">Data Classification Guidance, VU Office of Cybersecurity</a></li>
+  <li><a href="https://www.vanderbilt.edu/cybersecurity/guidelines/generativeai/" target="_blank" rel="noopener">Generative AI guidelines, VU Office of Cybersecurity</a></li>
+  <li><a href="https://hr.vanderbilt.edu/policies/generative-ai/" target="_blank" rel="noopener">Staff guidance on generative AI, VU Human Resources</a></li>
+  <li><a href="https://www.vanderbilt.edu/communications/ai-ip-guidelines/" target="_blank" rel="noopener">AI and intellectual property guidelines, VU Communications</a></li>
+  <li><a href="https://news.vanderbilt.edu/2026/01/12/vanderbilt-expands-multi-tool-ai-strategy-with-chatgpt-edu-amplify-2-0-and-more/" target="_blank" rel="noopener">Vanderbilt expands multi-tool AI strategy (January 2026)</a></li>
+  <li><a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report" target="_blank" rel="noopener">Anthropic Economic Index, January 2026</a></li>
+  <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/" target="_blank" rel="noopener">World Economic Forum, Future of Jobs Report 2025</a></li>
+  <li><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born" target="_blank" rel="noopener">Microsoft Work Trend Index 2025</a></li></ul></div></details></div>`};
+after.debrief=el=>{['m1','m2','m3','m4','m5'].forEach(id=>{const i=el.querySelector('#'+id);i.oninput=()=>{S.mm[id]=i.value;card()}});card();
+ el.querySelector('#copy').onclick=()=>{const m=el.querySelector('#cmsg');(navigator.clipboard?navigator.clipboard.writeText(el.querySelector('#card').textContent):Promise.reject()).then(()=>{m.textContent='Copied. Paste it into your notes for your next one-on-one.';say('Card copied.')},()=>{m.textContent='Copy was blocked here. Select the card text and copy it.';say(m.textContent)})};
+ el.querySelector('#again').onclick=()=>{const keep={sound:S.sound,ack:S.ack,timers:S.timers};S=Object.assign(fresh(),keep);$('#clock').innerHTML='8:00<small>month left</small>';go('setup')};
+ el.querySelector('#fbS').onclick=()=>{const r=el.querySelector('input[name=rate]:checked'),m=el.querySelector('#fbMsg');m.textContent=r?'Thank you. This demo does not send responses yet.':'Choose a rating from 1 to 5 first.';say(m.textContent)}};
+function card(){const v=k=>(S.mm[k]||'').trim()||'(not mapped yet)',d=D();
+ document.getElementById('card').textContent=`AI WORKFORCE READINESS: MANAGER'S CARD
+${d.name} . Profile: ${S.final.pn} . Score ${S.final.tot}
 
-MAP
-  Automate: ${v('m1')}
-  Augment:  ${v('m2')}
+MAP THE WORK
+  Automate:  ${v('m1')}
+  Augment:   ${v('m2')}
   Human-led: ${v('m3')}
 
 GROW
   ${v('m4')}
 
 ACT
-  This week: ${v('m5')}
-  From the sim: ${S.acts.filter(a=>a!=='cut'&&a!=='mandate').map(id=>ACTIONS.find(x=>x[0]===id)[1]).join('; ')||'none chosen'}
+  Before Friday: ${v('m5')}
+  First, check with: my supervisor, VUIT and the Office of Cybersecurity
+  Data rule: public AI tools get public data only
 
-Five rules: map tasks not jobs · redesign before you reduce · guard the bottom rung · invest in durable skills · move small, visible and guarded`}
+Five rules: map tasks, not jobs . redesign before you reduce . guard the bottom rung . grow durable skills . move small, guarded, and approved`}
 
-/* events */
-stage.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
-  if(d.go){if(d.go==='act1')sfx.go();go(d.go)}
-  else if(d.pick)answer(d.pick);
-  else if('next' in d){S.i++;go('act1')}
-  else if(d.skill){const i=S.skills.indexOf(d.skill);if(i>=0)S.skills.splice(i,1);else if(S.skills.length<3)S.skills.push(d.skill);beep(700,.04,'sine');go('act2')}
-  else if('lockskills' in d){S.skLocked=true;sfx.good();go('act2')}
-  else if(d.role){S.roles[d.role]=d.who;beep(700,.04,'sine');go('act2')}
-  else if('lockroles' in d){S.rlLocked=true;sfx.good();go('act2')}
-  else if(d.act){const i=S.acts.indexOf(d.act),c=ACTIONS.find(a=>a[0]===d.act)[2];
-    if(i>=0){if(spent()-c<=BUDGET)S.acts.splice(i,1)}else if(spent()+c<=BUDGET)S.acts.push(d.act);else{sfx.bad();return}
-    beep(c<0?220:700,.05,'sine');go('act3')}
-  else if('commit' in d){S.q=0;sfx.go();go('sim')}
-  else if('q' in d){if(S.q<4){S.q++;go('sim')}else go('debrief')}
-  else if('restart' in d){S=fresh();go('intro')}
-  else if(b.id==='copy'){navigator.clipboard?.writeText($('#card').textContent).then(()=>$('#cmsg').textContent='Copied. Paste it into your 1:1 notes or team channel.',()=>$('#cmsg').textContent='Copy was blocked here. Select the card text and copy it.')}});
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
-  if(S.screen==='act1'&&!$('#fb')?.innerHTML){const k={'1':'auto','2':'aug','3':'hum',a:'auto',g:'aug',h:'hum'}[e.key.toLowerCase()];if(k){e.preventDefault();answer(k)}}
-  else if(e.key==='Enter'&&document.activeElement===stage){const p=stage.querySelector('[data-primary]:not(:disabled)');if(p){e.preventDefault();p.click()}}});
+/* ═══════════ EVENTS ═══════════ */
+document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset;
+ if(ds.go){if(ds.go==='week1')sfx.go();go(ds.go)}
+ else if(ds.dept){S.dept=ds.dept;S.i=0;S.a1=[];beep(700,.04);go('setup');document.querySelector(`[data-dept="${ds.dept}"]`).focus();say(DEPTS[ds.dept].name+' selected. Your team is listed below.')}
+ else if(ds.pick)answer(ds.pick);
+ else if(ds.skill){const i=S.skills.indexOf(ds.skill);if(i>=0)S.skills.splice(i,1);else if(S.skills.length<3)S.skills.push(ds.skill);else{say('You already chose three. Unselect one first.');return}beep(700,.04);go('week2');document.querySelector(`[data-skill="${ds.skill}"]`).focus();say(S.skills.length+' of 3 skills chosen.')}
+ else if(b.id==='lockSk'){S.skLocked=true;sfx.good();go('week2');const h=document.getElementById('rolesH');h.tabIndex=-1;h.focus();say('Skills locked. Durable skills are marked. Now fill three roles.')}
+ else if(ds.role){S.roles[ds.role]=ds.who;beep(700,.04);go('week2');document.querySelector(`[data-role="${ds.role}"][data-who="${ds.who}"]`).focus();say(NAMES[ds.who]+' chosen. '+Object.keys(S.roles).length+' of 3 roles filled.')}
+ else if(b.id==='lockRl'){S.rlLocked=true;sfx.good();go('week2');const h=document.getElementById('rolesH');h.tabIndex=-1;h.focus();say('Roles locked. Fit for each role is shown.')}
+ else if(ds.pol){S.policy=ds.pol;const p=POLICY.find(x=>x[0]===ds.pol);(p[2]===100?sfx.good:sfx.bad)();go('week3');document.querySelector(`[data-pol="${ds.pol}"]`).focus();say(p[3]+' '+p[4])}
+ else if(ds.act){const i=S.acts.indexOf(ds.act),c=ACTIONS.find(a=>a[0]===ds.act)[2];
+  if(i>=0){if(spent()-c<=BUDGET)S.acts.splice(i,1);else{say('Removing that would put you over budget.');return}}else if(spent()+c<=BUDGET)S.acts.push(ds.act);else{sfx.bad();say('Not enough points. Remove a move first.');return}
+  beep(c<0?260:700,.05);go('week3');document.querySelector(`[data-act="${ds.act}"]`).focus();say((BUDGET-spent())+' of '+BUDGET+' points left.')}
+ else if(b.id==='commit'){S.committed=false;S.q=0;sfx.go();go('week4')}
+ else if(b.id==='qNext'){if(S.q<4){S.q++;go('week4');document.getElementById('qNext').focus()}else go('debrief')}
+});
 
-function start(data){S=Object.assign(fresh(),data&&data.screen?data:{});
-  if(S.t0){clearInterval(tick);tick=setInterval(drawClock,250)}
-  if(S.screen==='sim'){S.screen='act3';S.m={out:50,qual:50,trust:50,bench:50};S.log=[]}
-  go(S.screen);drawClock()}
-window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+S=fresh();go('home');drawClock();
 }
 </script>
 </body>
