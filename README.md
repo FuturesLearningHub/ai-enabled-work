@@ -33,7 +33,8 @@ Import this repository in Vercel with framework preset **Other**, no build comma
 
 All content lives in arrays at the top of the script in `index.html`:
 
-- `DEPTS`: the eight departments, each with team role titles, eight tasks, and the data at stake in the Week 3 dilemma. The departments are illustrative; replace them with your real list.
+- `DLIST`: the 91 Vanderbilt departments. Each row names its work family, its own signature routine task, the data at stake in the Week 3 dilemma, and flags: `n` means no AI tool should get that data without VUIT and Cybersecurity approval, `k` means children's information.
+- `DEPTS`: the 14 work families. Each holds team role titles and eight tasks; a department swaps its signature task in for the first one.
 - `SKILLS`, `ROLES`, `ACTIONS`, `EFFECT`, `EVENTS`: Week 2 to Week 4 content and scoring.
 - `[EDIT]` comments mark the footer contact address and the feedback destination.
 

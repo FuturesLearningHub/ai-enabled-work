@@ -6,7 +6,7 @@
 
 **Recommendation:** build a 10-minute "month in the life" simulation in the Vanderbilt brand. The working build is `index.html` at the repo root with its `assets/` folder. It is a static site with no build step, ready for GitHub and Vercel.
 
-**Version 2 changes:** Vanderbilt brand and identity (vu-course-builder skill), a setup with an educational-use gate and Vanderbilt data rules, the Chancellor's charge, eight department packs, painted scenes and team portraits, a Week 3 data-policy dilemma, and a consult-VUIT action that changes Q1.
+**Version 2 changes:** Vanderbilt brand and identity (vu-course-builder skill), a setup with an educational-use gate and Vanderbilt data rules, the Chancellor's charge, 91 departments in 14 work families, painted scenes and team portraits, a Week 3 data-policy dilemma, and a consult-VUIT action that changes Q1.
 
 ---
 
@@ -45,7 +45,7 @@ The insight that makes this experience land: **the most automatable work on a te
 | Week 4 | 1:00 | Consequences | Four quarters of events against Output, Quality, Trust and Talent bench; the Week 3 data call and the consult both change outcomes |
 | Debrief | 1:00 | Transfer | Leadership profile, five rules with sources, a policy reminder, a copyable manager's card, L1 rating and comment, glossary |
 
-Departments (illustrative, editable in the `DEPTS` array): Finance and Business Operations, Human Resources, Development and Alumni Relations, Undergraduate Admissions, Student Affairs, Research Administration, Communications and Marketing, Facilities and Campus Operations.
+Departments: all 91 on the Vanderbilt list, searchable on the setup screen and grouped into 14 work families (Business, Finance and Administration; Human Resources; Development and Alumni Relations; Admissions and Enrollment; Student Life and Career; Research Administration; Communications and Marketing; Facilities and Campus Operations; Academic and Library Services; Health, Wellness and Care; Technology and Data; Legal, Compliance and Risk; Public Safety and Transportation; Dining, Events and Athletics). Each department has its own signature task and its own data at stake in Week 3. Departments whose data should not go into any AI tool without approval (for example Childcare Center, Clinical Services, Police, Legal) get a different right answer in Week 3.
 
 ## 4. Measuring progress toward the Q4 goal
 
@@ -55,9 +55,9 @@ Departments (illustrative, editable in the `DEPTS` array): Finance and Business 
 
 ## 5. Build roadmap
 
-1. **Now (done):** static site in the Vanderbilt brand, eight department packs, WCAG 2.2 AA gate passed, deployable to Vercel.
+1. **Now (done):** static site in the Vanderbilt brand, 91 departments in 14 work families, WCAG 2.2 AA gate passed, deployable to Vercel.
 2. **Pilot (2 to 3 weeks):** test with 10 to 15 managers; tune task cards, scoring and event wording; add xAPI/SCORM wrapper; VUIT, Cybersecurity and HR review of the policy wording.
-3. **Department packs:** replace the eight illustrative departments with the real list and have a manager from each review the tasks.
+3. **Department review:** have a manager from each work family review its tasks and each department's signature task and data example.
 4. **Mirror mode (phase 2):** optional Act 5 where a manager enters real roles and an LLM drafts a task map and exposure read, with privacy review first.
 5. **Cohort war room (phase 3):** live multiplayer version for leadership offsites.
 

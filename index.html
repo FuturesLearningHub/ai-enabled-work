@@ -127,8 +127,9 @@ html.paged main#main{position:fixed;top:var(--nav-h);bottom:0;left:0;right:0;ove
 .mem img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--bdg)}
 .mem b{display:block;font-size:1rem;color:var(--tx)}
 .mem span{display:block;font-size:.83rem;color:var(--tx2);line-height:1.35}
-.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.dept{text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:var(--r);padding:14px 16px;min-height:76px;cursor:pointer;display:grid;gap:2px}
+.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+[hidden]{display:none!important}
+.dept{text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:var(--r);padding:10px 14px;min-height:52px;cursor:pointer;display:grid;gap:2px}
 .dept b{font-size:1rem;color:var(--tx)}
 .dept span{font-size:.83rem;color:var(--tx2);line-height:1.4}
 .dept:hover{border-color:var(--bdg)}
@@ -284,9 +285,9 @@ const NAMES={ade:'Ade',priya:'Priya',marcus:'Marcus',dana:'Dana',leo:'Leo',sam:'
 const CAT={auto:{n:'Automate',d:'AI does it, a person spot-checks',cls:'c-auto',k:'A',w:.9,f:.7,ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>'},
  aug:{n:'Augment',d:'A person leads, AI speeds it up',cls:'c-aug',k:'G',w:.5,f:.3,ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M18 8v6M15 11h6"/></svg>'},
  hum:{n:'Human-led',d:'Judgment, trust, accountability',cls:'c-hum',k:'H',w:.1,f:0,ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>'}};
-/* Departments are illustrative and editable. Each task: [person, task, hours a week, best read, defensible read or null, why, data note or ''] */
+/* Work families. Each department in DLIST below borrows its family's team and tasks, then swaps in its own signature task and data. Each task: [person, task, hours a week, best read, defensible read or null, why, data note or ''] */
 const DEPTS={
-finance:{name:'Finance and Business Operations',blurb:'Budgets, payables, reporting',stake:'a vendor',pilot:'invoice matching',
+finance:{name:'Business, Finance and Administration',stake:'a vendor',pilot:'invoice matching',
  roles:{ade:'Director of business operations',priya:'Senior financial analyst',marcus:'Department finance partner',dana:'Accounts payable coordinator',leo:'Junior financial analyst, 8 months in',sam:'Policy and training specialist'},
  data:'a spreadsheet of vendor bank account details',
  tasks:[['leo','Pull monthly budget against actuals for 30 cost centers',8,'auto','aug','Structured and repeatable, so an agent can run it with a spot-check. It is also how Leo learned the chart of accounts. Automate the task and you still owe Leo a new way to learn.',''],
@@ -297,7 +298,7 @@ finance:{name:'Finance and Business Operations',blurb:'Budgets, payables, report
  ['priya','Scan spending patterns for possible fraud or errors',4,'aug','auto','AI is good at surfacing anomalies. A person decides what is real and what to escalate.','Transaction detail is not public data. Use only a tool VUIT has approved for its classification level.'],
  ['sam','Draft FAQs and training guides for a new travel policy',5,'aug','auto','AI drafts fast. Sam checks every rule against the actual policy before anything ships.',''],
  ['ade','Coach a strong analyst through a rough quarter',3,'hum',null,'Low exposure, high value. This is the work that holds a team together through change.','']]},
-hr:{name:'Human Resources',blurb:'Benefits, employee relations, learning',stake:'an employee',pilot:'routine benefits questions',
+hr:{name:'Human Resources',stake:'an employee',pilot:'routine benefits questions',
  roles:{ade:'HR director',priya:'Senior HR business partner',marcus:'Employee relations specialist',dana:'HR operations coordinator',leo:'HR assistant, 8 months in',sam:'Learning and communications specialist'},
  data:'a file of employee leave records',
  tasks:[['leo','Answer routine benefits questions from the shared inbox',8,'auto','aug','Repeat questions with policy answers suit an approved assistant with a clear path to a person. These questions were how Leo learned the benefits system.',''],
@@ -308,7 +309,7 @@ hr:{name:'Human Resources',blurb:'Benefits, employee relations, learning',stake:
  ['priya','Draft a pay equity recommendation for leadership',4,'aug','hum','AI can organize the analysis. The recommendation and its accountability stay with people.',''],
  ['sam','Draft manager training on a new leave policy',5,'aug','auto','AI gets a first draft moving. Sam checks it against the policy and the people who will use it.',''],
  ['ade','Coach a supervisor through a team conflict',3,'hum',null,'Low exposure, high value. Coaching is how a team gets through change together.','']]},
-dev:{name:'Development and Alumni Relations',blurb:'Donors, events, stewardship',stake:'a donor',pilot:'gift processing',
+dev:{name:'Development and Alumni Relations',stake:'a donor',pilot:'gift processing',
  roles:{ade:'Associate vice president',priya:'Prospect research analyst',marcus:'Major gifts officer',dana:'Gift processing coordinator',leo:'Advancement associate, 8 months in',sam:'Donor communications writer'},
  data:'a list of donor giving histories',
  tasks:[['leo','Compile briefing packets before donor visits',7,'auto','aug','Pulling profile, history and recent news into one brief is assembly work. It is also how Leo learned who matters and why.',''],
@@ -319,7 +320,7 @@ dev:{name:'Development and Alumni Relations',blurb:'Donors, events, stewardship'
  ['priya','Analyze campaign results to recommend next year&rsquo;s focus',4,'aug','hum','AI finds the patterns; Priya owns the story and the recommendation.',''],
  ['sam','Draft personalized stewardship reports',6,'aug','auto','AI drafts quickly. Sam makes sure every name, number and gift purpose is right.',''],
  ['ade','Repair a relationship after a donor complaint',3,'hum','aug','Accountability and empathy at the top of the team. AI can help prepare; Ade shows up.','']]},
-adm:{name:'Undergraduate Admissions',blurb:'Applicants, families, recruitment',stake:'an applicant&rsquo;s family',pilot:'routine applicant emails',
+adm:{name:'Admissions and Enrollment',stake:'an applicant&rsquo;s family',pilot:'routine applicant emails',
  roles:{ade:'Associate dean',priya:'Senior admissions analyst',marcus:'Admissions counselor',dana:'Operations coordinator',leo:'Admissions assistant, 8 months in',sam:'Recruitment content specialist'},
  data:'a batch of applicant files',
  tasks:[['leo','Answer common emails about deadlines and requirements',8,'auto','aug','Repeat questions with published answers suit an approved assistant with an escalation path. They were also Leo&rsquo;s crash course in the process.',''],
@@ -330,7 +331,7 @@ adm:{name:'Undergraduate Admissions',blurb:'Applicants, families, recruitment',s
  ['priya','Review application trends by region for leadership',4,'aug','hum','AI surfaces the trends. Priya decides which ones matter.','Applicant records are protected. Use only a VUIT-approved tool cleared for that level.'],
  ['sam','Draft recruitment emails for different student audiences',5,'aug','auto','AI drafts versions fast. Sam checks voice, accuracy and inclusion.',''],
  ['ade','Make the final call on a borderline admission case',2,'hum',null,'Admission decisions stay with people. AI must not make them.','']]},
-sa:{name:'Student Affairs',blurb:'Programs, care, student life',stake:'a student',pilot:'room and policy questions',
+sa:{name:'Student Life and Career',stake:'a student',pilot:'room and policy questions',
  roles:{ade:'Director of student affairs',priya:'Assessment and data analyst',marcus:'Student care coordinator',dana:'Events and operations coordinator',leo:'Program assistant, 8 months in',sam:'Student communications specialist'},
  data:'student survey responses with names attached',
  tasks:[['leo','Compile weekly event attendance and survey summaries',6,'auto','aug','Counting and summarizing is automation work. It was also how Leo learned what students show up for.',''],
@@ -341,7 +342,7 @@ sa:{name:'Student Affairs',blurb:'Programs, care, student life',stake:'a student
  ['priya','Write the annual program assessment report',4,'aug','hum','AI helps structure the report. Priya owns the findings.',''],
  ['sam','Draft newsletters and social posts for students',5,'aug','auto','AI drafts fast. Sam keeps the voice real and the facts right.',''],
  ['ade','Lead the response to a campus incident with student leaders',3,'hum',null,'Judgment, trust and accountability in the moment. This stays human.','']]},
-ra:{name:'Research Administration',blurb:'Proposals, awards, compliance',stake:'a sponsor',pilot:'deadline tracking',
+ra:{name:'Research Administration',stake:'a sponsor',pilot:'deadline tracking',
  roles:{ade:'Director of research administration',priya:'Senior grants analyst',marcus:'Pre-award specialist',dana:'Post-award coordinator',leo:'Research administrator, 8 months in',sam:'Training and compliance specialist'},
  data:'an unpublished grant proposal',
  tasks:[['leo','Check proposals against sponsor formatting rules',6,'auto','aug','Rule checking at volume suits automation. It was also how Leo learned each sponsor&rsquo;s quirks.',''],
@@ -352,7 +353,7 @@ ra:{name:'Research Administration',blurb:'Proposals, awards, compliance',stake:'
  ['priya','Interpret a new federal sponsor policy for campus',4,'aug','hum','AI can summarize. People interpret obligations, with the right offices involved.',''],
  ['sam','Draft training guides for new grant procedures',5,'aug','auto','AI drafts quickly. Sam checks every step against the actual procedure.',''],
  ['ade','Decide how to respond to an audit finding',2,'hum',null,'Accountability sits with a person. AI can organize the evidence.','']]},
-comms:{name:'Communications and Marketing',blurb:'Stories, media, campaigns',stake:'a reporter',pilot:'media monitoring',
+comms:{name:'Communications and Marketing',stake:'a reporter',pilot:'media monitoring',
  roles:{ade:'Director of communications',priya:'Digital analytics lead',marcus:'Media relations manager',dana:'Project coordinator',leo:'Communications assistant, 8 months in',sam:'Content writer'},
  data:'an embargoed announcement draft',
  tasks:[['leo','Tag and caption the photo library',6,'auto','aug','Tagging at scale suits automation, with a check on names and alt text. It was also how Leo learned the campus.',''],
@@ -363,7 +364,7 @@ comms:{name:'Communications and Marketing',blurb:'Stories, media, campaigns',sta
  ['priya','Plan next year&rsquo;s campaign strategy',4,'aug','hum','AI can explore options. People choose and own the strategy.',''],
  ['sam','Draft feature stories from interview transcripts',6,'aug','auto','AI drafts structure. Sam verifies every quote and follows university guidance on AI and content.','Unreleased interviews and embargoed news are not public. Use only a VUIT-approved tool.'],
  ['ade','Approve messaging for a sensitive announcement',2,'hum',null,'Final approval and accountability stay with a person.','']]},
-fac:{name:'Facilities and Campus Operations',blurb:'Buildings, maintenance, safety',stake:'a department',pilot:'maintenance request intake',
+fac:{name:'Facilities and Campus Operations',stake:'a department',pilot:'maintenance request intake',
  roles:{ade:'Facilities director',priya:'Planning and space analyst',marcus:'Customer service manager',dana:'Work order coordinator',leo:'Operations assistant, 8 months in',sam:'Safety and training specialist'},
  data:'building access control logs',
  tasks:[['leo','Log and categorize incoming maintenance requests',8,'auto','aug','Sorting requests into categories is ready for automation, with a person on urgent ones. It was also how Leo learned the buildings.',''],
@@ -373,8 +374,162 @@ fac:{name:'Facilities and Campus Operations',blurb:'Buildings, maintenance, safe
  ['priya','Model space use to recommend consolidations',6,'aug','hum','AI speeds up the analysis. Priya weighs the people side and owns the call.','Access logs are restricted data. Use only a VUIT-approved tool cleared for that level.'],
  ['priya','Prioritize the deferred maintenance list',4,'aug','hum','AI can rank by data. People weigh safety, mission and money.',''],
  ['sam','Draft safety procedures and training checklists',5,'aug','auto','Safety-critical. AI drafts; an expert reviews every step.',''],
- ['ade','Decide whether to close a building for repairs',2,'hum',null,'Accountability for safety sits with a person.','']]}
+ ['ade','Decide whether to close a building for repairs',2,'hum',null,'Accountability for safety sits with a person.','']]},
+academic:{name:'Academic and Library Services',stake:'a faculty member',pilot:'routine student questions',
+ roles:{priya:'Senior program analyst',marcus:'Senior advisor',dana:'Program coordinator',leo:'Program assistant, 8 months in',sam:'Instructional and content designer'},
+ tasks:[['leo','Answer routine questions about deadlines and procedures',7,'auto','aug','',''],
+ ['leo','Compile weekly appointment and usage reports',6,'auto','aug','Counting and formatting the same report every week is automation work.',''],
+ ['dana','Schedule rooms, sessions and reminders for the term',8,'auto','aug','Scheduling with known constraints suits a tool. Dana handles the exceptions.',''],
+ ['marcus','Help a student decide whether to change majors',4,'hum','aug','A turning point that rests on trust. AI can pull the requirements; Marcus has the conversation.',''],
+ ['priya','Analyze course and program data to spot bottlenecks',6,'aug','hum','AI surfaces patterns quickly. Priya decides what they mean for students.','Student records are protected by FERPA. Use only a VUIT-approved tool cleared for that level.'],
+ ['priya','Draft a program review recommendation',4,'aug','hum','AI can organize the evidence. The recommendation and its accountability stay with people.',''],
+ ['sam','Turn a syllabus into accessible online course materials',6,'aug','auto','AI drafts structure and alt text fast. Sam checks accuracy, accessibility and the instructor&rsquo;s intent.',''],
+ ['ade','Mediate a disagreement between two faculty members',2,'hum',null,'Judgment and relationships. This stays human.','']]},
+health:{name:'Health, Wellness and Care',stake:'a patient',pilot:'appointment reminders',
+ roles:{priya:'Program evaluation analyst',marcus:'Care specialist',dana:'Operations coordinator',leo:'Client services assistant, 8 months in',sam:'Health educator'},
+ tasks:[['leo','Send appointment reminders and confirmations',7,'auto','aug','',''],
+ ['leo','Compile weekly visit volume reports',5,'auto','aug','Counting visits in aggregate is automation work, with no names attached.',''],
+ ['dana','Build staff schedules around service hours',7,'auto','aug','Scheduling with known constraints suits a tool. Dana handles the exceptions.',''],
+ ['marcus','Sit with someone in crisis',4,'hum',null,'Clinical judgment and care, following protocols. AI stays out of the room.',''],
+ ['priya','Evaluate which programs actually change outcomes',6,'aug','hum','AI speeds up the analysis. Priya decides what the results mean.','Health information is among the most protected data there is. Use only de-identified data in a VUIT-approved tool, or none.'],
+ ['priya','Write a grant report on program reach',4,'aug','hum','AI can structure the report. Priya owns the findings.',''],
+ ['sam','Draft health education handouts and posts',5,'aug','auto','AI drafts fast. A qualified professional reviews every health claim.',''],
+ ['ade','Decide how to respond to a care complaint',2,'hum',null,'Accountability for care sits with a person.','']]},
+tech:{name:'Technology and Data',stake:'a campus client',pilot:'help desk ticket triage',
+ roles:{priya:'Senior systems analyst',marcus:'Client relationship manager',dana:'Service desk coordinator',leo:'Support analyst, 8 months in',sam:'Technical writer'},
+ tasks:[['leo','Triage and route help desk tickets',8,'auto','aug','',''],
+ ['leo','Answer routine how-to questions and reset requests',6,'auto','aug','Repeat questions with known answers suit an approved assistant with a path to a person.',''],
+ ['dana','Write and schedule routine maintenance notices',6,'auto','aug','Templated notices on a schedule are automation work. Dana confirms the details.',''],
+ ['marcus','Rebuild trust with a department after an outage',3,'hum','aug','Trust and follow-through. AI can draft the timeline; Marcus has the conversation.',''],
+ ['priya','Write and review code for a system integration',7,'aug','hum','AI writes code fast. Priya reviews every line, tests it, and owns what ships.','Never paste credentials, keys or production data into an AI tool. Use only VUIT-approved tools.'],
+ ['priya','Analyze logs to find the cause of recurring failures',4,'aug','hum','AI spots patterns in logs. Priya confirms the cause and the fix.',''],
+ ['sam','Draft knowledge base articles from resolved tickets',5,'aug','auto','AI drafts quickly. Sam checks every step actually works.',''],
+ ['ade','Decide whether to retire a system faculty still rely on',2,'hum',null,'Trade-offs between people, risk and money. This call stays human.','']]},
+legal:{name:'Legal, Compliance and Risk',stake:'a regulator',pilot:'policy question intake',
+ roles:{priya:'Senior compliance analyst',marcus:'Investigator',dana:'Case coordinator',leo:'Compliance assistant, 8 months in',sam:'Policy and training specialist'},
+ tasks:[['leo','Track policy review dates and send reminders',6,'auto','aug','',''],
+ ['leo','Log incoming reports into the case system',7,'auto','aug','Structured data entry suits automation, with a person checking anything sensitive.',''],
+ ['dana','Assemble document sets for an audit request',7,'auto','aug','Gathering and indexing documents is automation work. Dana confirms completeness.',''],
+ ['marcus','Interview the parties in a sensitive complaint',4,'hum',null,'Fairness and confidentiality. AI does not run or decide this.',''],
+ ['priya','Compare a new regulation against current policy',6,'aug','hum','AI can map the differences. People interpret obligations, with counsel involved.',''],
+ ['priya','Analyze complaint trends for leadership',4,'aug','hum','AI surfaces trends. Priya decides which ones matter.','Case files are confidential. Use only a VUIT-approved tool cleared for that level, or none.'],
+ ['sam','Draft required compliance training',5,'aug','auto','AI drafts fast. Sam checks every rule against the actual policy.',''],
+ ['ade','Decide whether to self-report a compliance issue',2,'hum',null,'Accountability sits with a person, with counsel.','']]},
+safety:{name:'Public Safety and Transportation',stake:'a community member',pilot:'shift report summaries',
+ roles:{priya:'Operations analyst',marcus:'Community liaison',dana:'Operations coordinator',leo:'Operations assistant, 8 months in',sam:'Training and preparedness specialist'},
+ tasks:[['leo','Summarize shift logs into a daily report',7,'auto','aug','',''],
+ ['leo','Answer routine permit and lost and found questions',6,'auto','aug','Repeat questions with published answers suit an approved assistant with a path to a person.',''],
+ ['dana','Schedule patrols, shuttles and staffing around events',7,'auto','aug','Constraint-heavy scheduling suits a tool. Dana handles surprises.',''],
+ ['marcus','Meet with students after a safety incident',3,'hum',null,'Trust in a hard moment. This stays human.',''],
+ ['priya','Analyze incident data to plan coverage',6,'aug','hum','AI finds patterns. Priya weighs fairness and context.','Incident reports can hold personal and law enforcement data. Use only a VUIT-approved tool cleared for that level, or none.'],
+ ['priya','Model traffic and parking demand for a new building',4,'aug','hum','AI speeds up modeling. People weigh the trade-offs.',''],
+ ['sam','Draft emergency drill scripts and training checklists',5,'aug','auto','Safety-critical. AI drafts; an expert reviews every step.',''],
+ ['ade','Make the call to issue a campus emergency alert',2,'hum',null,'Life-safety decisions stay with a person.','']]},
+hosp:{name:'Dining, Events and Athletics',stake:'a guest',pilot:'event logistics',
+ roles:{priya:'Business analyst',marcus:'Client services manager',dana:'Event and venue coordinator',leo:'Operations assistant, 8 months in',sam:'Guest communications specialist'},
+ tasks:[['leo','Compile daily sales and inventory reports',7,'auto','aug','',''],
+ ['leo','Answer routine questions about hours, menus and tickets',6,'auto','aug','Published answers to repeat questions suit an approved assistant.',''],
+ ['dana','Build staffing and setup schedules for weekend events',8,'auto','aug','Scheduling with known constraints suits a tool. Dana handles the exceptions.',''],
+ ['marcus','Win back a client after an event goes wrong',3,'hum','aug','Trust and follow-through. AI can draft the apology; Marcus makes it right.',''],
+ ['priya','Forecast demand to cut waste and overtime',6,'aug','hum','AI speeds up forecasting. Priya owns the assumptions.',''],
+ ['priya','Review vendor contracts and pricing',4,'aug','hum','AI can compare terms. People decide what to sign.','Contract terms and pricing are not public. Use only a VUIT-approved tool cleared for that level.'],
+ ['sam','Draft menus, signage and event promotions',5,'aug','auto','AI drafts fast. Sam checks allergens, prices and accuracy.',''],
+ ['ade','Decide how to handle a food safety or venue safety concern',2,'hum',null,'Accountability for safety sits with a person.','']]}
 };
+/* The Vanderbilt department list. [department, work family, signature routine task, data at stake in Week 3, flags: n = no AI tool is cleared for this data, k = children's information] */
+const DLIST=[
+['Academic Advising','academic','Answer routine questions about degree requirements','student transcripts and advising notes'],
+['Academic Program Management','academic','Compile enrollment reports for each program','student records with grades'],
+['Accounting','finance','Reconcile general ledger accounts at month end','a ledger export with vendor bank account details'],
+['Administrative Support','finance','Schedule meetings and manage shared calendars','a folder of personnel files from the shared drive'],
+['Admissions','adm','Answer common applicant emails about deadlines','a batch of applicant files'],
+['Alumni Relations/Annual Giving','dev','Segment alumni lists for the giving day email','alumni contact and giving records'],
+['Application and System Administration','tech','Apply routine patches and document the changes','a server configuration file with passwords','n'],
+['Application Development','tech','Write unit tests and documentation for existing code','production code with embedded credentials','n'],
+['Athletic Concessions','hosp','Compile sales and inventory after each game','vendor contract pricing'],
+['Athletics Operations','hosp','Build travel itineraries for team trips','student-athlete travel and ID details'],
+['Auxiliary Services','hosp','Compile monthly sales reports across campus shops','customer payment records'],
+['Brand Strategy & Management','comms','Check materials against brand guidelines','unreleased campaign research'],
+['Business & Financial Operations','finance','Process routine expense reimbursements','a spreadsheet of vendor bank account details'],
+['Business Administration','finance','Prepare the monthly department expense summary','a spreadsheet of staff salaries'],
+['Campus Safety & Security','safety','Summarize shift logs into a daily report','a batch of incident reports'],
+['Career Services','sa','Match student resumes to posted roles','student resumes and grades'],
+['Catering','hosp','Turn event orders into kitchen prep lists','a client contract with pricing'],
+['Childcare Center','health','Send daily updates and reminders to families','children&rsquo;s enrollment and health forms','nk'],
+['Client & Academic Technical Support','tech','Triage and route help desk tickets','a ticket export with user details'],
+['Clinical Services','health','Send appointment reminders and confirmations','notes from patient visits','n'],
+['Coaching','hosp','Cut game film into clips by play type','student-athlete health and academic records','n'],
+['Community & Health Education','health','Schedule workshops and send reminders','workshop sign-ups with health questions'],
+['Community Relations','comms','Track neighborhood requests and send updates','resident complaint records with names'],
+['Compliance','legal','Track policy review dates and send reminders','a confidential case file'],
+['Construction','fac','Track submittals and requests for information across projects','contract bids before award'],
+['Consulting','finance','Transcribe and tag stakeholder interview notes','interview notes that name individual staff'],
+['Core Research and Laboratory','ra','Log instrument bookings and generate usage invoices','unpublished lab results'],
+['Creative Services & Design','comms','Resize and export assets for every channel','unreleased photos of students'],
+['Credit Union','finance','Answer routine questions about account features and hours','member account statements'],
+['Curriculum & Instructional Development','academic','Format course materials for the learning system','student work with names and grades'],
+['Custodial & Cleaning Services','fac','Build cleaning routes and supply orders','staff schedules with leave details'],
+['Data & Analysis','tech','Refresh weekly dashboards and check the numbers','a dataset with employee identifiers'],
+['Data & Strategy','tech','Compile metrics for the quarterly strategy review','unreleased institutional data'],
+['Data Infrastructure','tech','Monitor data pipelines and rerun failed jobs','a raw data export with personal information'],
+['Data Science','tech','Clean and label data before modeling','a dataset with student identifiers'],
+['Database Systems & Warehousing','tech','Document tables and fields in the data catalog','a database export with student records'],
+['Development','dev','Compile briefing packets before donor visits','a list of donor giving histories'],
+['Digital Marketing & Content Strategy','comms','Schedule social posts and tag them by campaign','a mailing list with personal emails'],
+['Dining Services','hosp','Compile daily sales and inventory reports','meal plan records with dietary and medical notes'],
+['Dispatch','safety','Log calls and update the daily activity record','emergency call recordings','n'],
+['Editing & Writing','comms','Proofread and fact-check routine copy','an embargoed announcement draft'],
+['Emergency Management','safety','Track plan updates and drill follow-ups','emergency contact lists'],
+['Environmental Health & Safety','fac','Track lab inspection findings and follow-ups','employee exposure and injury records'],
+['Event Management','hosp','Track vendor confirmations and room bookings for each event','a guest list with personal details'],
+['External Funding Administration','ra','Reconcile award charges against budgets each month','award budgets with salary details'],
+['Facilities & Maintenance','fac','Log and categorize incoming maintenance requests','building access control logs'],
+['Financial Aid','adm','Answer routine questions about aid status and deadlines','family tax returns from aid files'],
+['Financial Planning & Analysis','finance','Pull monthly budget against actuals for 30 cost centers','an unreleased budget model'],
+['Gift and Donor Services','dev','Generate gift receipts and acknowledgment letters','donor credit card details'],
+['Government Relations','comms','Summarize bills and hearings to watch','confidential advocacy strategy notes'],
+['Grants','ra','Check proposals against sponsor formatting rules','an unpublished grant proposal'],
+['Groundskeeping','fac','Schedule mowing, irrigation and event setup','contractor pricing'],
+['Health & Wellness','health','Compile program participation reports','health screening results','n'],
+['Hosting','tech','Monitor server usage and handle routine requests','server logs with user details'],
+['HRIS','hr','Run and clean weekly position and headcount reports','an HR system export of employee records'],
+['Industry Relations','ra','Compile company profiles before partner meetings','a draft confidential agreement with a company'],
+['Information Security, Governance, & Compliance','legal','Map security controls to audit requirements','a vulnerability scan report','n'],
+['International Services','adm','Track visa document deadlines and send reminders','student passport and visa records'],
+['Investments','finance','Compile quarterly fund performance summaries','confidential fund manager reports'],
+['IT Consulting, Collaboration, & Relationship Management','tech','Turn client meeting notes into project summaries','client meeting notes with budget details'],
+['Learning & Development','hr','Track course completions and send reminders','learner records with performance notes'],
+['Legal','legal','Organize documents for a records request','privileged legal advice','n'],
+['Library Services','academic','Answer routine questions about hours, loans and access','patron borrowing records'],
+['Mobility and Transportation','safety','Compile shuttle ridership reports','rider location data'],
+['Network Support','tech','Review alerts and open tickets for routine outages','network access logs'],
+['Parking and Transportation Services','safety','Match permit applications to available lots','license plate and permit records'],
+['Payroll','finance','Reconcile timecard exceptions before each pay run','a payroll file with Social Security numbers'],
+['Police','safety','Compile daily crime log entries for posting','criminal justice records','n'],
+['Presenting Services','hosp','Compile ticket sales and audience reports','patron payment details'],
+['Presenting Services Operations','hosp','Build crew schedules and production timelines','artist contracts with fees'],
+['Project Management','finance','Turn meeting notes into status reports and action items','a project file with contract pricing'],
+['Public Relations & Communications','comms','Tag daily media coverage for the clip report','an embargoed announcement draft'],
+['Purchasing Services','finance','Check purchase requests against contract terms','supplier contract pricing'],
+['Real Estate Planning','fac','Compile lease terms and renewal dates','confidential property negotiations'],
+['Records','legal','Apply retention schedules to stored files','records due for destruction with personal data'],
+['Recreation','sa','Answer routine membership and facility questions','member waivers with medical notes'],
+['Registrar','adm','Process routine transcript and enrollment verification requests','student transcripts'],
+['Research & Prospect Development','dev','Pull public news and filings into prospect profiles','prospect wealth screening results'],
+['Research Program Administration','ra','Track protocol and report deadlines across studies','study participant information','n'],
+['Residential Life','sa','Process room change requests and update rosters','student housing and conduct records'],
+['Risk Management','legal','Process routine insurance certificate requests','injury claim files'],
+['Special Collections & Museum Services','academic','Draft catalog records from item photos','donor agreements with restrictions'],
+['Stewardship/Donor Relations','dev','Compile endowment reports for named funds','donor giving histories and fund balances'],
+['Student Accounts','finance','Answer routine billing and payment plan questions','student account balances'],
+['Student Life','sa','Compile event attendance and survey summaries','student survey responses with names attached'],
+['Student Well-Being','health','Answer routine questions about available support','counseling intake notes','n'],
+['Sustainability','fac','Compile monthly waste, recycling and travel emissions data','utility contract pricing'],
+['Talent Acquisition','hr','Post jobs and send candidate status updates','a batch of applicant resumes'],
+['Technology Transfer','ra','Track patent deadlines and draft status updates','an invention disclosure before filing'],
+['Title IX & EEO','legal','Send routine acknowledgment letters and track response deadlines','a confidential complaint file','n'],
+['Total Rewards','hr','Answer routine benefits enrollment questions','a file of employee benefit elections']
+];
 const SKILLS=[
  ['judge','Checking AI output','Spotting when the machine is confidently wrong.',1,'Every augmented task depends on it.'],
  ['menus','Mastering one vendor&rsquo;s AI tool','Every menu, every setting, certified.',0,'Tools change in months. Judgment transfers.'],
@@ -406,11 +561,12 @@ const ACTIONS=[
 const EFFECT={pilot:{out:8},vuit:{qual:4,trust:2},ladder:{bench:10,trust:4},guard:{qual:6},know:{bench:4},reskill:{qual:6,bench:8},talk:{trust:12},show:{trust:6,out:4},hire:{out:8,trust:-4,bench:2},mandate:{out:6,trust:-10,qual:-6},cut:{out:4,trust:-18,bench:-20}};
 const METERS=[['out','Output'],['qual','Quality'],['trust','Trust'],['bench','Talent bench']];
 const BUDGET=10, MONTH=480, CARD_MS=12000;
-const POLICY=[
+const RULE='Sensitive data goes to Amplify or Copilot on a Vanderbilt account, ChatGPT Edu is approved to a lower level, and children&rsquo;s information goes into no tool at all.';
+function POLICY(d){return [
  ['a','Let it go this once. It saves an afternoon.',0,'Not that one.','Free and public AI tools are approved for public (Level 1) data only, and what goes in can be kept and used by the company that makes the tool.'],
- ['b','Stop the paste. Move the work into a Vanderbilt-approved tool cleared for that data level, and check VUIT&rsquo;s tools comparison if you are unsure.',100,'Strong call.','Sensitive data goes to Amplify or Copilot on a Vanderbilt account, ChatGPT Edu is approved to a lower level, and children&rsquo;s information goes into no tool at all. When in doubt, ask the Office of Cybersecurity first.'],
- ['c','Ban AI on the team until further notice.',30,'Not quite.','Bans push AI use onto personal accounts where no one can see it. Point people to the approved tools and the data rules instead.']
-];
+ d.none?['b','Stop the paste. No AI tool should get this data without VUIT and Cybersecurity approval, so Leo finishes this one by hand and you raise it with them.',100,'Strong call.',(d.kids?'':'Some data, such as patient, law enforcement, legal and credential data, needs VUIT and Cybersecurity approval before it goes into any AI tool. ')+RULE]
+  :['b','Stop the paste. Move the work into a Vanderbilt-approved tool cleared for that data level, and check VUIT&rsquo;s tools comparison if you are unsure.',100,'Strong call.',RULE+' When in doubt, ask the Office of Cybersecurity first.'],
+ ['c','Ban AI on the team until further notice.',30,'Not quite.','Bans push AI use onto personal accounts where no one can see it. Point people to the approved tools and the data rules instead.']]}
 
 /* ═══════════ STATE ═══════════ */
 const $=s=>document.querySelector(s);
@@ -419,7 +575,10 @@ const plain=t=>{const e=document.createElement('span');e.innerHTML=t;return e.te
 const say=t=>{live.textContent='';setTimeout(()=>live.textContent=plain(t),30)};
 let S,tick=null,raf=null,audio=null,heroPaused=false;
 function fresh(){return {page:'home',ack:false,dept:'',timers:true,t0:null,i:0,a1:[],skills:[],skLocked:false,roles:{},rlLocked:false,policy:'',acts:[],committed:false,m:{out:50,qual:50,trust:50,bench:50},q:0,log:[],mm:{},sound:false}}
-const D=()=>DEPTS[S.dept||'finance'];
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function D(){const r=DLIST.find(x=>slug(x[0])===S.dept)||DLIST.find(x=>x[0]==='Payroll'),f=DEPTS[r[1]],fl=r[4]||'',tasks=f.tasks.slice();
+ tasks[0]=['leo',r[2],7,'auto','aug',`Routine and rules-based, so an approved tool can do most of it while a person checks the result. It was also how Leo learned how ${r[0]} works. Automate it and you still owe Leo a new way to learn.`,''];
+ return {...f,group:f.name,name:r[0],data:r[3],none:fl.includes('n'),kids:fl.includes('k'),tasks,roles:{...f.roles,ade:'Associate director, 15 years here'}}}
 const av=p=>`<img src="assets/img/av-${p}.webp" alt="" width="160" height="160">`;
 
 /* sound: off by default, short tones only */
@@ -508,13 +667,18 @@ V.mission=()=>`<div class="wrap stack">
 
 /* SETUP: department + team + timer preference */
 V.setup=()=>{const d=S.dept?D():null;return `<div class="wrap stack">
- ${head('You are here: setup, choosing the team you will lead this month.','Set up &middot; 02','Choose the team you <em>lead</em>.','Pick the department closest to yours. The six people stay the same; their roles and their work change to match. The examples are realistic, and still fictional.')}
- <div class="depts" role="group" aria-label="Departments">${Object.entries(DEPTS).map(([k,v])=>`<button type="button" class="dept" data-dept="${k}" aria-pressed="${S.dept===k}"><b>${v.name}</b><span>${v.blurb}</span></button>`).join('')}</div>
- ${d?`<section class="panel stack" aria-labelledby="teamH"><h3 id="teamH">Your team in ${d.name}</h3>
-  <div class="roster">${PEOPLE.map(p=>`<div class="mem">${av(p)}<div><b>${NAMES[p]}</b><span>${d.roles[p]}</span></div></div>`).join('')}</div></section>`:''}
- <label class="check" for="tmr"><input type="checkbox" id="tmr" ${S.timers?'':'checked'}> Turn off the 12-second card timers in Week 1 (take as long as you need)</label>
- <div class="btns"><button class="btn" type="button" data-go="week1" ${S.dept?'':'disabled'} aria-describedby="deptHint">Start Week 1</button><span class="hint" id="deptHint">${S.dept?'The month clock starts when Week 1 begins.':'Choose a department to continue.'}</span></div></div>`};
-after.setup=el=>{const t=el.querySelector('#tmr');t.onchange=()=>{S.timers=!t.checked}};
+ ${head('You are here: setup, choosing the team you will lead this month.','Set up &middot; 02','Choose the team you <em>lead</em>.','Find your department. The six people stay the same; their roles and their work change to match. The examples are realistic, and still fictional.')}
+ <section class="panel stack" aria-labelledby="teamH">${d?`<div><h3 id="teamH" tabindex="-1">Your team in ${d.name}</h3><p class="hint">Work family: ${d.group}</p></div>
+  <div class="roster">${PEOPLE.map(p=>`<div class="mem">${av(p)}<div><b>${NAMES[p]}</b><span>${d.roles[p]}</span></div></div>`).join('')}</div>`:`<div><h3 id="teamH" tabindex="-1">Choose your department below</h3><p class="hint">${DLIST.length} departments in ${Object.keys(DEPTS).length} work families. Search or scroll.</p></div>`}
+  <label class="check" for="tmr"><input type="checkbox" id="tmr" ${S.timers?'':'checked'}> Turn off the 12-second card timers in Week 1 (take as long as you need)</label>
+  <div class="btns"><button class="btn" type="button" data-go="week1" ${S.dept?'':'disabled'} aria-describedby="deptHint">Start Week 1</button><span class="hint" id="deptHint">${S.dept?'The month clock starts when Week 1 begins.':'Choose a department to continue.'}</span></div></section>
+ <div class="field"><label for="dq">Find your department</label><input id="dq" type="search" autocomplete="off" value="${(S.filter||'').replace(/"/g,'&quot;')}"></div>
+ <p class="hint" id="dqn"></p>
+ ${Object.keys(DEPTS).map(k=>`<div class="dgroup stack" style="gap:10px"><h3 class="mono" id="fam-${k}">${DEPTS[k].name}</h3><div class="depts" role="group" aria-labelledby="fam-${k}">${DLIST.filter(x=>x[1]===k).map(x=>`<button type="button" class="dept" data-dept="${slug(x[0])}" data-fam="${DEPTS[k].name}" aria-pressed="${S.dept===slug(x[0])}"><b>${x[0]}</b></button>`).join('')}</div></div>`).join('')}</div>`};
+after.setup=el=>{const t=el.querySelector('#tmr');t.onchange=()=>{S.timers=!t.checked};const q=el.querySelector('#dq'),n=el.querySelector('#dqn');let to;
+ const run=(ann)=>{const f=q.value.trim().toLowerCase();S.filter=q.value;let c=0;el.querySelectorAll('.dgroup').forEach(g=>{let v=0;g.querySelectorAll('.dept').forEach(b=>{const m=!f||b.textContent.toLowerCase().includes(f)||b.dataset.fam.toLowerCase().includes(f);b.hidden=!m;if(m)v++});g.hidden=!v;c+=v});
+  n.textContent=f?`${c} department${c===1?'':'s'} match.`:'';if(ann){clearTimeout(to);to=setTimeout(()=>say(c+' departments match.'),500)}};
+ q.oninput=()=>run(true);run(false)};
 
 /* WEEK 1: sort the work */
 V.week1=()=>{startClock();const d=D();if(S.i>=d.tasks.length)S.i=d.tasks.length-1;
@@ -567,11 +731,11 @@ function a2Score(){const sk=S.skills.filter(id=>SKILLS.find(s=>s[0]===id)[3]).le
 
 /* WEEK 3: policy moment + decisions */
 function spent(){return S.acts.reduce((s,id)=>s+ACTIONS.find(a=>a[0]===id)[2],0)}
-V.week3=()=>{const d=D(),pol=POLICY.find(p=>p[0]===S.policy),rem=BUDGET-spent();return `<div class="wrap stack">
+V.week3=()=>{const d=D(),pol=POLICY(d).find(p=>p[0]===S.policy),rem=BUDGET-spent();return `<div class="wrap stack">
  ${scene('week3','Week 3 &middot; Thursday, 4:55 PM','A shortcut, a budget, and a decision to make.')}
  ${head('You are here: Week 3, making the calls.','Week 3 &middot; Decisions','Make the calls that shape the <em>year</em>.','First, a moment every manager meets. Then spend ten points of time and money on your plan.')}
  <section class="panel stack" aria-labelledby="polH"><h3 id="polH">4:55 PM. Leo is about to paste ${d.data} into a free public chatbot to finish a report tonight. What do you do?</h3>
-  <div class="d-choices" role="group" aria-labelledby="polH">${POLICY.map(([k,t])=>`<button type="button" data-pol="${k}" aria-pressed="${S.policy===k}" ${S.policy?'disabled':''}>${t}</button>`).join('')}</div>
+  <div class="d-choices" role="group" aria-labelledby="polH">${POLICY(d).map(([k,t])=>`<button type="button" data-pol="${k}" aria-pressed="${S.policy===k}" ${S.policy?'disabled':''}>${t}</button>`).join('')}</div>
   ${pol?`<div class="verdict"><p class="vh">${pol[3]}</p><p>${pol[4]}</p></div>`:''}</section>
  ${S.policy?`<section class="stack" aria-labelledby="planH"><h3 id="planH" tabindex="-1">Your plan: ${rem} of ${BUDGET} points left</h3>
   <div class="budget" aria-hidden="true">${Array.from({length:Math.max(BUDGET,spent())},(_,i)=>`<span class="coin ${i<rem?'':'off'}"></span>`).join('')}</div>
@@ -632,7 +796,7 @@ function profile(){const m=S.m,avg=(m.out+m.qual+m.trust+m.bench)/4,mn=Math.min(
  if(m.out>=65&&(m.trust<50||m.bench<50||m.qual<50))return ['The Accelerator','Fast, but quality, trust or your bench is borrowing against next year.'];
  if(m.out<50&&(m.trust>=60||m.qual>=60))return ['The Guardian','Safe and trusted, but the team is falling behind. Run a guarded pilot.'];
  return ['The Patcher','You plugged gaps one at a time. Next quarter, pick a direction and commit to it.']}
-V.debrief=()=>{clearInterval(tick);const d=D(),used=Math.max(0,Math.round(MONTH-left())),a1=Math.round(a1Score()/d.tasks.length),a2=a2Score(),pol=(POLICY.find(p=>p[0]===S.policy)||[0,0,0])[2],a3=Math.round((S.m.out+S.m.qual+S.m.trust+S.m.bench)/4),tot=Math.round(a1*.3+a2*.25+pol*.15+a3*.3),[pn,pd]=profile();
+V.debrief=()=>{clearInterval(tick);const d=D(),used=Math.max(0,Math.round(MONTH-left())),a1=Math.round(a1Score()/d.tasks.length),a2=a2Score(),pol=(POLICY(d).find(p=>p[0]===S.policy)||[0,0,0])[2],a3=Math.round((S.m.out+S.m.qual+S.m.trust+S.m.bench)/4),tot=Math.round(a1*.3+a2*.25+pol*.15+a3*.3),[pn,pd]=profile();
  S.final={tot,pn};let best=tot;try{best=Math.max(tot,+localStorage.getItem('rw-best')||0);localStorage.setItem('rw-best',best)}catch(e){}
  return `<div class="wrap stack">
  ${head('You are here: the debrief, what to take back to your real team.','Debrief &middot; '+d.name,'Take the month back to your real <em>team</em>.','')}
@@ -692,13 +856,13 @@ Five rules: map tasks, not jobs . redesign before you reduce . guard the bottom 
 /* ═══════════ EVENTS ═══════════ */
 document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset;
  if(ds.go){if(ds.go==='week1')sfx.go();go(ds.go)}
- else if(ds.dept){S.dept=ds.dept;S.i=0;S.a1=[];beep(700,.04);go('setup');document.querySelector(`[data-dept="${ds.dept}"]`).focus();say(DEPTS[ds.dept].name+' selected. Your team is listed below.')}
+ else if(ds.dept){S.dept=ds.dept;S.i=0;S.a1=[];beep(700,.04);go('setup');document.getElementById('teamH').focus();say(D().name+' selected. Meet your team, then start Week 1.')}
  else if(ds.pick)answer(ds.pick);
  else if(ds.skill){const i=S.skills.indexOf(ds.skill);if(i>=0)S.skills.splice(i,1);else if(S.skills.length<3)S.skills.push(ds.skill);else{say('You already chose three. Unselect one first.');return}beep(700,.04);go('week2');document.querySelector(`[data-skill="${ds.skill}"]`).focus();say(S.skills.length+' of 3 skills chosen.')}
  else if(b.id==='lockSk'){S.skLocked=true;sfx.good();go('week2');const h=document.getElementById('rolesH');h.tabIndex=-1;h.focus();say('Skills locked. Durable skills are marked. Now fill three roles.')}
  else if(ds.role){S.roles[ds.role]=ds.who;beep(700,.04);go('week2');document.querySelector(`[data-role="${ds.role}"][data-who="${ds.who}"]`).focus();say(NAMES[ds.who]+' chosen. '+Object.keys(S.roles).length+' of 3 roles filled.')}
  else if(b.id==='lockRl'){S.rlLocked=true;sfx.good();go('week2');const h=document.getElementById('rolesH');h.tabIndex=-1;h.focus();say('Roles locked. Fit for each role is shown.')}
- else if(ds.pol){S.policy=ds.pol;const p=POLICY.find(x=>x[0]===ds.pol);(p[2]===100?sfx.good:sfx.bad)();go('week3');document.querySelector(`[data-pol="${ds.pol}"]`).focus();say(p[3]+' '+p[4])}
+ else if(ds.pol){S.policy=ds.pol;const p=POLICY(D()).find(x=>x[0]===ds.pol);(p[2]===100?sfx.good:sfx.bad)();go('week3');document.querySelector(`[data-pol="${ds.pol}"]`).focus();say(p[3]+' '+p[4])}
  else if(ds.act){const i=S.acts.indexOf(ds.act),c=ACTIONS.find(a=>a[0]===ds.act)[2];
   if(i>=0){if(spent()-c<=BUDGET)S.acts.splice(i,1);else{say('Removing that would put you over budget.');return}}else if(spent()+c<=BUDGET)S.acts.push(ds.act);else{sfx.bad();say('Not enough points. Remove a move first.');return}
   beep(c<0?260:700,.05);go('week3');document.querySelector(`[data-act="${ds.act}"]`).focus();say((BUDGET-spent())+' of '+BUDGET+' points left.')}
