@@ -38,7 +38,7 @@ The insight that makes this experience land: **the most automatable work on a te
 
 | Stage | Time | Objective covered | Mechanic |
 |---|---|---|---|
-| Setup | 1:30 | Stakes and rules | Hero with Bloom's-verb outcomes; educational-use acknowledgment with VUIT, Cybersecurity, HR and data-level guidance; the Chancellor's charge; pick one of eight departments and meet a six-person team whose roles match it |
+| Setup | 1:30 | Stakes and rules | Hero with Bloom's-verb outcomes; educational-use acknowledgment with VUIT, Cybersecurity, HR and data-level guidance; the Chancellor's charge; search 91 departments and meet a six-person team whose roles match it |
 | Week 1 | 2:30 | Identify AI-exposed work | Monday 8:42 AM memo, then 8 department task cards (12 seconds each, timers optional): Automate, Augment or Human-led, with data checks on sensitive tasks. Ends with an exposure scan by person |
 | Week 2 | 2:00 | Critical skills and emerging talent needs | Pick 3 of 8 skills (5 durable, 3 fragile), then grow three emerging roles from inside the team |
 | Week 3 | 2:00 | Translate insight into action | Data-policy dilemma (Leo about to paste restricted data into a free chatbot), then 10 points across 11 actions, including a VUIT and Cybersecurity consult |
